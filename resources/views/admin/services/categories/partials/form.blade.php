@@ -1,0 +1,13 @@
+@php($formCategory = $serviceCategory)
+<div class="card border-0 shadow-sm mb-4"><div class="card-body p-4"><div class="row g-3">
+    <div class="col-md-6"><label class="form-label" for="name">Category name *</label><input id="name" name="name" required maxlength="150" value="{{ old('name', $formCategory?->name) }}" class="form-control"></div>
+    <div class="col-md-6"><label class="form-label" for="slug">Slug *</label><input id="slug" name="slug" required maxlength="180" value="{{ old('slug', $formCategory?->slug) }}" class="form-control"></div>
+    <div class="col-md-6"><label class="form-label" for="parent_id">Parent category</label><select id="parent_id" name="parent_id" class="form-select"><option value="">No parent</option>@foreach($categories as $category)<option value="{{ $category->id }}" @selected((string) old('parent_id', $formCategory?->parent_id) === (string) $category->id)>{{ $category->name }}</option>@endforeach</select></div>
+    <div class="col-md-6"><label class="form-label" for="icon">Icon class/name</label><input id="icon" name="icon" value="{{ old('icon', $formCategory?->icon) }}" class="form-control"></div>
+    <div class="col-12"><label class="form-label" for="image">Image URL/path</label><input id="image" name="image" value="{{ old('image', $formCategory?->image) }}" class="form-control"></div>
+    <div class="col-12"><label class="form-label" for="description">Description</label><textarea id="description" name="description" rows="4" class="form-control">{{ old('description', $formCategory?->description) }}</textarea></div>
+    <div class="col-md-4"><label class="form-label" for="sort_order">Sort order</label><input id="sort_order" name="sort_order" type="number" min="0" value="{{ old('sort_order', $formCategory?->sort_order ?? 0) }}" class="form-control"></div>
+    <div class="col-md-4"><div class="form-check form-switch mt-4"><input class="form-check-input" type="checkbox" name="is_featured" id="is_featured" value="1" @checked(old('is_featured', $formCategory?->is_featured ?? false))><label class="form-check-label" for="is_featured">Featured</label></div></div>
+    <div class="col-md-4"><div class="form-check form-switch mt-4"><input class="form-check-input" type="checkbox" name="is_active" id="is_active" value="1" @checked(old('is_active', $formCategory?->is_active ?? true))><label class="form-check-label" for="is_active">Active</label></div></div>
+</div></div></div>
+<div class="d-flex gap-2"><button class="btn btn-primary" type="submit">{{ $submitLabel }}</button><a class="btn btn-outline-secondary" href="{{ route('admin.service-categories.index') }}">Cancel</a></div>
