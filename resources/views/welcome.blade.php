@@ -1628,12 +1628,12 @@ main{background:var(--bg)}
 <header id="patrozen-navigation" aria-label="Website header">
     <div class="ptz-bar">
         <a class="ptz-brand" href="{{ url('/') }}" aria-label="Patrozen home">
-            <svg class="ptz-mark" width="42" height="42" viewBox="0 0 42 42" fill="none" aria-hidden="true">
-                <rect width="42" height="42" rx="12" fill="#2563eb"/>
-                <path d="M13 31V11h11a6.5 6.5 0 0 1 0 13h-5v7" stroke="white" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="m25 15 5-5v6" stroke="#93c5fd" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <svg class="ptz-mark" width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                <path d="M3 30V6h17a9 9 0 0 1 0 18h-6l-5 6H3Z" fill="#d9f99d"/>
+                <path d="M12 13h8a2 2 0 0 1 0 4h-8v-4Z" fill="#101713"/>
+                <path d="M27 5h6v6" stroke="#d9f99d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
-            <span class="ptz-wordmark">PATROZEN<small>TECHNOLOGY &amp; GROWTH</small></span>
+            <span class="ptz-wordmark">patrozen<span>.</span></span>
         </a>
         <nav class="ptz-links" id="ptz-primary-nav" aria-label="Primary navigation">
             <a href="{{ url('/') }}" aria-current="page">Home</a>
@@ -1641,7 +1641,7 @@ main{background:var(--bg)}
             <details class="ptz-dropdown">
                 <summary>Solutions <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
                 <div class="ptz-dropdown-panel">
-                    <span class="ptz-eyebrow">BUSINESS SOLUTIONS</span>
+                    <span class="ptz-eyebrow">EXPLORE SOLUTIONS <span>01 / 02</span></span>
                     <a href="#client-relationships"><strong>Client relationships</strong><small>Manage leads and client conversations</small></a>
                     <a href="#operations"><strong>Business operations</strong><small>Coordinate work and automate processes</small></a>
                     <a href="#roles"><strong>Team management</strong><small>Clear responsibilities and collaboration</small></a>
@@ -1651,7 +1651,7 @@ main{background:var(--bg)}
             <details class="ptz-dropdown">
                 <summary>Company <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
                 <div class="ptz-dropdown-panel">
-                    <span class="ptz-eyebrow">DISCOVER PATROZEN</span>
+                    <span class="ptz-eyebrow">MEET PATROZEN <span>02 / 02</span></span>
                     <a href="#manifesto"><strong>About our approach</strong><small>What drives our work</small></a>
                     <a href="#testimonials"><strong>Client experiences</strong><small>Trust and partnerships</small></a>
                     <a href="#resources"><strong>Resources</strong><small>Ideas for better business workflows</small></a>
@@ -1663,18 +1663,18 @@ main{background:var(--bg)}
                 @auth
                     <a class="ptz-secondary" href="{{ route('dashboard') }}">Dashboard</a>
                 @else
-                    <a class="ptz-secondary" href="{{ $landingLoginUrl }}">Sign in</a>
+                    <a class="ptz-secondary" href="{{ $landingLoginUrl }}">Client login</a>
                 @endauth
-                <a class="ptz-cta" href="#contact">Start a project <span aria-hidden="true">↗</span></a>
+                <a class="ptz-cta" href="#contact">Let’s talk <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11"/></svg></a>
             </div>
         </nav>
         <div class="ptz-actions">
             @auth
                 <a class="ptz-secondary" href="{{ route('dashboard') }}">Dashboard</a>
             @else
-                <a class="ptz-secondary" href="{{ $landingLoginUrl }}">Sign in</a>
+                <a class="ptz-secondary" href="{{ $landingLoginUrl }}">Client login</a>
             @endauth
-            <a class="ptz-cta" href="#contact">Start a project <span aria-hidden="true">↗</span></a>
+            <a class="ptz-cta" href="#contact">Let’s talk <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11"/></svg></a>
         </div>
         <button class="ptz-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="ptz-primary-nav">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path class="ptz-menu-icon" d="M4 6h16M4 12h16M4 18h16"/><path class="ptz-close-icon" d="m6 6 12 12M18 6 6 18"/></svg>
@@ -1683,59 +1683,74 @@ main{background:var(--bg)}
 </header>
 <style id="patrozen-navigation-styles">
 #mobileMenu[hidden]{display:none!important}
-#patrozen-navigation{position:fixed;inset:0 0 auto;z-index:99999;background:rgba(9,15,29,.96);color:#f8fafc;border-bottom:1px solid #26364d;backdrop-filter:blur(18px);font-family:"Outfit",system-ui,sans-serif;isolation:isolate}
+#patrozen-navigation{--ptz-ink:#f5f7f2;--ptz-muted:#b1b9b4;--ptz-accent:#d9f99d;--ptz-edge:rgba(255,255,255,.13);position:fixed;top:16px;left:0;right:0;z-index:99999;pointer-events:none;color:var(--ptz-ink);font-family:"Outfit",system-ui,sans-serif;transition:top .25s ease}
 #patrozen-navigation *{box-sizing:border-box}
 #patrozen-navigation a{text-decoration:none;color:inherit}
-#patrozen-navigation .ptz-bar{max-width:1440px;width:calc(100% - 64px);height:76px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:24px}
-#patrozen-navigation .ptz-brand{display:flex;align-items:center;gap:11px;flex-shrink:0}
+#patrozen-navigation .ptz-bar{pointer-events:auto;position:relative;max-width:1240px;width:calc(100% - 56px);min-height:72px;margin:0 auto;padding:10px 12px 10px 22px;display:flex;align-items:center;justify-content:space-between;gap:20px;border:1px solid var(--ptz-edge);border-radius:24px;background:rgba(14,22,23,.94);backdrop-filter:blur(24px) saturate(140%);-webkit-backdrop-filter:blur(24px) saturate(140%);box-shadow:0 10px 36px #0003,inset 0 1px 0 #ffffff09;transition:background .25s,box-shadow .25s}
+#patrozen-navigation[data-scrolled="true"]{top:10px}
+#patrozen-navigation[data-scrolled="true"] .ptz-bar{background:rgba(10,17,19,.98);box-shadow:0 12px 42px #0006}
+#patrozen-navigation .ptz-brand{display:flex;align-items:center;gap:9px;flex-shrink:0}
 #patrozen-navigation .ptz-mark{display:block;flex-shrink:0}
-#patrozen-navigation .ptz-wordmark{display:block;font-family:"Space Grotesk","Outfit",sans-serif;font-size:21px;font-weight:800;letter-spacing:1.1px;line-height:1.05;color:#f8fafc}
-#patrozen-navigation .ptz-wordmark small{display:block;margin-top:5px;color:#9eb2cb;font:600 8px/1.2 "Outfit",sans-serif;letter-spacing:1.35px}
-#patrozen-navigation .ptz-links{display:flex;align-items:center;justify-content:center;gap:6px}
-#patrozen-navigation .ptz-links>a,#patrozen-navigation summary{display:flex;align-items:center;gap:6px;white-space:nowrap;font-size:14px;font-weight:600;color:#cbd5e1;padding:11px 13px;border-radius:8px;cursor:pointer;line-height:1.3}
-#patrozen-navigation .ptz-links>a:hover,#patrozen-navigation summary:hover,#patrozen-navigation details[open]>summary,#patrozen-navigation .ptz-links>a[aria-current]{background:#1b2b45;color:#f8fafc}
+#patrozen-navigation .ptz-wordmark{display:block;font-family:"Space Grotesk","Outfit",sans-serif;font-size:29px;font-weight:700;letter-spacing:-1.8px;line-height:1;color:var(--ptz-ink)}
+#patrozen-navigation .ptz-wordmark span{color:var(--ptz-accent)}
+#patrozen-navigation .ptz-links{display:flex;align-items:center;justify-content:center;gap:2px;min-width:0;margin:0;padding:4px;background:#ffffff06;border:1px solid #ffffff0b;border-radius:100px}
+#patrozen-navigation .ptz-links>a,#patrozen-navigation summary{display:flex;align-items:center;gap:6px;white-space:nowrap;font-size:14px;font-weight:500;color:var(--ptz-muted);padding:10px 15px;border-radius:100px;cursor:pointer;line-height:1.25;transition:background .18s,color .18s}
+#patrozen-navigation .ptz-links>a:hover,#patrozen-navigation summary:hover,#patrozen-navigation details[open]>summary,#patrozen-navigation .ptz-links>a[aria-current]{background:#ffffff10;color:var(--ptz-ink)}
+#patrozen-navigation .ptz-links>a[aria-current]{color:var(--ptz-accent)}
 #patrozen-navigation summary{list-style:none}
 #patrozen-navigation summary::-webkit-details-marker{display:none}
+#patrozen-navigation summary svg{opacity:.7;transition:transform .2s}
 #patrozen-navigation details[open]>summary svg{transform:rotate(180deg)}
-#patrozen-navigation .ptz-dropdown{position:relative}
-#patrozen-navigation .ptz-dropdown-panel{position:absolute;top:calc(100% + 12px);left:50%;transform:translateX(-50%);width:310px;padding:14px;background:#111c30;border:1px solid #30435f;border-radius:14px;box-shadow:0 18px 45px #0006}
-#patrozen-navigation .ptz-eyebrow{display:block;padding:5px 10px 9px;color:#93c5fd;font-size:10px;letter-spacing:1.3px;font-weight:700}
-#patrozen-navigation .ptz-dropdown-panel a{display:block;padding:10px;border-radius:8px}
-#patrozen-navigation .ptz-dropdown-panel a:hover{background:#20324d}
-#patrozen-navigation .ptz-dropdown-panel strong{display:block;color:#f1f5f9;font-size:14px;font-weight:600}
-#patrozen-navigation .ptz-dropdown-panel small{display:block;color:#a7b8cf;font-size:12px;line-height:1.5;margin-top:3px}
-#patrozen-navigation .ptz-actions,#patrozen-navigation .ptz-mobile-actions{display:flex;align-items:center;gap:12px;flex-shrink:0}
-#patrozen-navigation .ptz-secondary,#patrozen-navigation .ptz-cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:0 15px;border-radius:9px;font-size:13px;font-weight:700;white-space:nowrap}
-#patrozen-navigation .ptz-secondary{color:#dbeafe}
-#patrozen-navigation .ptz-secondary:hover{background:#1b2b45}
-#patrozen-navigation .ptz-cta{background:#2563eb;color:white;border:1px solid #3b82f6;box-shadow:0 4px 16px #2563eb33}
-#patrozen-navigation .ptz-cta:hover{background:#1d4ed8}
-#patrozen-navigation .ptz-toggle{display:none;width:44px;height:44px;align-items:center;justify-content:center;background:#142139;color:#e2e8f0;border:1px solid #30435f;border-radius:10px;cursor:pointer}
+#patrozen-navigation .ptz-dropdown{position:static;margin:0}
+#patrozen-navigation .ptz-dropdown-panel{position:absolute;top:calc(100% + 10px);left:50%;transform:translateX(-50%);width:min(600px,calc(100vw - 52px));padding:18px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;background:#111c1d;border:1px solid var(--ptz-edge);border-radius:20px;box-shadow:0 24px 70px #0007;animation:ptzReveal .18s ease both}
+#patrozen-navigation details:not([open])>.ptz-dropdown-panel{display:none}
+#patrozen-navigation .ptz-eyebrow{grid-column:1/-1;display:flex;justify-content:space-between;padding:4px 10px 14px;border-bottom:1px solid var(--ptz-edge);margin-bottom:4px;color:var(--ptz-accent);font-size:10px;letter-spacing:1.5px;font-weight:600}
+#patrozen-navigation .ptz-eyebrow span{color:#8e9992;font-variant-numeric:tabular-nums}
+#patrozen-navigation .ptz-dropdown-panel a{position:relative;display:block;padding:15px 32px 15px 12px;border-radius:12px;border:1px solid transparent;transition:background .18s,border-color .18s}
+#patrozen-navigation .ptz-dropdown-panel a:after{content:"↗";position:absolute;right:12px;top:15px;color:var(--ptz-accent);opacity:.6;transition:transform .18s,opacity .18s}
+#patrozen-navigation .ptz-dropdown-panel a:hover{background:#ffffff09;border-color:var(--ptz-edge)}
+#patrozen-navigation .ptz-dropdown-panel a:hover:after{transform:translate(2px,-2px);opacity:1}
+#patrozen-navigation .ptz-dropdown-panel strong{display:block;color:var(--ptz-ink);font-size:14px;font-weight:600}
+#patrozen-navigation .ptz-dropdown-panel small{display:block;color:var(--ptz-muted);font-size:12px;line-height:1.5;margin-top:5px}
+#patrozen-navigation .ptz-actions,#patrozen-navigation .ptz-mobile-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
+#patrozen-navigation .ptz-secondary,#patrozen-navigation .ptz-cta{display:inline-flex;align-items:center;justify-content:center;gap:13px;min-height:48px;padding:0 16px;border-radius:100px;font-size:14px;font-weight:600;white-space:nowrap;transition:background .18s,color .18s,transform .18s}
+#patrozen-navigation .ptz-secondary{color:var(--ptz-ink)}
+#patrozen-navigation .ptz-secondary:hover{background:#ffffff10}
+#patrozen-navigation .ptz-cta{background:var(--ptz-accent);color:#15220c;border:1px solid transparent;padding-inline:20px;box-shadow:0 3px 16px #c9f7841a}
+#patrozen-navigation .ptz-cta:hover{background:#efffd0}
+#patrozen-navigation .ptz-cta svg{flex-shrink:0;transition:transform .18s}
+#patrozen-navigation .ptz-cta:hover svg{transform:translate(2px,-2px)}
+#patrozen-navigation .ptz-toggle{display:none;width:44px;height:44px;align-items:center;justify-content:center;background:#ffffff09;color:var(--ptz-ink);border:1px solid var(--ptz-edge);border-radius:50%;cursor:pointer;flex-shrink:0}
 #patrozen-navigation .ptz-close-icon,#patrozen-navigation .ptz-mobile-actions{display:none}
 #patrozen-navigation .ptz-toggle[aria-expanded="true"] .ptz-menu-icon{display:none}
 #patrozen-navigation .ptz-toggle[aria-expanded="true"] .ptz-close-icon{display:block}
-#patrozen-navigation :is(a,button,summary):focus-visible{outline:2px solid #93c5fd;outline-offset:3px}
-html{scroll-padding-top:92px}
-@media(max-width:1060px){
- #patrozen-navigation .ptz-bar{width:calc(100% - 36px);height:68px;gap:12px}
+#patrozen-navigation :is(a,button,summary):focus-visible{outline:2px solid var(--ptz-accent);outline-offset:3px}
+html{scroll-padding-top:112px}
+@keyframes ptzReveal{from{opacity:0;translate:0 -5px}to{opacity:1;translate:0 0}}
+@media(min-width:1021px) and (max-width:1150px){
+ #patrozen-navigation .ptz-bar{width:calc(100% - 32px);gap:10px;padding-left:16px}
+ #patrozen-navigation .ptz-links>a,#patrozen-navigation summary{padding-inline:10px;font-size:13px}
+ #patrozen-navigation .ptz-secondary,#patrozen-navigation .ptz-cta{padding-inline:13px;font-size:13px}
+}
+@media(max-width:1020px){
+ #patrozen-navigation,#patrozen-navigation[data-scrolled="true"]{top:10px}
+ #patrozen-navigation .ptz-bar{width:calc(100% - 24px);min-height:64px;padding:8px 10px 8px 15px;gap:10px;border-radius:20px}
  #patrozen-navigation .ptz-actions{display:none}
  #patrozen-navigation .ptz-toggle{display:flex}
- #patrozen-navigation .ptz-links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:4px;background:#0d1729;padding:14px 18px 20px;border-bottom:1px solid #30435f;max-height:calc(100dvh - 68px);overflow:auto;overscroll-behavior:contain}
- #patrozen-navigation[data-menu-open="true"] .ptz-links{display:flex}
- #patrozen-navigation .ptz-links>a,#patrozen-navigation summary{min-height:44px;justify-content:space-between;font-size:15px}
- #patrozen-navigation .ptz-dropdown-panel{position:static;width:auto;transform:none;box-shadow:none;margin:5px 0 8px;background:#111c30}
- #patrozen-navigation .ptz-mobile-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
- #patrozen-navigation .ptz-mobile-actions .ptz-secondary{border:1px solid #30435f}
- html{scroll-padding-top:84px}
+ #patrozen-navigation .ptz-links{display:none;position:absolute;top:calc(100% + 8px);left:0;right:0;flex-direction:column;align-items:stretch;gap:4px;background:#111c1d;padding:14px;border:1px solid var(--ptz-edge);border-radius:20px;max-height:calc(100dvh - 100px);overflow:auto;overscroll-behavior:contain;box-shadow:0 20px 50px #0005}
+ #patrozen-navigation[data-menu-open="true"] .ptz-links{display:flex;animation:ptzReveal .18s ease both}
+ #patrozen-navigation .ptz-links>a,#patrozen-navigation summary{min-height:46px;justify-content:space-between;font-size:15px;border-radius:10px}
+ #patrozen-navigation .ptz-dropdown-panel{position:static;width:auto;transform:none;box-shadow:none;margin:4px 0 8px;padding:10px;background:#ffffff04;grid-template-columns:1fr;border-radius:12px}
+ #patrozen-navigation .ptz-mobile-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;padding-top:12px;border-top:1px solid var(--ptz-edge)}
+ #patrozen-navigation .ptz-mobile-actions .ptz-secondary{border:1px solid var(--ptz-edge)}
+ html{scroll-padding-top:92px}
 }
 @media(max-width:380px){
- #patrozen-navigation .ptz-bar{width:calc(100% - 24px)}
- #patrozen-navigation .ptz-wordmark{font-size:18px}
- #patrozen-navigation .ptz-wordmark small{font-size:7px;letter-spacing:1px}
- #patrozen-navigation .ptz-mark{width:36px;height:36px}
+ #patrozen-navigation .ptz-wordmark{font-size:25px}
+ #patrozen-navigation .ptz-mark{width:32px;height:32px}
  #patrozen-navigation .ptz-mobile-actions{grid-template-columns:1fr}
 }
-@media(prefers-reduced-motion:reduce){#patrozen-navigation *{transition:none!important;animation:none!important}}
+@media(prefers-reduced-motion:reduce){#patrozen-navigation,#patrozen-navigation *{transition:none!important;animation:none!important}}
 </style>
 <script id="patrozen-navigation-script">
 (function(){
@@ -1744,7 +1759,12 @@ html{scroll-padding-top:92px}
     const toggle=header.querySelector('.ptz-toggle');
     const nav=header.querySelector('.ptz-links');
     const dropdowns=Array.from(nav.querySelectorAll('details'));
-    const desktop=window.matchMedia('(min-width:1061px)');
+    const desktop=window.matchMedia('(min-width:1021px)');
+    const updateScroll=()=>{header.dataset.scrolled=String(window.scrollY>24);};
+    updateScroll();
+    window.addEventListener('scroll',updateScroll,{passive:true});
+    const updateActive=()=>{const hash=window.location.hash;nav.querySelectorAll(':scope > a').forEach(link=>{const active=hash?link.getAttribute('href')===hash:!link.getAttribute('href').startsWith('#');if(active)link.setAttribute('aria-current',hash?'location':'page');else link.removeAttribute('aria-current');});};
+    updateActive();window.addEventListener('hashchange',updateActive);
     function closeDropdowns(except){dropdowns.forEach(item=>{if(item!==except)item.open=false;});}
     function setMenu(open){header.dataset.menuOpen=String(open);toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'Close navigation':'Open navigation');if(!open)closeDropdowns();}
     toggle.addEventListener('click',()=>setMenu(toggle.getAttribute('aria-expanded')!=='true'));
