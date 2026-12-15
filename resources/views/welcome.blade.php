@@ -1628,36 +1628,13 @@ main{background:var(--bg)}
 <header id="patrozen-navigation" aria-label="Website header">
     <div class="ptz-bar">
         <a class="ptz-brand" href="{{ url('/') }}" aria-label="Patrozen home">
-            <svg class="ptz-mark" width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true">
-                <path d="M3 30V6h17a9 9 0 0 1 0 18h-6l-5 6H3Z" fill="#d9f99d"/>
-                <path d="M12 13h8a2 2 0 0 1 0 4h-8v-4Z" fill="#101713"/>
-                <path d="M27 5h6v6" stroke="#d9f99d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-            <span class="ptz-wordmark">patrozen<span>.</span></span>
+            <img class="ptz-logo" src="{{ asset('images/patrozen-logo.svg') }}?v=1" alt="PATROZEN" width="620" height="121" fetchpriority="high">
         </a>
         <nav class="ptz-links" id="ptz-primary-nav" aria-label="Primary navigation">
             <a href="{{ url('/') }}" aria-current="page">Home</a>
-            <a href="#services">Services</a>
-            <details class="ptz-dropdown">
-                <summary>Solutions <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
-                <div class="ptz-dropdown-panel">
-                    <span class="ptz-eyebrow">EXPLORE SOLUTIONS <span>01 / 02</span></span>
-                    <a href="#client-relationships"><strong>Client relationships</strong><small>Manage leads and client conversations</small></a>
-                    <a href="#operations"><strong>Business operations</strong><small>Coordinate work and automate processes</small></a>
-                    <a href="#roles"><strong>Team management</strong><small>Clear responsibilities and collaboration</small></a>
-                    <a href="#outcomes"><strong>Performance &amp; growth</strong><small>Track meaningful business outcomes</small></a>
-                </div>
-            </details>
-            <details class="ptz-dropdown">
-                <summary>Company <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
-                <div class="ptz-dropdown-panel">
-                    <span class="ptz-eyebrow">MEET PATROZEN <span>02 / 02</span></span>
-                    <a href="#manifesto"><strong>About our approach</strong><small>What drives our work</small></a>
-                    <a href="#testimonials"><strong>Client experiences</strong><small>Trust and partnerships</small></a>
-                    <a href="#resources"><strong>Resources</strong><small>Ideas for better business workflows</small></a>
-                    <a href="#questions"><strong>FAQs</strong><small>Answers to common questions</small></a>
-                </div>
-            </details>
+            <details class="ptz-dropdown"><summary>Services <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="ptz-dropdown-panel"><div class="ptz-mega-intro"><span class="ptz-eyebrow">BUILD. LAUNCH. SCALE.</span><strong class="ptz-mega-title">Technology that moves your business forward.</strong><p>Explore our development capabilities and compare plans.</p><a class="ptz-mega-cta" href="#services">Compare all services <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11"/></svg></a></div><div class="ptz-mega-grid"><a class="ptz-mega-card" href="#services"><span class="ptz-mega-icon"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-2-15-4 18"/></svg></span><span><strong>Website development</strong><small>Explore website development plans</small></span></a><a class="ptz-mega-card" href="#services"><span class="ptz-mega-icon"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 18h4"/></svg></span><span><strong>Mobile app development</strong><small>Explore mobile application plans</small></span></a><a class="ptz-mega-card" href="#services"><span class="ptz-mega-icon"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h18l-1 13H4L3 8Zm5 0V6a4 4 0 0 1 8 0v2"/></svg></span><span><strong>Shopify &amp; e-commerce</strong><small>Explore online store development plans</small></span></a><a class="ptz-mega-card" href="#contact"><span class="ptz-mega-icon"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11a8 8 0 0 1-8 8H6l-3 3v-8a9 9 0 1 1 18-3Z"/></svg></span><span><strong>Custom project enquiry</strong><small>Discuss your specific requirements</small></span></a></div></div></details>
+<details class="ptz-dropdown"><summary>Solutions <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="ptz-dropdown-panel"><div class="ptz-mega-intro"><span class="ptz-eyebrow">SMARTER BUSINESS</span><strong class="ptz-mega-title">Connect your work. Accelerate growth.</strong><p>Explore ways to simplify business operations and collaborate better.</p><a class="ptz-mega-cta" href="#contact">Discuss your requirements <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11"/></svg></a></div><div class="ptz-mega-grid"><a class="ptz-mega-card" href="#client-relationships"><span class="ptz-mega-icon"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="7" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2M16 4a3 3 0 0 1 0 6m5 10v-2a5 5 0 0 0-3-4"/></svg></span><span><strong>Client relationships</strong><small>Manage leads and client conversations</small></span></a><a class="ptz-mega-card" href="#operations"><span class="ptz-mega-icon"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></span><span><strong>Business operations</strong><small>Coordinate work and automate processes</small></span></a><a class="ptz-mega-card" href="#roles"><span class="ptz-mega-icon"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5m-18 5 9 5 9-5"/></svg></span><span><strong>Team management</strong><small>Clear responsibilities and collaboration</small></span></a><a class="ptz-mega-card" href="#outcomes"><span class="ptz-mega-icon"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18M7 15l5-5 4 3 5-7"/></svg></span><span><strong>Performance &amp; growth</strong><small>Track meaningful business outcomes</small></span></a></div></div></details>
+<details class="ptz-dropdown"><summary>Company <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="ptz-dropdown-panel"><div class="ptz-mega-intro"><span class="ptz-eyebrow">MEET PATROZEN</span><strong class="ptz-mega-title">Technology with a purpose.</strong><p>Discover our approach, resources and the way we work.</p><a class="ptz-mega-cta" href="#contact">Get in touch <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11"/></svg></a></div><div class="ptz-mega-grid"><a class="ptz-mega-card" href="#manifesto"><span class="ptz-mega-icon"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5m-18 5 9 5 9-5"/></svg></span><span><strong>About our approach</strong><small>What drives our work</small></span></a><a class="ptz-mega-card" href="#testimonials"><span class="ptz-mega-icon"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="7" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2M16 4a3 3 0 0 1 0 6m5 10v-2a5 5 0 0 0-3-4"/></svg></span><span><strong>Client experiences</strong><small>Trust and partnerships</small></span></a><a class="ptz-mega-card" href="#resources"><span class="ptz-mega-icon"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v16M3 4h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5v15h-5a4 4 0 0 0-4 2 4 4 0 0 0-4-2H3V4Z"/></svg></span><span><strong>Resources</strong><small>Ideas for better business workflows</small></span></a><a class="ptz-mega-card" href="#questions"><span class="ptz-mega-icon"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11a8 8 0 0 1-8 8H6l-3 3v-8a9 9 0 1 1 18-3Z"/></svg></span><span><strong>FAQs</strong><small>Answers to common questions</small></span></a></div></div></details>
             <a href="#contact">Contact</a>
             <div class="ptz-mobile-actions">
                 @auth
@@ -1727,7 +1704,7 @@ main{background:var(--bg)}
 #patrozen-navigation :is(a,button,summary):focus-visible{outline:2px solid var(--ptz-accent);outline-offset:3px}
 html{scroll-padding-top:112px}
 @keyframes ptzReveal{from{opacity:0;translate:0 -5px}to{opacity:1;translate:0 0}}
-@media(min-width:1021px) and (max-width:1150px){
+@media(min-width:1101px) and (max-width:1150px){
  #patrozen-navigation .ptz-bar{width:calc(100% - 32px);gap:10px;padding-left:16px}
  #patrozen-navigation .ptz-links>a,#patrozen-navigation summary{padding-inline:10px;font-size:13px}
  #patrozen-navigation .ptz-secondary,#patrozen-navigation .ptz-cta{padding-inline:13px;font-size:13px}
@@ -1751,6 +1728,43 @@ html{scroll-padding-top:112px}
  #patrozen-navigation .ptz-mobile-actions{grid-template-columns:1fr}
 }
 @media(prefers-reduced-motion:reduce){#patrozen-navigation,#patrozen-navigation *{transition:none!important;animation:none!important}}
+
+#patrozen-navigation .ptz-logo{display:block;width:clamp(160px,17vw,210px);height:auto;max-width:100%;object-fit:contain}
+#patrozen-navigation .ptz-dropdown-panel{width:min(890px,calc(100vw - 56px));grid-template-columns:minmax(0,.85fr) minmax(0,1.9fr);gap:22px;padding:20px;left:50%;top:calc(100% + 8px);background:#101b1c;border-radius:22px}
+#patrozen-navigation .ptz-mega-intro{min-width:0;display:flex;flex-direction:column;align-items:flex-start;padding:20px;border:1px solid #d9f99d25;border-radius:15px;background:linear-gradient(145deg,#263a28,#152222 80%)}
+#patrozen-navigation .ptz-mega-intro .ptz-eyebrow{display:block;border:0;padding:0;margin:0 0 14px;font-size:10px;letter-spacing:1.5px}
+#patrozen-navigation .ptz-mega-intro .ptz-mega-title{font-family:"Space Grotesk","Outfit",sans-serif;font-size:22px;letter-spacing:-.8px;line-height:1.2;font-weight:700;color:#f5f7f2}
+#patrozen-navigation .ptz-mega-intro p{color:#b1b9b4;font-size:13px;line-height:1.6;margin:10px 0 18px}
+#patrozen-navigation .ptz-mega-intro .ptz-mega-cta{display:inline-flex;align-items:center;gap:8px;margin-top:auto;padding:0;color:#d9f99d;font-size:12px;font-weight:650;border:0}
+#patrozen-navigation .ptz-mega-cta svg{width:15px;height:15px}
+#patrozen-navigation .ptz-mega-intro .ptz-mega-cta:after{display:none}
+#patrozen-navigation .ptz-mega-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:center;gap:8px;min-width:0}
+#patrozen-navigation .ptz-mega-grid .ptz-mega-card{display:flex;align-items:flex-start;gap:12px;padding:16px 25px 16px 12px;min-width:0}
+#patrozen-navigation .ptz-mega-icon{display:grid;place-items:center;flex-shrink:0;width:40px;height:40px;border-radius:11px;background:#d9f99d12;border:1px solid #d9f99d20;color:#d9f99d}
+#patrozen-navigation .ptz-mega-card strong{font-size:14px;line-height:1.3}
+#patrozen-navigation .ptz-mega-card small{font-size:12px;line-height:1.45}
+@media(min-width:1101px){#patrozen-navigation .ptz-links>a,#patrozen-navigation summary{padding-inline:12px}}
+@media(max-width:1100px){
+ #patrozen-navigation,#patrozen-navigation[data-scrolled="true"]{top:10px}
+ #patrozen-navigation .ptz-bar{width:calc(100% - 24px);min-height:64px;padding:8px 10px 8px 15px;gap:10px;border-radius:20px}
+ #patrozen-navigation .ptz-logo{width:180px}
+ #patrozen-navigation .ptz-actions{display:none}
+ #patrozen-navigation .ptz-toggle{display:flex}
+ #patrozen-navigation .ptz-links{display:none;position:absolute;top:calc(100% + 8px);left:0;right:0;flex-direction:column;align-items:stretch;gap:4px;background:#111c1d;padding:14px;border:1px solid var(--ptz-edge);border-radius:20px;max-height:calc(100dvh - 100px);overflow:auto;overscroll-behavior:contain;box-shadow:0 20px 50px #0005}
+ #patrozen-navigation[data-menu-open="true"] .ptz-links{display:flex}
+ #patrozen-navigation .ptz-links>a,#patrozen-navigation summary{min-height:46px;justify-content:space-between;font-size:15px;border-radius:10px}
+ #patrozen-navigation .ptz-dropdown-panel{position:static;width:100%;transform:none;box-shadow:none;margin:4px 0 8px;padding:10px;background:#ffffff04;grid-template-columns:1fr;gap:10px;border-radius:12px}
+ #patrozen-navigation .ptz-mega-intro{padding:14px}
+ #patrozen-navigation .ptz-mega-intro .ptz-mega-title{font-size:18px}
+ #patrozen-navigation .ptz-mega-intro p{margin:6px 0 12px}
+ #patrozen-navigation .ptz-mega-grid .ptz-mega-card{padding:12px 24px 12px 8px;gap:9px}
+ #patrozen-navigation .ptz-mega-icon{width:34px;height:34px}
+ #patrozen-navigation .ptz-mobile-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;padding-top:12px;border-top:1px solid var(--ptz-edge)}
+ #patrozen-navigation .ptz-mobile-actions .ptz-secondary{border:1px solid var(--ptz-edge)}
+ html{scroll-padding-top:92px}
+}
+@media(max-width:520px){#patrozen-navigation .ptz-mega-grid{grid-template-columns:1fr}#patrozen-navigation .ptz-logo{width:164px}}
+@media(max-width:350px){#patrozen-navigation .ptz-mobile-actions{grid-template-columns:1fr}}
 </style>
 <script id="patrozen-navigation-script">
 (function(){
