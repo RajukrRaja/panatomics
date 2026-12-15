@@ -1,0 +1,139 @@
+name: PATROZEN CI/CD
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      APP_ENV: testing
+      DB_CONNECTION: sqlite
+      DB_DATABASE: ${{ github.workspace }}/database/ci.sqlite
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: mbstring, xml, curl, zip, sqlite3, pdo_sqlite, mongodb
+          coverage: none
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install dependencies
+        run: |
+          composer install --no-interaction --prefer-dist --no-progress
+          if [ -f package-lock.json ]; then npm ci; else npm install --no-audit --no-fund; fi
+      - name: Build frontend
+        run: npm run build
+      - name: Prepare test database
+        run: |
+          cp .env.example .env
+          touch "$DB_DATABASE"
+          php artisan key:generate
+          php artisan migrate --force
+      - name: Run tests
+        run: php artisan test
+      - name: Package tested source and compiled assets
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        run: |
+          mkdir -p /tmp/patrozen-package
+          git archive HEAD | tar -x -C /tmp/patrozen-package
+          mkdir -p /tmp/patrozen-package/public
+          cp -a public/build /tmp/patrozen-package/public/
+          tar -czf /tmp/patrozen-release.tar.gz -C /tmp/patrozen-package .
+      - uses: actions/upload-artifact@v4
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        with:
+          name: release
+          path: /tmp/patrozen-release.tar.gz
+          retention-days: 3
+
+  deploy:
+    needs: ci
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.DEPLOY_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: production
+    concurrency:
+      group: patrozen-production
+      cancel-in-progress: false
+    env:
+      SSH_HOST: ${{ secrets.SSH_HOST }}
+      SSH_USER: ${{ secrets.SSH_USER }}
+      SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+      SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
+      DEPLOY_PATH: ${{ vars.DEPLOY_PATH }}
+      HEALTH_URL: ${{ vars.HEALTH_URL }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: release
+          path: /tmp
+      - name: Deploy release over SSH
+        shell: bash
+        run: |
+          set -euo pipefail
+          : "${SSH_HOST:?Missing SSH_HOST}" "${SSH_USER:?Missing SSH_USER}" "${SSH_PRIVATE_KEY:?Missing SSH_PRIVATE_KEY}" "${SSH_KNOWN_HOSTS:?Missing SSH_KNOWN_HOSTS}" "${DEPLOY_PATH:?Missing DEPLOY_PATH}" "${HEALTH_URL:?Missing HEALTH_URL}"
+          [[ "$SSH_HOST" =~ ^[a-zA-Z0-9.-]+$ ]]
+          [[ "$SSH_USER" =~ ^[a-zA-Z_][a-zA-Z0-9_-]*$ ]]
+          [[ "$DEPLOY_PATH" =~ ^/var/www/[a-zA-Z0-9_-]+$ ]]
+          [[ "$HEALTH_URL" =~ ^https://patrozen\.com/[a-zA-Z0-9/_-]*$ ]]
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/patrozen_key
+          printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/patrozen_key ~/.ssh/known_hosts
+          trap 'rm -f ~/.ssh/patrozen_key' EXIT
+          ssh_opts=(-i ~/.ssh/patrozen_key -o BatchMode=yes -o StrictHostKeyChecking=yes -o IdentitiesOnly=yes)
+          target="$SSH_USER@$SSH_HOST"
+          archive="patrozen-${GITHUB_SHA}-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}.tar.gz"
+          scp "${ssh_opts[@]}" /tmp/patrozen-release.tar.gz "$target:$DEPLOY_PATH/$archive"
+          ssh "${ssh_opts[@]}" "$target" bash -s -- "$DEPLOY_PATH" "$archive" "${GITHUB_SHA}-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" "$HEALTH_URL" <<'REMOTE'
+          set -euo pipefail
+          base="$1"; archive="$base/$2"; release="$base/releases/$3"; health="$4"
+          cd "$base"
+          exec 9>"$base/.deploy.lock"
+          flock -w 120 9
+          trap 'rm -f "$archive"' EXIT
+          test -f "$base/shared/.env"
+          test -d "$base/shared/storage"
+          if [ -e "$base/current" ] && [ ! -L "$base/current" ]; then
+            echo "current must be a symlink"; exit 1
+          fi
+          previous="$(readlink "$base/current" || true)"
+          mkdir -p "$release"
+          tar -xzf "$archive" -C "$release"
+          cd "$release"
+          rm -rf storage
+          ln -s "$base/shared/storage" storage
+          ln -s "$base/shared/.env" .env
+          mkdir -p storage/app/public storage/framework/{cache/data,sessions,views} storage/logs bootstrap/cache
+          composer install --no-dev --prefer-dist --no-interaction --no-progress --optimize-autoloader
+          php artisan storage:link
+          php artisan config:cache
+          php artisan view:cache
+          # Database migrations must be backward compatible; code rollback does not reverse them.
+          php artisan migrate --force
+          ln -s "$release" "$base/current-next"
+          mv -Tf "$base/current-next" "$base/current"
+          if ! curl --fail --silent --show-error --retry 3 --retry-delay 2 --max-time 15 "$health" > /dev/null; then
+            if [ -n "$previous" ]; then
+              ln -s "$previous" "$base/current-next"
+              mv -Tf "$base/current-next" "$base/current"
+            else
+              rm "$base/current"
+            fi
+            echo "Health check failed; switched back where possible."
+            exit 1
+          fi
+          php artisan queue:restart
+          echo "PATROZEN deployment successful: $release"
+          REMOTE
