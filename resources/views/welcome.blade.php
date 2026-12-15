@@ -1625,597 +1625,139 @@ main{background:var(--bg)}
     $landingUserInitial = mb_strtoupper(mb_substr($landingUserName !== '' ? $landingUserName : 'U', 0, 1));
 @endphp
 
-<header id="panatomics-header" class="pan-hdr-root" data-scrolled="false">
-
-
-    <div class="pan-hdr-dock">
-        <a class="pan-hdr-brand" href="{{ url('/') }}" aria-label="Panatomics home">
-            <img src="{{ asset('images/logo.png') }}?v=6" alt="Panatomics" width="240" height="52" fetchpriority="high">
+<header id="patrozen-navigation" aria-label="Website header">
+    <div class="ptz-bar">
+        <a class="ptz-brand" href="{{ url('/') }}" aria-label="Patrozen home">
+            <svg class="ptz-mark" width="42" height="42" viewBox="0 0 42 42" fill="none" aria-hidden="true">
+                <rect width="42" height="42" rx="12" fill="#2563eb"/>
+                <path d="M13 31V11h11a6.5 6.5 0 0 1 0 13h-5v7" stroke="white" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="m25 15 5-5v6" stroke="#93c5fd" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span class="ptz-wordmark">PATROZEN<small>TECHNOLOGY &amp; GROWTH</small></span>
         </a>
-
-        <nav class="pan-hdr-links" aria-label="Main navigation">
-            <a href="{{ url('/') }}">Home</a>
-            <div class="pan-hdr-nav-item"><a href="{{ route('services.index') }}" class="pan-hdr-nav-trigger" aria-haspopup="true" aria-expanded="false">Services <span>⌄</span></a><div class="pan-hdr-mega-menu"><div class="pan-hdr-mega-inner pan-hdr-mega-wide"><div class="pan-hdr-service-group"><strong class="pan-hdr-menu-heading">Development</strong><a href="{{ route('services.index') }}">Web Development</a><a href="{{ route('services.index') }}">App Development</a><a href="{{ route('services.index') }}">Custom Software</a><a href="{{ route('services.index') }}">E-commerce &amp; Shopify</a><a href="{{ route('services.index') }}">UI/UX Design</a><a href="{{ route('services.index') }}">API Integration</a><a href="{{ route('services.index') }}">Web Applications</a><a href="{{ route('services.index') }}">Mobile Applications</a></div><div class="pan-hdr-service-group"><strong class="pan-hdr-menu-heading">Business &amp; Growth</strong><a href="{{ route('services.index') }}">Digital Marketing</a><a href="{{ route('services.index') }}">SEO Services</a><a href="{{ route('services.index') }}">CRM Solutions</a><a href="{{ route('services.index') }}">Workflow Automation</a><a href="{{ route('services.index') }}">Business Management</a><a href="{{ route('services.index') }}">Website Maintenance</a><a href="{{ route('services.index') }}">Cloud &amp; Integration</a><a href="{{ route('services.index') }}">IT Consulting</a></div><a class="pan-hdr-service-all" href="{{ route('service-categories.index') }}">Explore all services <span>↗</span></a></div></div></div>
-            <div class="pan-hdr-nav-item"><a href="{{ route('contact') }}" class="pan-hdr-nav-trigger" aria-haspopup="true">Business Collaboration <span>⌄</span></a><div class="pan-hdr-mega-menu"><div class="pan-hdr-mega-inner pan-hdr-mega-wide"><div class="pan-hdr-service-group"><strong class="pan-hdr-menu-heading">Start together</strong><a href="{{ route('contact') }}">Start a project</a><a href="{{ route('contact') }}">Request a consultation</a><a href="{{ route('pricing') }}">Discuss a budget</a><a href="{{ route('how-we-work') }}">Our process</a><a href="{{ route('services.index') }}">Explore capabilities</a><a href="{{ route('service-categories.index') }}">Choose a service</a></div><div class="pan-hdr-service-group"><strong class="pan-hdr-menu-heading">Work with us</strong><a href="{{ route('case-studies.index') }}">Project case studies</a><a href="{{ route('portfolio') }}">Our portfolio</a><a href="{{ route('testimonials') }}">Client feedback</a><a href="{{ route('team.index') }}">Meet our team</a><a href="{{ route('faq') }}">Collaboration FAQs</a><a href="{{ route('contact') }}">Partnership enquiry</a></div></div></div></div>
-            <div class="pan-hdr-nav-item"><a href="{{ route('about') }}" class="pan-hdr-nav-trigger" aria-haspopup="true">About Us <span>⌄</span></a><div class="pan-hdr-mega-menu"><div class="pan-hdr-mega-inner pan-hdr-mega-wide"><div class="pan-hdr-service-group"><strong class="pan-hdr-menu-heading">Company</strong><a href="{{ route('about') }}">About Panatomics</a><a href="{{ route('team.index') }}">Our team</a><a href="{{ route('careers') }}">Careers</a><a href="{{ route('how-we-work') }}">How we work</a><a href="{{ route('contact') }}">Contact the team</a><a href="{{ route('testimonials') }}">Client testimonials</a></div><div class="pan-hdr-service-group"><strong class="pan-hdr-menu-heading">Discover</strong><a href="{{ route('portfolio') }}">Portfolio</a><a href="{{ route('case-studies.index') }}">Case studies</a><a href="{{ route('industries.index') }}">Industries</a><a href="{{ route('services.index') }}">Our services</a><a href="{{ route('pricing') }}">Pricing</a><a href="{{ route('faq') }}">FAQs</a></div></div></div></div>
-            <div class="pan-hdr-nav-item"><a href="{{ route('blog.index') }}" class="pan-hdr-nav-trigger" aria-haspopup="true">Blogs <span>⌄</span></a><div class="pan-hdr-mega-menu"><div class="pan-hdr-mega-inner pan-hdr-mega-wide"><div class="pan-hdr-service-group"><strong class="pan-hdr-menu-heading">Read &amp; learn</strong><a href="{{ route('blog.index') }}">All articles</a><a href="{{ route('blog.index') }}#latest">Latest articles</a><a href="{{ route('blog.index') }}#featured">Featured insights</a><a href="{{ route('blog.index') }}#business">Business insights</a><a href="{{ route('blog.index') }}#technology">Technology insights</a><a href="{{ route('blog.index') }}#development">Development insights</a></div><div class="pan-hdr-service-group"><strong class="pan-hdr-menu-heading">Explore more</strong><a href="{{ route('blog.index') }}#marketing">Marketing insights</a><a href="{{ route('blog.index') }}#automation">Automation insights</a><a href="{{ route('blog.index') }}#guides">Guides</a><a href="{{ route('blog.index') }}#resources">Resources</a><a href="{{ route('faq') }}">FAQs</a><a href="{{ route('contact') }}">Suggest a topic</a></div></div></div></div>
-            <div class="pan-hdr-nav-item"><a href="{{ route('industries.index') }}" class="pan-hdr-nav-trigger" aria-haspopup="true">Industries <span>⌄</span></a><div class="pan-hdr-mega-menu"><div class="pan-hdr-mega-inner pan-hdr-mega-wide"><div class="pan-hdr-service-group"><strong class="pan-hdr-menu-heading">Industry solutions</strong><a href="{{ route('industries.index') }}">All industries</a><a href="{{ route('industries.index') }}#startups">Startups</a><a href="{{ route('industries.index') }}#ecommerce">E-commerce</a><a href="{{ route('industries.index') }}#education">Education</a><a href="{{ route('industries.index') }}#healthcare">Healthcare</a><a href="{{ route('industries.index') }}#finance">Finance</a></div><div class="pan-hdr-service-group"><strong class="pan-hdr-menu-heading">Explore solutions</strong><a href="{{ route('industries.index') }}#retail">Retail</a><a href="{{ route('industries.index') }}#professional-services">Professional services</a><a href="{{ route('industries.index') }}#real-estate">Real estate</a><a href="{{ route('industries.index') }}#manufacturing">Manufacturing</a><a href="{{ route('industries.index') }}#technology">Technology</a><a href="{{ route('contact') }}">Discuss your industry</a></div></div></div></div>
-            <div class="pan-hdr-nav-item"><a href="{{ route('portfolio') }}" class="pan-hdr-nav-trigger" aria-haspopup="true">Portfolio <span>⌄</span></a><div class="pan-hdr-mega-menu"><div class="pan-hdr-mega-inner pan-hdr-mega-wide"><div class="pan-hdr-service-group"><strong class="pan-hdr-menu-heading">Our work</strong><a href="{{ route('portfolio') }}">All projects</a><a href="{{ route('case-studies.index') }}">Case studies</a><a href="{{ route('testimonials') }}">Client stories</a><a href="{{ route('services.index') }}">Development work</a><a href="{{ route('services.index') }}">Web projects</a><a href="{{ route('services.index') }}">App projects</a></div><div class="pan-hdr-service-group"><strong class="pan-hdr-menu-heading">Project journey</strong><a href="{{ route('how-we-work') }}">How we work</a><a href="{{ route('pricing') }}">Engagement options</a><a href="{{ route('industries.index') }}">Industries served</a><a href="{{ route('team.index') }}">Delivery team</a><a href="{{ route('faq') }}">Project FAQs</a><a href="{{ route('contact') }}">Start your project</a></div></div></div></div>
-            <div class="pan-hdr-nav-item"><a href="{{ route('how-we-work') }}" class="pan-hdr-nav-trigger" aria-haspopup="true">How We Work <span>⌄</span></a><div class="pan-hdr-mega-menu"><div class="pan-hdr-mega-inner pan-hdr-mega-wide"><div class="pan-hdr-service-group"><strong class="pan-hdr-menu-heading">Our approach</strong><a href="{{ route('how-we-work') }}">Process overview</a><a href="{{ route('services.index') }}">Discovery &amp; planning</a><a href="{{ route('services.index') }}">Design &amp; prototyping</a><a href="{{ route('services.index') }}">Development</a><a href="{{ route('services.index') }}">Testing &amp; QA</a><a href="{{ route('services.index') }}">Launch &amp; deployment</a></div><div class="pan-hdr-service-group"><strong class="pan-hdr-menu-heading">Working together</strong><a href="{{ route('services.index') }}">Maintenance &amp; support</a><a href="{{ route('contact') }}">Communication</a><a href="{{ route('pricing') }}">Engagement models</a><a href="{{ route('case-studies.index') }}">Project examples</a><a href="{{ route('faq') }}">Process FAQs</a><a href="{{ route('contact') }}">Book a conversation</a></div></div></div></div>
-            <div class="pan-hdr-nav-item"><a href="{{ route('contact') }}" class="pan-hdr-nav-trigger" aria-haspopup="true">Contact Us <span>⌄</span></a><div class="pan-hdr-mega-menu"><div class="pan-hdr-mega-inner pan-hdr-mega-wide"><div class="pan-hdr-service-group"><strong class="pan-hdr-menu-heading">Get in touch</strong><a href="{{ route('contact') }}">Contact form</a><a href="{{ route('contact') }}">Business enquiry</a><a href="{{ route('contact') }}">Project enquiry</a><a href="{{ route('contact') }}">Support enquiry</a><a href="{{ route('contact') }}">Partnership enquiry</a><a href="{{ route('contact') }}">Request a callback</a></div><div class="pan-hdr-service-group"><strong class="pan-hdr-menu-heading">Helpful links</strong><a href="{{ route('pricing') }}">Pricing questions</a><a href="{{ route('faq') }}">FAQs</a><a href="{{ route('about') }}">Company information</a><a href="{{ route('how-we-work') }}">Our process</a><a href="{{ route('privacy') }}">Privacy information</a><a href="{{ route('terms') }}">Terms &amp; conditions</a></div></div></div></div>
-            <div class="pan-hdr-nav-item"><a href="{{ route('privacy') }}" class="pan-hdr-nav-trigger" aria-haspopup="true">Policies <span>⌄</span></a><div class="pan-hdr-mega-menu"><div class="pan-hdr-mega-inner pan-hdr-mega-wide"><div class="pan-hdr-service-group"><strong class="pan-hdr-menu-heading">Legal policies</strong><a href="{{ route('privacy') }}">Privacy policy</a><a href="{{ route('terms') }}">Terms &amp; conditions</a><a href="{{ route('cookies') }}">Cookie policy</a><a href="{{ route('refund') }}">Refund policy</a><a href="{{ route('sitemap') }}">Sitemap</a></div><div class="pan-hdr-service-group"><strong class="pan-hdr-menu-heading">Visitor information</strong><a href="{{ route('faq') }}">Frequently asked questions</a><a href="{{ route('contact') }}">Policy enquiries</a><a href="{{ route('about') }}">About Panatomics</a><a href="{{ route('pricing') }}">Pricing information</a><a href="{{ route('services.index') }}">Service information</a></div></div></div></div>
+        <nav class="ptz-links" id="ptz-primary-nav" aria-label="Primary navigation">
+            <a href="{{ url('/') }}" aria-current="page">Home</a>
+            <a href="#services">Services</a>
+            <details class="ptz-dropdown">
+                <summary>Solutions <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+                <div class="ptz-dropdown-panel">
+                    <span class="ptz-eyebrow">BUSINESS SOLUTIONS</span>
+                    <a href="#client-relationships"><strong>Client relationships</strong><small>Manage leads and client conversations</small></a>
+                    <a href="#operations"><strong>Business operations</strong><small>Coordinate work and automate processes</small></a>
+                    <a href="#roles"><strong>Team management</strong><small>Clear responsibilities and collaboration</small></a>
+                    <a href="#outcomes"><strong>Performance &amp; growth</strong><small>Track meaningful business outcomes</small></a>
+                </div>
+            </details>
+            <details class="ptz-dropdown">
+                <summary>Company <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+                <div class="ptz-dropdown-panel">
+                    <span class="ptz-eyebrow">DISCOVER PATROZEN</span>
+                    <a href="#manifesto"><strong>About our approach</strong><small>What drives our work</small></a>
+                    <a href="#testimonials"><strong>Client experiences</strong><small>Trust and partnerships</small></a>
+                    <a href="#resources"><strong>Resources</strong><small>Ideas for better business workflows</small></a>
+                    <a href="#questions"><strong>FAQs</strong><small>Answers to common questions</small></a>
+                </div>
+            </details>
+            <a href="#contact">Contact</a>
+            <div class="ptz-mobile-actions">
+                @auth
+                    <a class="ptz-secondary" href="{{ route('dashboard') }}">Dashboard</a>
+                @else
+                    <a class="ptz-secondary" href="{{ $landingLoginUrl }}">Sign in</a>
+                @endauth
+                <a class="ptz-cta" href="#contact">Start a project <span aria-hidden="true">↗</span></a>
+            </div>
         </nav>
-
-        <div class="pan-hdr-actions">
+        <div class="ptz-actions">
             @auth
-                <a class="pan-hdr-avatar" href="{{ $landingProfileUrl }}" title="{{ $landingUserName }}" aria-label="Profile">
-                    {{ $landingUserInitial }}
-                </a>
+                <a class="ptz-secondary" href="{{ route('dashboard') }}">Dashboard</a>
             @else
-                <a class="pan-hdr-ghost" href="{{ $landingLoginUrl }}">Sign in</a>
-                <a class="pan-hdr-solid" href="{{ $landingPrimaryUrl }}">
-                    <span>{{ $landingPrimaryLabel }}</span>
-                </a>
+                <a class="ptz-secondary" href="{{ $landingLoginUrl }}">Sign in</a>
             @endauth
-
-            <button class="pan-hdr-burger" id="panHdrMenuToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="panHdrMobileMenu">
-                <span></span>
-                <span></span>
-            </button>
+            <a class="ptz-cta" href="#contact">Start a project <span aria-hidden="true">↗</span></a>
         </div>
-    </div>
-
-    <div class="pan-hdr-mobile" id="panHdrMobileMenu" aria-hidden="true">
-        <nav aria-label="Mobile navigation">
-            <a href="{{ url('/') }}">Home</a>
-            <details><summary>Services <span>＋</span></summary><div class="pan-hdr-mobile-sub"><a href="{{ route('services.index') }}">All services</a><a href="{{ route('services.index') }}">Web Development</a><a href="{{ route('services.index') }}">App Development</a><a href="{{ route('services.index') }}">Custom Software</a><a href="{{ route('services.index') }}">E-commerce &amp; Shopify</a><a href="{{ route('services.index') }}">UI/UX Design</a><a href="{{ route('services.index') }}">API Integration</a><a href="{{ route('services.index') }}">Digital Marketing</a><a href="{{ route('services.index') }}">SEO Services</a><a href="{{ route('services.index') }}">CRM Solutions</a><a href="{{ route('services.index') }}">Workflow Automation</a><a href="{{ route('services.index') }}">Website Maintenance</a><a href="{{ route('service-categories.index') }}">Browse service categories</a></div></details>
-            <details><summary>Business Collaboration <span>＋</span></summary><div class="pan-hdr-mobile-sub"><a href="{{ route('contact') }}">Start a project</a><a href="{{ route('contact') }}">Request consultation</a><a href="{{ route('pricing') }}">Discuss budget</a><a href="{{ route('how-we-work') }}">Our process</a><a href="{{ route('services.index') }}">Our capabilities</a><a href="{{ route('case-studies.index') }}">Case studies</a><a href="{{ route('portfolio') }}">Portfolio</a><a href="{{ route('testimonials') }}">Client feedback</a><a href="{{ route('team.index') }}">Meet the team</a><a href="{{ route('faq') }}">Collaboration FAQs</a><a href="{{ route('contact') }}">Partnership enquiry</a></div></details>
-            <details><summary>About Us <span>＋</span></summary><div class="pan-hdr-mobile-sub"><a href="{{ route('about') }}">About Panatomics</a><a href="{{ route('team.index') }}">Our team</a><a href="{{ route('careers') }}">Careers</a><a href="{{ route('how-we-work') }}">How we work</a><a href="{{ route('testimonials') }}">Testimonials</a><a href="{{ route('portfolio') }}">Portfolio</a><a href="{{ route('case-studies.index') }}">Case studies</a><a href="{{ route('industries.index') }}">Industries</a><a href="{{ route('services.index') }}">Services</a><a href="{{ route('pricing') }}">Pricing</a><a href="{{ route('contact') }}">Contact the team</a></div></details>
-            <details><summary>Blogs &amp; Resources <span>＋</span></summary><div class="pan-hdr-mobile-sub"><a href="{{ route('blog.index') }}">All articles</a><a href="{{ route('blog.index') }}#latest">Latest articles</a><a href="{{ route('blog.index') }}#featured">Featured insights</a><a href="{{ route('blog.index') }}#business">Business insights</a><a href="{{ route('blog.index') }}#technology">Technology insights</a><a href="{{ route('blog.index') }}#development">Development insights</a><a href="{{ route('blog.index') }}#marketing">Marketing insights</a><a href="{{ route('blog.index') }}#automation">Automation insights</a><a href="{{ route('blog.index') }}#guides">Guides</a><a href="{{ route('blog.index') }}#resources">Resources</a><a href="{{ route('faq') }}">FAQs</a></div></details>
-            <details><summary>Industries <span>＋</span></summary><div class="pan-hdr-mobile-sub"><a href="{{ route('industries.index') }}">All industries</a><a href="{{ route('industries.index') }}#startups">Startups</a><a href="{{ route('industries.index') }}#ecommerce">E-commerce</a><a href="{{ route('industries.index') }}#education">Education</a><a href="{{ route('industries.index') }}#healthcare">Healthcare</a><a href="{{ route('industries.index') }}#finance">Finance</a><a href="{{ route('industries.index') }}#retail">Retail</a><a href="{{ route('industries.index') }}#professional-services">Professional services</a><a href="{{ route('industries.index') }}#real-estate">Real estate</a><a href="{{ route('industries.index') }}#manufacturing">Manufacturing</a><a href="{{ route('contact') }}">Discuss your industry</a></div></details>
-            <details><summary>Portfolio &amp; Work <span>＋</span></summary><div class="pan-hdr-mobile-sub"><a href="{{ route('portfolio') }}">All projects</a><a href="{{ route('case-studies.index') }}">Case studies</a><a href="{{ route('testimonials') }}">Client stories</a><a href="{{ route('services.index') }}">Development work</a><a href="{{ route('services.index') }}">Web projects</a><a href="{{ route('services.index') }}">App projects</a><a href="{{ route('how-we-work') }}">How we work</a><a href="{{ route('pricing') }}">Engagement options</a><a href="{{ route('team.index') }}">Delivery team</a><a href="{{ route('faq') }}">Project FAQs</a><a href="{{ route('contact') }}">Start your project</a></div></details>
-            <details><summary>How We Work <span>＋</span></summary><div class="pan-hdr-mobile-sub"><a href="{{ route('how-we-work') }}">Process overview</a><a href="{{ route('services.index') }}">Discovery &amp; planning</a><a href="{{ route('services.index') }}">Design &amp; prototyping</a><a href="{{ route('services.index') }}">Development</a><a href="{{ route('services.index') }}">Testing &amp; QA</a><a href="{{ route('services.index') }}">Launch &amp; deployment</a><a href="{{ route('services.index') }}">Maintenance &amp; support</a><a href="{{ route('contact') }}">Communication</a><a href="{{ route('pricing') }}">Engagement models</a><a href="{{ route('faq') }}">Process FAQs</a><a href="{{ route('contact') }}">Book a conversation</a></div></details>
-            <details><summary>Contact Us <span>＋</span></summary><div class="pan-hdr-mobile-sub"><a href="{{ route('contact') }}">Contact form</a><a href="{{ route('contact') }}">Business enquiry</a><a href="{{ route('contact') }}">Project enquiry</a><a href="{{ route('contact') }}">Support enquiry</a><a href="{{ route('contact') }}">Partnership enquiry</a><a href="{{ route('contact') }}">Request a callback</a><a href="{{ route('pricing') }}">Pricing questions</a><a href="{{ route('faq') }}">FAQs</a><a href="{{ route('about') }}">Company information</a><a href="{{ route('how-we-work') }}">Our process</a><a href="{{ route('privacy') }}">Privacy information</a></div></details>
-            <details><summary>Policies <span>＋</span></summary><div class="pan-hdr-mobile-sub"><a href="{{ route('privacy') }}">Privacy policy</a><a href="{{ route('terms') }}">Terms &amp; conditions</a><a href="{{ route('cookies') }}">Cookie policy</a><a href="{{ route('refund') }}">Refund policy</a><a href="{{ route('sitemap') }}">Sitemap</a><a href="{{ route('faq') }}">FAQs</a><a href="{{ route('contact') }}">Policy enquiries</a><a href="{{ route('about') }}">About Panatomics</a><a href="{{ route('pricing') }}">Pricing information</a><a href="{{ route('services.index') }}">Service information</a></div></details>
-            @auth<a href="{{ $landingProfileUrl }}">My account</a><a href="{{ route('dashboard') }}">Dashboard</a>@else<a href="{{ $landingLoginUrl }}">Sign in</a><a class="pan-hdr-mobile-primary" href="{{ $landingPrimaryUrl }}">{{ $landingPrimaryLabel }}</a>@endauth
-        </nav>
+        <button class="ptz-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="ptz-primary-nav">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path class="ptz-menu-icon" d="M4 6h16M4 12h16M4 18h16"/><path class="ptz-close-icon" d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
     </div>
 </header>
-
-<style id="panatomics-header-styles">
-/* =======================================================
-   PANATOMICS HEADER - 100% Scoped, Zero Conflict
-   ======================================================= */
-#panatomics-header {
-    --ph-h: 84px;
-    --ph-h-shrunk: 68px;
-    --ph-pad-top: 12px;
-    --ph-pad-top-shrunk: 8px;
-    --ph-pad-x: 16px;
-    --ph-r-dock: 14px;
-    --ph-r-item: 8px;
-    --ph-ease: cubic-bezier(.2, .8, .2, 1);
-    --ph-announce-h: 40px;
-    --ph-total-height: calc(var(--ph-announce-h) + var(--ph-h) + var(--ph-pad-top));
-
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    z-index: 9999;
-    width: 100%;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    pointer-events: none;
-    box-sizing: border-box;
+<style id="patrozen-navigation-styles">
+#mobileMenu[hidden]{display:none!important}
+#patrozen-navigation{position:fixed;inset:0 0 auto;z-index:99999;background:rgba(9,15,29,.96);color:#f8fafc;border-bottom:1px solid #26364d;backdrop-filter:blur(18px);font-family:"Outfit",system-ui,sans-serif;isolation:isolate}
+#patrozen-navigation *{box-sizing:border-box}
+#patrozen-navigation a{text-decoration:none;color:inherit}
+#patrozen-navigation .ptz-bar{max-width:1440px;width:calc(100% - 64px);height:76px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:24px}
+#patrozen-navigation .ptz-brand{display:flex;align-items:center;gap:11px;flex-shrink:0}
+#patrozen-navigation .ptz-mark{display:block;flex-shrink:0}
+#patrozen-navigation .ptz-wordmark{display:block;font-family:"Space Grotesk","Outfit",sans-serif;font-size:21px;font-weight:800;letter-spacing:1.1px;line-height:1.05;color:#f8fafc}
+#patrozen-navigation .ptz-wordmark small{display:block;margin-top:5px;color:#9eb2cb;font:600 8px/1.2 "Outfit",sans-serif;letter-spacing:1.35px}
+#patrozen-navigation .ptz-links{display:flex;align-items:center;justify-content:center;gap:6px}
+#patrozen-navigation .ptz-links>a,#patrozen-navigation summary{display:flex;align-items:center;gap:6px;white-space:nowrap;font-size:14px;font-weight:600;color:#cbd5e1;padding:11px 13px;border-radius:8px;cursor:pointer;line-height:1.3}
+#patrozen-navigation .ptz-links>a:hover,#patrozen-navigation summary:hover,#patrozen-navigation details[open]>summary,#patrozen-navigation .ptz-links>a[aria-current]{background:#1b2b45;color:#f8fafc}
+#patrozen-navigation summary{list-style:none}
+#patrozen-navigation summary::-webkit-details-marker{display:none}
+#patrozen-navigation details[open]>summary svg{transform:rotate(180deg)}
+#patrozen-navigation .ptz-dropdown{position:relative}
+#patrozen-navigation .ptz-dropdown-panel{position:absolute;top:calc(100% + 12px);left:50%;transform:translateX(-50%);width:310px;padding:14px;background:#111c30;border:1px solid #30435f;border-radius:14px;box-shadow:0 18px 45px #0006}
+#patrozen-navigation .ptz-eyebrow{display:block;padding:5px 10px 9px;color:#93c5fd;font-size:10px;letter-spacing:1.3px;font-weight:700}
+#patrozen-navigation .ptz-dropdown-panel a{display:block;padding:10px;border-radius:8px}
+#patrozen-navigation .ptz-dropdown-panel a:hover{background:#20324d}
+#patrozen-navigation .ptz-dropdown-panel strong{display:block;color:#f1f5f9;font-size:14px;font-weight:600}
+#patrozen-navigation .ptz-dropdown-panel small{display:block;color:#a7b8cf;font-size:12px;line-height:1.5;margin-top:3px}
+#patrozen-navigation .ptz-actions,#patrozen-navigation .ptz-mobile-actions{display:flex;align-items:center;gap:12px;flex-shrink:0}
+#patrozen-navigation .ptz-secondary,#patrozen-navigation .ptz-cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:0 15px;border-radius:9px;font-size:13px;font-weight:700;white-space:nowrap}
+#patrozen-navigation .ptz-secondary{color:#dbeafe}
+#patrozen-navigation .ptz-secondary:hover{background:#1b2b45}
+#patrozen-navigation .ptz-cta{background:#2563eb;color:white;border:1px solid #3b82f6;box-shadow:0 4px 16px #2563eb33}
+#patrozen-navigation .ptz-cta:hover{background:#1d4ed8}
+#patrozen-navigation .ptz-toggle{display:none;width:44px;height:44px;align-items:center;justify-content:center;background:#142139;color:#e2e8f0;border:1px solid #30435f;border-radius:10px;cursor:pointer}
+#patrozen-navigation .ptz-close-icon,#patrozen-navigation .ptz-mobile-actions{display:none}
+#patrozen-navigation .ptz-toggle[aria-expanded="true"] .ptz-menu-icon{display:none}
+#patrozen-navigation .ptz-toggle[aria-expanded="true"] .ptz-close-icon{display:block}
+#patrozen-navigation :is(a,button,summary):focus-visible{outline:2px solid #93c5fd;outline-offset:3px}
+html{scroll-padding-top:92px}
+@media(max-width:1060px){
+ #patrozen-navigation .ptz-bar{width:calc(100% - 36px);height:68px;gap:12px}
+ #patrozen-navigation .ptz-actions{display:none}
+ #patrozen-navigation .ptz-toggle{display:flex}
+ #patrozen-navigation .ptz-links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:4px;background:#0d1729;padding:14px 18px 20px;border-bottom:1px solid #30435f;max-height:calc(100dvh - 68px);overflow:auto;overscroll-behavior:contain}
+ #patrozen-navigation[data-menu-open="true"] .ptz-links{display:flex}
+ #patrozen-navigation .ptz-links>a,#patrozen-navigation summary{min-height:44px;justify-content:space-between;font-size:15px}
+ #patrozen-navigation .ptz-dropdown-panel{position:static;width:auto;transform:none;box-shadow:none;margin:5px 0 8px;background:#111c30}
+ #patrozen-navigation .ptz-mobile-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+ #patrozen-navigation .ptz-mobile-actions .ptz-secondary{border:1px solid #30435f}
+ html{scroll-padding-top:84px}
 }
-
-/* Reset ONLY inside the header */
-#panatomics-header *,
-#panatomics-header *::before,
-#panatomics-header *::after {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-    border: 0;
-    font: inherit;
-    color: inherit;
-    line-height: 1.4;
-    text-decoration: none;
-    list-style: none;
-    background: none;
+@media(max-width:380px){
+ #patrozen-navigation .ptz-bar{width:calc(100% - 24px)}
+ #patrozen-navigation .ptz-wordmark{font-size:18px}
+ #patrozen-navigation .ptz-wordmark small{font-size:7px;letter-spacing:1px}
+ #patrozen-navigation .ptz-mark{width:36px;height:36px}
+ #patrozen-navigation .ptz-mobile-actions{grid-template-columns:1fr}
 }
-
-/* Body offset to prevent hero collapse */
-body {
-    padding-top: var(--ph-total-height, 136px) !important;
-}
-
-#panatomics-header .pan-hdr-announce {
-    background: #1e1b4b;
-    color: #fff;
-    overflow: hidden;
-    height: var(--ph-announce-h);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: height .3s var(--ph-ease), opacity .3s var(--ph-ease);
-}
-#panatomics-header[data-scrolled="true"] .pan-hdr-announce {
-    height: 0;
-    opacity: 0;
-    pointer-events: none;
-}
-
-#panatomics-header .pan-hdr-announce-inner {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-size: 13px;
-    font-weight: 500;
-    padding: 0 16px;
-}
-
-#panatomics-header .pan-hdr-badge {
-    background: #f59e0b;
-    color: #0f172a;
-    font-size: 10px;
-    font-weight: 700;
-    text-transform: uppercase;
-    padding: 2px 6px;
-    border-radius: 4px;
-    letter-spacing: .05em;
-}
-
-#panatomics-header .pan-hdr-announce-text {
-    color: rgba(255, 255, 255, 0.85);
-}
-
-#panatomics-header .pan-hdr-announce-link {
-    color: #fff;
-    text-decoration: underline;
-    text-underline-offset: 3px;
-}
-
-#panatomics-header .pan-hdr-dock {
-    pointer-events: auto;
-    width: calc(100% - var(--ph-pad-x) * 2);
-    margin: var(--ph-pad-top) var(--ph-pad-x) 0;
-    height: var(--ph-h);
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 0 16px 0 24px;
-    background: rgba(255, 255, 255, 0.95);
-    border: 1px solid rgba(30, 27, 75, 0.08);
-    border-radius: var(--ph-r-dock);
-    backdrop-filter: saturate(180%) blur(20px);
-    -webkit-backdrop-filter: saturate(180%) blur(20px);
-    box-shadow: 0 4px 20px rgba(30, 27, 75, 0.06);
-    color: #1e1b4b;
-    transition: height .3s var(--ph-ease), margin .3s var(--ph-ease), background .3s var(--ph-ease);
-}
-
-#panatomics-header[data-scrolled="true"] .pan-hdr-dock {
-    height: var(--ph-h-shrunk);
-    margin-top: var(--ph-pad-top-shrunk);
-    box-shadow: 0 10px 30px rgba(30, 27, 75, 0.08);
-}
-
-#panatomics-header .pan-hdr-brand {
-    display: inline-flex;
-    align-items: center;
-    flex-shrink: 0;
-    height: 60px;
-    margin-right: 24px;
-    cursor: pointer;
-    transition: transform .3s cubic-bezier(.34, 1.56, .64, 1);
-}
-#panatomics-header .pan-hdr-brand:hover { transform: scale(1.04); }
-
-#panatomics-header .pan-hdr-brand img {
-    display: block;
-    height: 52px;
-    width: auto;
-    object-fit: contain;
-    transition: height .3s var(--ph-ease);
-}
-#panatomics-header[data-scrolled="true"] .pan-hdr-brand img { height: 40px; }
-
-#panatomics-header .pan-hdr-links {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
-    flex: 1;
-    min-width: 0;
-    height: 100%;
-}
-
-#panatomics-header .pan-hdr-links > a,
-#panatomics-header .pan-hdr-nav-trigger {
-    display: inline-flex;
-    align-items: center;
-    padding: 10px 16px;
-    border-radius: var(--ph-r-item);
-    color: #4f46e5;
-    font-size: 14.5px;
-    font-weight: 600;
-    white-space: nowrap;
-    cursor: pointer;
-    transition: color .2s ease, background .2s ease;
-}
-
-#panatomics-header .pan-hdr-links > a:hover,
-#panatomics-header .pan-hdr-nav-trigger:hover {
-    color: #1e1b4b;
-    background: rgba(79, 70, 229, 0.08);
-}
-
-#panatomics-header .pan-hdr-nav-item {
-    position: relative;
-    height: 100%;
-    display: flex;
-    align-items: center;
-}
-
-#panatomics-header .pan-hdr-mega-menu {
-    position: absolute;
-    top: 100%;
-    left: 50%;
-    transform: translateX(-50%) translateY(8px);
-    width: 280px;
-    opacity: 0;
-    visibility: hidden;
-    transition: all .25s var(--ph-ease);
-    padding-top: 12px;
-    pointer-events: none;
-}
-
-#panatomics-header .pan-hdr-nav-item:hover .pan-hdr-mega-menu {
-    opacity: 1;
-    visibility: visible;
-    transform: translateX(-50%) translateY(0);
-    pointer-events: auto;
-}
-
-#panatomics-header .pan-hdr-mega-inner {
-    background: #fff;
-    border: 1px solid rgba(30, 27, 75, 0.08);
-    border-radius: 14px;
-    box-shadow: 0 16px 40px rgba(30, 27, 75, 0.12);
-    padding: 8px;
-}
-
-#panatomics-header .pan-hdr-mega-link {
-    display: block;
-    padding: 12px;
-    border-radius: 10px;
-    transition: background .18s ease;
-}
-#panatomics-header .pan-hdr-mega-link:hover { background: #f8fafc; }
-
-#panatomics-header .pan-hdr-mega-text strong {
-    display: block;
-    font-size: 14px;
-    font-weight: 600;
-    color: #1e1b4b;
-}
-#panatomics-header .pan-hdr-mega-text span {
-    display: block;
-    margin-top: 2px;
-    font-size: 12.5px;
-    color: #64748b;
-}
-
-#panatomics-header .pan-hdr-mega-menu {
-    width: 390px;
-}
-#panatomics-header .pan-hdr-service-menu {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 4px 18px;
-    padding: 17px 18px 13px;
-}
-#panatomics-header .pan-hdr-service-group {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-}
-#panatomics-header .pan-hdr-menu-heading {
-    display: block;
-    padding: 5px 8px 9px;
-    color: #1e1b4b;
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: .08em;
-    text-transform: uppercase;
-}
-#panatomics-header .pan-hdr-service-group a {
-    display: block;
-    padding: 7px 8px;
-    border-radius: 7px;
-    color: #526078;
-    font-size: 12px;
-    font-weight: 600;
-    transition: color .18s ease, background .18s ease;
-}
-#panatomics-header .pan-hdr-service-group a:hover {
-    color: #4f46e5;
-    background: #f3f4ff;
-}
-#panatomics-header .pan-hdr-service-all {
-    grid-column: 1 / -1;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-top: 7px;
-    padding: 12px 8px 4px;
-    border-top: 1px solid #e8eaf2;
-    color: #4f46e5;
-    font-size: 12px;
-    font-weight: 800;
-}
-@media (max-width: 960px) {
-    #panatomics-header .pan-hdr-mega-menu { display: none; }
-}
-
-#panatomics-header .pan-hdr-actions {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    flex-shrink: 0;
-}
-
-#panatomics-header .pan-hdr-ghost {
-    padding: 8px 12px;
-    border-radius: var(--ph-r-item);
-    color: #4f46e5;
-    font-size: 14px;
-    font-weight: 600;
-    transition: color .18s ease, background .18s ease;
-}
-#panatomics-header .pan-hdr-ghost:hover {
-    color: #1e1b4b;
-    background: rgba(79, 70, 229, 0.08);
-}
-
-#panatomics-header .pan-hdr-solid {
-    display: inline-flex;
-    align-items: center;
-    height: 40px;
-    padding: 0 20px;
-    border-radius: var(--ph-r-item);
-    background: #4f46e5;
-    color: #fff;
-    font-size: 14px;
-    font-weight: 600;
-    transition: background .18s ease, transform .18s var(--ph-ease), box-shadow .2s ease;
-}
-#panatomics-header .pan-hdr-solid:hover {
-    background: #4338ca;
-    transform: translateY(-1px);
-    box-shadow: 0 4px 15px rgba(79, 70, 229, 0.3);
-}
-
-#panatomics-header .pan-hdr-avatar {
-    display: grid;
-    place-items: center;
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, #4f46e5, #f59e0b);
-    color: #fff;
-    font-size: 15px;
-    font-weight: 600;
-    box-shadow: 0 2px 8px rgba(79, 70, 229, 0.3);
-}
-
-#panatomics-header .pan-hdr-burger {
-    display: none;
-    position: relative;
-    width: 40px;
-    height: 40px;
-    border-radius: var(--ph-r-item);
-    cursor: pointer;
-}
-#panatomics-header .pan-hdr-burger span {
-    position: absolute;
-    left: 50%;
-    width: 20px;
-    height: 2px;
-    background: #1e1b4b;
-    transition: transform .3s var(--ph-ease), top .3s var(--ph-ease);
-}
-#panatomics-header .pan-hdr-burger span:nth-child(1) { top: calc(50% - 4px); transform: translateX(-50%); }
-#panatomics-header .pan-hdr-burger span:nth-child(2) { top: calc(50% + 4px); transform: translateX(-50%); }
-#panatomics-header .pan-hdr-burger[aria-expanded="true"] span:nth-child(1) { top: 50%; transform: translateX(-50%) rotate(45deg); }
-#panatomics-header .pan-hdr-burger[aria-expanded="true"] span:nth-child(2) { top: 50%; transform: translateX(-50%) rotate(-45deg); }
-
-#panatomics-header .pan-hdr-mobile {
-    pointer-events: auto;
-    width: calc(100% - var(--ph-pad-x) * 2);
-    margin: 8px var(--ph-pad-x) 0;
-    opacity: 0;
-    transform: translateY(-8px);
-    visibility: hidden;
-    transition: opacity .22s var(--ph-ease), transform .22s var(--ph-ease), visibility .22s;
-}
-#panatomics-header .pan-hdr-mobile.ph-open {
-    opacity: 1;
-    transform: translateY(0);
-    visibility: visible;
-}
-#panatomics-header .pan-hdr-mobile nav {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    padding: 8px;
-    background: #fff;
-    border: 1px solid rgba(30, 27, 75, 0.08);
-    border-radius: var(--ph-r-dock);
-    box-shadow: 0 12px 40px rgba(30, 27, 75, 0.12);
-}
-
-#panatomics-header .pan-hdr-mobile a {
-    padding: 12px 14px;
-    border-radius: var(--ph-r-item);
-    color: #4f46e5;
-    font-size: 15px;
-    font-weight: 600;
-    opacity: 0;
-    transform: translateX(-6px);
-}
-#panatomics-header .pan-hdr-mobile.ph-open a {
-    animation: phSlideIn .35s var(--ph-ease) forwards;
-    animation-delay: calc(var(--i, 0) * 35ms + 60ms);
-}
-@keyframes phSlideIn {
-    to { opacity: 1; transform: translateX(0); }
-}
-#panatomics-header .pan-hdr-mobile a.pan-hdr-mobile-primary {
-    margin-top: 4px;
-    background: #4f46e5;
-    color: #fff;
-    text-align: center;
-}
-
-@media (max-width: 960px) {
-    #panatomics-header .pan-hdr-links { display: none; }
-    #panatomics-header .pan-hdr-actions { margin-left: auto; }
-    #panatomics-header .pan-hdr-burger { display: block; }
-    #panatomics-header .pan-hdr-ghost { display: none; }
-}
-
-@media (max-width: 480px) {
-    #panatomics-header { --ph-pad-x: 8px; --ph-h: 72px; --ph-pad-top: 8px; --ph-announce-h: 36px; }
-    #panatomics-header[data-scrolled="true"] { --ph-h-shrunk: 60px; --ph-pad-top-shrunk: 6px; }
-    #panatomics-header .pan-hdr-dock { padding: 0 12px 0 16px; }
-    #panatomics-header .pan-hdr-brand img { height: 42px; }
-    #panatomics-header[data-scrolled="true"] .pan-hdr-brand img { height: 34px; }
-}
+@media(prefers-reduced-motion:reduce){#patrozen-navigation *{transition:none!important;animation:none!important}}
 </style>
-
-<style id="panatomics-header-visibility-fix">
-html body #panatomics-header {
-    position: fixed !important;
-    top: 0 !important;
-    right: 0 !important;
-    left: 0 !important;
-    display: block !important;
-    visibility: visible !important;
-    opacity: 1 !important;
-    z-index: 99999 !important;
-    transform: none !important;
-    overflow: visible !important;
-}
-html body #panatomics-header .pan-hdr-dock {
-    display: flex !important;
-    visibility: visible !important;
-    opacity: 1 !important;
-    pointer-events: auto !important;
-}
-html body #panatomics-header .pan-hdr-announce {
-    display: flex !important;
-    visibility: visible !important;
-}
-@media (max-width: 480px) {
-    html body {
-        padding-top: 116px !important;
-    }
-}
-</style>
-
-<style id="panatomics-header-spacing-fix">
-#panatomics-header {
-    --ph-h: 64px;
-    --ph-h-shrunk: 58px;
-    --ph-pad-top: 0px;
-    --ph-pad-top-shrunk: 0px;
-    --ph-announce-h: 32px;
-    --ph-total-height: 96px;
-}
-html body {
-    padding-top: 96px !important;
-}
-#panatomics-header .pan-hdr-dock {
-    height: var(--ph-h) !important;
-    margin-top: 0 !important;
-}
-#panatomics-header .pan-hdr-announce {
-    height: var(--ph-announce-h) !important;
-}
-#panatomics-header[data-scrolled="true"] {
-    --ph-total-height: 64px;
-}
-@media (max-width: 620px) {
-    #panatomics-header {
-        --ph-h: 58px;
-        --ph-h-shrunk: 54px;
-        --ph-pad-top: 0px;
-        --ph-announce-h: 30px;
-        --ph-total-height: 88px;
-    }
-    html body {
-        padding-top: 88px !important;
-    }
-    #panatomics-header .pan-hdr-dock {
-        padding-left: 14px;
-        padding-right: 14px;
-    }
-}
-</style>
-
-<script id="panatomics-header-script">
-(function () {
-    'use strict';
-    if (window.__panatomicsHeaderInit) return;
-    window.__panatomicsHeaderInit = true;
-
-    function init() {
-        var root = document.getElementById('panatomics-header');
-        var menu = document.getElementById('panHdrMobileMenu');
-        var burger = document.getElementById('panHdrMenuToggle');
-        if (!root) return;
-
-        var ticking = false;
-        function updateScroll() {
-            var y = window.scrollY || window.pageYOffset;
-            root.setAttribute('data-scrolled', y > 20 ? 'true' : 'false');
-            ticking = false;
-        }
-        window.addEventListener('scroll', function () {
-            if (!ticking) { ticking = true; requestAnimationFrame(updateScroll); }
-        }, { passive: true });
-        updateScroll();
-
-        function setMenu(open) {
-            if (!menu || !burger) return;
-            menu.classList.toggle('ph-open', open);
-            menu.setAttribute('aria-hidden', String(!open));
-            burger.setAttribute('aria-expanded', String(open));
-        }
-
-        if (burger) burger.addEventListener('click', function () {
-            setMenu(!menu.classList.contains('ph-open'));
-        });
-        if (menu) menu.querySelectorAll('a').forEach(function (a) {
-            a.addEventListener('click', function () { setMenu(false); });
-        });
-        document.addEventListener('keydown', function (e) {
-            if (e.key === 'Escape') setMenu(false);
-        });
-    }
-
-    if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', init);
-    } else {
-        init();
-    }
+<script id="patrozen-navigation-script">
+(function(){
+    const header=document.getElementById('patrozen-navigation');
+    if(!header)return;
+    const toggle=header.querySelector('.ptz-toggle');
+    const nav=header.querySelector('.ptz-links');
+    const dropdowns=Array.from(nav.querySelectorAll('details'));
+    const desktop=window.matchMedia('(min-width:1061px)');
+    function closeDropdowns(except){dropdowns.forEach(item=>{if(item!==except)item.open=false;});}
+    function setMenu(open){header.dataset.menuOpen=String(open);toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'Close navigation':'Open navigation');if(!open)closeDropdowns();}
+    toggle.addEventListener('click',()=>setMenu(toggle.getAttribute('aria-expanded')!=='true'));
+    dropdowns.forEach(item=>item.addEventListener('toggle',()=>{if(item.open)closeDropdowns(item);}));
+    header.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{setMenu(false);}));
+    document.addEventListener('click',event=>{if(!header.contains(event.target))setMenu(false);});
+    document.addEventListener('keydown',event=>{if(event.key!=='Escape')return;const opened=dropdowns.find(item=>item.open);if(opened){opened.open=false;opened.querySelector('summary').focus();}else if(toggle.getAttribute('aria-expanded')==='true'){setMenu(false);toggle.focus();}});
+    desktop.addEventListener('change',()=>setMenu(false));
 })();
 </script>
 
 
-<nav aria-label="Mobile navigation" class="mobile-menu" data-aos="flip-down" data-aos-duration="650" data-aos-easing="ease-out-cubic" id="mobileMenu">
+<nav hidden inert aria-hidden="true" aria-label="Legacy mobile navigation" class="mobile-menu" data-aos="flip-down" data-aos-duration="650" data-aos-easing="ease-out-cubic" id="mobileMenu">
 
 <a data-aos="flip-left" data-aos-duration="650" data-aos-easing="ease-out-cubic" href="#platform" onclick="closeMobileMenu()">Platform</a>
 
