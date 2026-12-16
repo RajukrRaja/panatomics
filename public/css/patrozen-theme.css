@@ -446,3 +446,89 @@ html body main #client-relationships .relationship-visual{border:0!important;bor
  html body main #resources .resource-card a{font-size:13px!important}
 }
 @media(prefers-reduced-motion:reduce){html body main :is(.operations-illustration,.handover-illustration,.followup-illustration,.resource-art,.manifesto-stamp strong){transform:none!important}}
+
+/* Compact editorial rhythm with progressive disclosure and a data-driven workflow. */
+html body main>section.section,html body main>section.pan-core-services{padding-block:clamp(46px,5.5vw,80px)!important}
+html body main :is(.expanded-section-heading,.pt-heading,.pan-cs-heading){margin-bottom:clamp(24px,3vw,38px)!important}
+html body main #services .ptz-sculpture{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(26px,4vw,56px);margin:26px 0 32px}
+html body main #services .ptz-sculpture-head{grid-column:1/-1}
+html body main #services .ptz-sculpture-row,html body main #services .ptz-sculpture-row:nth-of-type(even){grid-template-columns:minmax(95px,.6fr) minmax(0,1.4fr);gap:clamp(16px,2vw,28px);min-height:0;padding:24px 0!important}
+html body main #services .ptz-sculpture-row:nth-of-type(even) .ptz-sculpture-visual,html body main #services .ptz-sculpture-row:nth-of-type(even) .ptz-sculpture-copy{order:0;padding-left:0}
+html body main #services .ptz-sculpture-visual{aspect-ratio:1.15;min-height:100px}
+html body main #services .ptz-sculpture-object{width:86%;max-width:200px}
+html body main #services .ptz-sculpture-copy{padding:0}
+html body main #services .ptz-sculpture-category{font-size:10px;margin-bottom:8px;letter-spacing:.07em}
+html body main #services .ptz-sculpture-copy h3{font-size:clamp(22px,2.1vw,30px)!important;line-height:1.18!important;margin-bottom:8px!important}
+html body main #services .ptz-sculpture-copy p{font-size:14px!important;line-height:1.6!important;margin-bottom:14px!important}
+html body main #services .ptz-sculpture-actions{gap:10px 18px}
+html body main #services .ptz-sculpture-price strong{font-size:22px!important}
+html body main #services .ptz-sculpture-link{min-height:44px;padding:7px 12px;font-size:12px;gap:8px}
+html body main .ptz-fold{background:transparent!important;border:0!important;border-top:1px solid #40544b!important;border-radius:0!important;box-shadow:none!important;margin:0!important;padding:0!important;scroll-margin-top:112px}
+html body main .ptz-fold:last-child{border-bottom:1px solid #40544b!important}
+html body main .ptz-fold>summary{display:flex!important;align-items:center;gap:clamp(12px,2vw,24px);justify-content:space-between;cursor:pointer;list-style:none;padding:20px 0!important;min-height:56px;color:#f5f7f2!important}
+html body main .ptz-fold>summary::-webkit-details-marker{display:none}
+html body main .ptz-fold>summary>span:first-child{display:grid;gap:6px;flex:1;min-width:0}
+html body main .ptz-fold>summary strong{font-size:clamp(18px,2vw,24px);line-height:1.3;font-weight:650}
+html body main .ptz-fold>summary small{font-size:14px!important;line-height:1.6;color:#c0cdc4!important}
+html body main .ptz-fold-count{font-size:12px;color:#a9cf76;white-space:nowrap}
+html body main .ptz-fold-icon{position:relative;width:26px;height:26px;flex:0 0 26px;color:#d9f99d}
+html body main .ptz-fold-icon::before,html body main .ptz-fold-icon::after{content:'';position:absolute;left:5px;top:12px;width:16px;height:1.5px;background:currentColor;transition:transform .2s}
+html body main .ptz-fold-icon::after{transform:rotate(90deg)}
+html body main .ptz-fold[open]>summary .ptz-fold-icon::after{transform:rotate(0)}
+html body main .ptz-fold>summary:hover strong{color:#d9f99d}
+html body main .ptz-fold-body{padding:10px 0 24px;min-width:0}
+html body main #services .ptz-compare-intro{margin-bottom:12px}
+html body main #services .ptz-compare-intro h3{font-size:24px!important}
+html body main #digital-marketing .pan-cs-featured{margin-bottom:24px!important;gap:clamp(20px,4vw,48px)!important}
+html body main #digital-marketing .pan-cs-visual{min-height:210px!important;max-height:280px}
+html body main #digital-marketing .pan-cs-bottom-cta{margin-top:24px!important;padding:20px 0 0!important}
+html body main #digital-marketing .pan-cs-bottom-cta h3{font-size:clamp(21px,2vw,28px)!important}
+html body main #digital-marketing .ptz-marketing-fold .ptz-marketing-list{border-top:0}
+html body main .ptz-secondary-body{padding:10px 0 24px}
+html body main .ptz-secondary-body>section{padding:30px 0!important;background:transparent!important;border-top:1px solid #40544b!important;scroll-margin-top:110px}
+html body main .ptz-secondary-body>section:first-child{border-top:0!important}
+html body main .ptz-secondary-body>section>.container{width:100%!important;max-width:none!important}
+html body main .ptz-secondary-body .section-title{font-size:clamp(26px,3.2vw,42px)!important}
+html body main .ptz-flow{--ptz-progress:0%;min-width:0}
+html body main .ptz-flow-track{position:relative;display:grid;grid-template-columns:repeat(var(--ptz-steps,5),minmax(0,1fr));gap:8px;isolation:isolate;padding:12px 0 24px}
+html body main .ptz-flow-rail{position:absolute;height:2px;top:47px;left:calc(50% / var(--ptz-steps,5));right:calc(50% / var(--ptz-steps,5));background:#40544b;z-index:-1}
+html body main .ptz-flow-rail>span{display:block;height:100%;width:var(--ptz-progress);background:#d9f99d;box-shadow:0 0 16px #d9f99d66;transition:width .35s ease}
+html body main .ptz-flow-node{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0;cursor:pointer;border:0;background:transparent;padding:0 3px 8px;color:#f5f7f2;text-align:center;font:inherit}
+html body main .ptz-flow-orb{display:grid;place-items:center;width:70px;height:70px;border-radius:50%;border:1px solid #698a62;background:radial-gradient(circle at 32% 22%,#456b4a,#172c25 60%,#0b1314 100%);box-shadow:inset 0 1px 0 #d9f99d40,0 10px 24px #0005;font-size:20px;font-weight:650;color:#d9f99d;transition:transform .3s,box-shadow .3s}
+html body main .ptz-flow-node:is(.is-active,:hover) .ptz-flow-orb{transform:translateY(-4px);border-color:#d9f99d;box-shadow:0 0 22px #a9cf7655,0 12px 25px #0005}
+html body main .ptz-flow-node.is-complete .ptz-flow-orb{border-color:#d9f99d}
+html body main .ptz-flow-node.is-active .ptz-flow-orb{background:radial-gradient(circle at 30% 20%,#f3ffd4,#d9f99d 54%,#7ba65e);color:#15220c}
+html body main .ptz-flow-node strong{font-size:clamp(13px,1.5vw,17px);line-height:1.3}
+html body main .ptz-flow-node small{font-size:12px!important;line-height:1.4}
+html body main .ptz-flow-stage{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,.55fr);gap:clamp(22px,4vw,54px);padding:24px 0;border-top:1px solid #40544b;align-items:center}
+html body main .ptz-flow-stage[hidden]{display:none!important}
+html body main .ptz-flow-stage h3{font-size:clamp(24px,3vw,36px)!important;margin:6px 0 8px!important}
+html body main .ptz-flow-stage p{margin:0!important;font-size:15px!important;line-height:1.7!important;max-width:68ch}
+html body main .ptz-flow-output{border-left:1px solid #66875c;padding-left:22px;display:grid;gap:6px}
+html body main .ptz-flow-output small{font-size:11px!important;letter-spacing:.09em;text-transform:uppercase}
+html body main .ptz-flow-output strong{color:#d9f99d;font-size:17px;line-height:1.45}
+@media(max-width:850px){
+html body main #services .ptz-sculpture{grid-template-columns:minmax(0,1fr)}
+html body main #services .ptz-sculpture-row,html body main #services .ptz-sculpture-row:nth-of-type(even){grid-template-columns:minmax(110px,.5fr) minmax(0,1.5fr)}
+}
+@media(max-width:620px){
+html body main>section.section,html body main>section.pan-core-services{padding-block:44px!important}
+html body main #services .ptz-sculpture-row,html body main #services .ptz-sculpture-row:nth-of-type(even){grid-template-columns:92px minmax(0,1fr);gap:14px;padding:20px 0!important}
+html body main #services .ptz-sculpture-visual{aspect-ratio:.95;min-height:0}
+html body main #services .ptz-sculpture-coordinate{display:none}
+html body main #services .ptz-sculpture-copy h3{font-size:21px!important}
+html body main #services .ptz-sculpture-copy p{font-size:13px!important}
+html body main #services .ptz-sculpture-price strong{font-size:19px!important}
+html body main .ptz-fold>summary{gap:10px;padding:17px 0!important}
+html body main .ptz-fold-count{font-size:10px}
+html body main .ptz-fold>summary small{font-size:13px!important}
+html body main .ptz-flow-track{gap:4px;padding:10px 0 18px}
+html body main .ptz-flow-rail{top:31px}
+html body main .ptz-flow-orb{width:42px;height:42px;font-size:14px}
+html body main .ptz-flow-node{gap:7px;padding-inline:1px}
+html body main .ptz-flow-node strong{font-size:11px;overflow-wrap:anywhere}
+html body main .ptz-flow-node small{display:none}
+html body main .ptz-flow-stage{grid-template-columns:minmax(0,1fr);gap:18px}
+html body main .ptz-flow-output{padding-left:15px}
+}
+@media(prefers-reduced-motion:reduce){html body main .ptz-flow-rail>span,html body main .ptz-flow-orb{transition:none!important}}

@@ -1811,38 +1811,7 @@ html{scroll-padding-top:112px}
 
 <main>
 
-<section class="hero" id="top">
 
-<canvas id="panatomics-three-canvas" class="hero-three-canvas" aria-hidden="true"></canvas>
-
-<div class="container hero-grid">
-
-<div class="hero-copy">
-
-<div class="ptz-hero-kicker"><span aria-hidden="true"></span> TECHNOLOGY · AUTOMATION · GROWTH</div>
-<h1 class="hero-title" data-aos="zoom-in" data-aos-duration="700" data-aos-easing="ease-out-cubic">Build smarter.<br/><span class="line-two">Move with <span class="text-gradient typewriter-word" id="panatomicsTypewriter" data-words="clarity.|confidence.|purpose.|momentum." aria-label="clarity.">clarity.</span><span class="typewriter-cursor" aria-hidden="true"></span></span></h1>
-
-<p class="hero-description" data-aos="zoom-in-up" data-aos-duration="700" data-aos-easing="ease-out-cubic">From high-performing websites and mobile apps to CRM, automation and digital marketing — Patrozen brings the technology and strategy your business needs to move forward.</p>
-
-<div class="hero-actions"><a class="button button-primary" data-aos="zoom-in-down" data-aos-duration="700" data-aos-easing="ease-out-cubic" href="{{ $landingPrimaryUrl }}">{{ $landingPrimaryLabel }} <svg fill="none" height="15" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="15"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg></a><a class="button" data-aos="zoom-in-left" data-aos-duration="700" data-aos-easing="ease-out-cubic" href="#client-relationships"><svg fill="none" height="15" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24" width="15"><path d="m9 18 6-6-6-6"></path></svg>Explore our solutions</a></div>
-
-<div class="hero-proof hero-proof-honest"><strong data-aos="zoom-in-right" data-aos-duration="650" data-aos-easing="ease-out-cubic">Built around your workflow</strong><span> · Designed for everyday coordination</span></div></div>
-
-<div class="hero-footnote"><svg fill="none" height="14" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="14"><path d="m5 12 4 4L19 6"></path></svg>A clearer way to coordinate people, projects, and progress.</div>
-
-</div>
-
-<div aria-label="Subtle animated particle field" class="hero-particle-field">
-
-<canvas aria-hidden="true" data-aos="zoom-out" data-aos-duration="650" data-aos-easing="ease-out-cubic" id="panatomics-particles"></canvas>
-
-<div class="hero-particle-caption">Less friction · More focus · Better work</div>
-
-</div>
-
-</div>
-
-</section>
 
 
 
@@ -1906,328 +1875,11 @@ html{scroll-padding-top:112px}
 @media(max-width:620px){#services .service-compare-table{min-width:700px}#services .service-compare-table th,#services .service-compare-table td{padding:12px 10px}#services .service-compare-table .compare-row-label{width:120px}#services .compare-service-name{font-size:15px}#services .compare-plan-price{font-size:18px}}
 </style>
 
-<section class="section service-suite" id="services">
-    <div class="container">
-
-        <!-- Section Heading -->
-        <div class="expanded-section-heading services-heading">
-            <div>
-                <span class="section-label">Services &amp; solutions</span>
-                <h2 class="section-title">
-                    Digital solutions.<span class="text-gradient"> Built to move you forward.</span>
-                </h2>
-            </div>
-
-            <p class="section-copy">
-                Explore our development capabilities, then compare the available plans in one transparent table.
-            </p>
-        </div>
-
-        @php
-            $serviceList = collect($services ?? [])
-                ->filter(fn ($service) => (bool) $service->is_active)
-                ->values();
-
-            $servicePlanLists = $serviceList->map(fn ($service) =>
-                collect($service->pricingPlans ?? [])
-                    ->where('is_active', true)
-                    ->sortBy('price')
-                    ->values()
-            );
-
-            $maxPlanRows = max(
-                1,
-                (int) $servicePlanLists->map(fn ($plans) => $plans->count())->max()
-            );
-
-            $formatServicePrice = function ($amount, $currency = 'INR') {
-                $currency = $currency ?: 'INR';
-
-                return ($currency === 'INR' ? '₹' : $currency . ' ')
-                    . number_format((float) $amount, 0);
-            };
-        @endphp
-
-        @if ($serviceList->isNotEmpty())
-
-
-            <!-- Open, sculptural service showcase. All service content comes from the existing catalog. -->
-            <div class="ptz-sculpture">
-                <div class="ptz-sculpture-head">
-                    <span>CAPABILITIES / {{ str_pad($serviceList->count(), 2, '0', STR_PAD_LEFT) }}</span>
-                    <a href="#service-plan-comparison">Compare pricing <span aria-hidden="true">↓</span></a>
-                </div>
-                @foreach ($serviceList as $serviceIndex => $service)
-                    @php
-                        $showcasePlans = $servicePlanLists->get($serviceIndex, collect());
-                        $showcaseStarting = $showcasePlans->min('price') ?? $service->starting_price;
-                        $showcaseCurrency = $showcasePlans->first()?->currency ?? $service->currency ?? 'INR';
-                        $showcaseShape = $serviceIndex % 4;
-                    @endphp
-                    <article class="ptz-sculpture-row">
-                        <div class="ptz-sculpture-visual ptz-shape-{{ $showcaseShape }}" aria-hidden="true">
-                            <div class="ptz-sculpture-grid"></div>
-                            <div class="ptz-sculpture-orbit ptz-orbit-a"></div>
-                            <div class="ptz-sculpture-orbit ptz-orbit-b"></div>
-                            <div class="ptz-sculpture-object">
-                                <svg viewBox="0 0 240 190" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
-                                    <defs>
-                                        <linearGradient id="ptz-metal-{{ $service->id }}" x1="15" y1="10" x2="200" y2="170" gradientUnits="userSpaceOnUse"><stop stop-color="#efffd0"/><stop offset=".42" stop-color="#94bf72"/><stop offset="1" stop-color="#284938"/></linearGradient>
-                                        <linearGradient id="ptz-glass-{{ $service->id }}" x1="35" y1="25" x2="205" y2="175" gradientUnits="userSpaceOnUse"><stop stop-color="#426e50"/><stop offset="1" stop-color="#102021"/></linearGradient>
-                                    </defs>
-                                    @if ($showcaseShape === 0)
-                                        <path d="M26 55 52 32 215 50 215 148 188 170 26 151Z" fill="#182e28" stroke="#80ae75"/>
-                                        <path d="m26 55 162 18 27-23M188 73v97" stroke="#b4d891"/>
-                                        <path d="m26 55 162 18v78L26 133Z" fill="url(#ptz-glass-{{ $service->id }})" stroke="url(#ptz-metal-{{ $service->id }})" stroke-width="2"/>
-                                        <path d="m26 55 162 18v15L26 70Z" fill="#85aa72"/><circle cx="37" cy="64" r="2" fill="#102021"/><circle cx="44" cy="65" r="2" fill="#102021"/>
-                                        <path d="m76 92-13 11 13 14m55-18 13 14-13 11m-16-34-14 36" stroke="#d9f99d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-                                    @elseif ($showcaseShape === 1)
-                                        <path d="M77 18 145 30Q160 33 160 48V153Q160 165 148 172L136 179 67 164Q57 162 57 148V38Q57 24 77 18Z" fill="#284938" stroke="#8fbf79"/>
-                                        <path d="M69 25 133 36Q145 39 145 51V164Q145 177 133 174L69 161Q58 159 58 146V38Q58 22 69 25Z" fill="url(#ptz-metal-{{ $service->id }})"/>
-                                        <path d="M69 33 133 44Q137 45 137 51V162Q137 167 132 166L71 154Q65 153 65 146V40Q65 32 69 33Z" fill="url(#ptz-glass-{{ $service->id }})"/>
-                                        <path d="m91 42 21 4" stroke="#d9f99d" stroke-width="3" stroke-linecap="round"/><rect x="78" y="65" width="46" height="39" rx="8" transform="rotate(9 78 65)" fill="#b4d891" fill-opacity=".75"/><path d="m87 82 8 9 15-14M78 118l47 9m-47 4 31 6" stroke="#d9f99d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-                                        <path d="M166 68 202 58 218 81 181 93Z" fill="#b4d891" stroke="#d9f99d"/><path d="m181 93 37-12v31l-37 13-15-24V68" fill="#315b43" stroke="#8fbf79"/>
-                                    @elseif ($showcaseShape === 2)
-                                        <path d="m31 69 90-36 88 34-89 39Z" fill="url(#ptz-metal-{{ $service->id }})"/><path d="m31 69 89 37v68l-89-36Z" fill="url(#ptz-glass-{{ $service->id }})" stroke="#8fbf79"/><path d="m120 106 89-39v68l-89 39Z" fill="#335e45" stroke="#8fbf79"/>
-                                        <path d="m66 55 89 36v31l-21 9V100L45 63" fill="#e4fbb8" fill-opacity=".75"/><path d="m92 45 88 34" stroke="#254332" stroke-width="2"/><path d="m49 110 36 15m-36-4 23 10" stroke="#c5e4a3" stroke-width="3" stroke-linecap="round"/>
-                                        <path d="M94 36V29a26 26 0 0 1 52 0v7" stroke="#d9f99d" stroke-width="5" stroke-linecap="round"/>
-                                    @else
-                                        <path d="m120 19 84 48-84 49-84-49Z" fill="url(#ptz-metal-{{ $service->id }})"/><path d="m36 67 84 49v24L36 91Z" fill="#284938" stroke="#9dc486"/><path d="m120 116 84-49v24l-84 49Z" fill="#416f4d" stroke="#9dc486"/>
-                                        <path d="m36 104 84 48 84-48v23l-84 49-84-49Z" fill="url(#ptz-glass-{{ $service->id }})" stroke="#8fbf79"/><path d="M120 152v24" stroke="#8fbf79"/>
-                                        <path d="m82 61 22 29 16-34 15 34 23-29" stroke="#173024" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-                                    @endif
-                                </svg>
-                            </div>
-                            <span class="ptz-sculpture-coordinate">FIG. {{ str_pad($loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
-                        </div>
-                        <div class="ptz-sculpture-copy">
-                            <span class="ptz-sculpture-category"><span aria-hidden="true">{{ str_pad($loop->iteration, 2, '0', STR_PAD_LEFT) }} / </span>{{ $service->category?->name ?? 'Service' }}</span>
-                            <h3>{{ $service->name }}</h3>
-                            <p>{{ \Illuminate\Support\Str::limit(strip_tags($service->tagline ?: ($service->description ?? '')), 180) }}</p>
-                            <div class="ptz-sculpture-actions">
-                                <div class="ptz-sculpture-price">
-                                    @if (!is_null($showcaseStarting))
-                                        <small>Starting from</small>
-                                        <strong>{{ $formatServicePrice($showcaseStarting, $showcaseCurrency) }}</strong>
-                                    @else
-                                        <strong>Request pricing</strong>
-                                    @endif
-                                </div>
-                                <a class="ptz-sculpture-link" href="#contact" aria-label="Request a quote for {{ $service->name }}">Request a quote <span aria-hidden="true">↗</span></a>
-                            </div>
-                        </div>
-                    </article>
-                @endforeach
-            </div>
-
-            <div class="ptz-compare-intro" id="service-plan-comparison">
-                <span class="section-label">Plans &amp; pricing</span>
-                <h3>Compare services side by side.</h3>
-                <p>Explore the current plans, inclusions and delivery timelines.</p>
-            </div>
-
-            <!-- Main Comparison Table -->
-            <p class="ptz-table-scroll-note">Swipe or scroll horizontally to compare all services.</p>
-            <div class="service-compare-table-wrap" role="region" aria-label="Service pricing comparison" tabindex="0">
-                <table class="service-compare-table" style="--ptz-service-count: {{ $serviceList->count() }};">
-                    <thead>
-                        <tr>
-                            <th scope="col" class="compare-row-label">
-                                <span class="table-heading-eyebrow">OVERVIEW</span>
-                                <strong>Service details</strong>
-                            </th>
-
-                            @foreach ($serviceList as $service)
-                                <th scope="col">
-                                    <span class="compare-service-category">
-                                        {{ $service->category?->name ?? 'Service' }}
-                                    </span>
-
-                                    <strong class="compare-service-name">
-                                        {{ $service->name }}
-                                    </strong>
-
-                                    <p class="compare-service-description">
-                                        {{ \Illuminate\Support\Str::limit(
-                                            strip_tags($service->tagline ?: ($service->description ?? 'Professional solutions tailored to your business.')),
-                                            180
-                                        ) }}
-                                    </p>
-                                </th>
-                            @endforeach
-                        </tr>
-                    </thead>
-
-                    <tbody>
-                        <!-- Starting Price -->
-                        <tr class="compare-starting-row">
-                            <th class="compare-row-label">Starting price</th>
-
-                            @foreach ($serviceList as $serviceIndex => $service)
-                                @php
-                                    $plans = $servicePlanLists->get($serviceIndex, collect());
-                                    $starting = $plans->min('price') ?? $service->starting_price;
-                                @endphp
-
-                                <td data-service-name="{{ $service->name }}">
-                                    @if (!is_null($starting))
-                                        <strong class="compare-starting-price">
-                                            {{ $formatServicePrice($starting, $service->currency ?? 'INR') }}
-                                        </strong>
-                                        <span class="compare-price-caption">Starting from</span>
-                                    @else
-                                        <span class="compare-unavailable">Contact for pricing</span>
-                                    @endif
-                                </td>
-                            @endforeach
-                        </tr>
-
-                        <!-- Pricing Plans -->
-                        @for ($planIndex = 0; $planIndex < $maxPlanRows; $planIndex++)
-                            <tr>
-                                <th class="compare-row-label">
-
-
-                                    {{ ['Plan 1', 'Plan 2', 'Plan 3'][$planIndex] ?? 'Plan ' . ($planIndex + 1) }}
-                                </th>
-
-                                @foreach ($serviceList as $serviceIndex => $service)
-                                    @php
-                                        $plans = $servicePlanLists->get($serviceIndex, collect());
-                                        $plan = $plans->get($planIndex);
-                                    @endphp
-
-                                    <td data-service-name="{{ $service->name }}">
-                                        @if ($plan)
-                                            <div class="compare-plan-name">
-                                                {{ $plan->name }}
-
-                                                @if ($plan->is_featured)
-                                                    <span class="compare-popular">Popular</span>
-                                                @endif
-                                            </div>
-
-                                            <div class="compare-plan-price">
-                                                {{ $formatServicePrice(
-                                                    $plan->price,
-                                                    $plan->currency ?? $service->currency ?? 'INR'
-                                                ) }}
-                                            </div>
-
-                                            @if ($plan->compare_at_price && $plan->compare_at_price > $plan->price)
-                                                <del class="compare-old-price">
-                                                    {{ $formatServicePrice(
-                                                        $plan->compare_at_price,
-                                                        $plan->currency ?? $service->currency ?? 'INR'
-                                                    ) }}
-                                                </del>
-                                            @endif
-
-                                            <div class="compare-plan-meta">
-                                                <span>Delivery</span>
-                                                <strong>
-                                                    {{ $plan->delivery_days ? $plan->delivery_days . ' days' : 'To be agreed' }}
-                                                </strong>
-                                            </div>
-
-                                            <div class="compare-plan-meta">
-                                                <span>Revisions</span>
-                                                <strong>
-                                                    {{ $plan->unlimited_revisions ? 'Unlimited' : ($plan->revision_limit ?? 'To be agreed') }}
-                                                </strong>
-                                            </div>
-
-                                            @if (is_array($plan->features) && count($plan->features))
-                                                <ul class="compare-features">
-                                                    @foreach (array_slice($plan->features, 0, 5) as $feature)
-                                                        @php
-                                                            $featureText = is_array($feature)
-                                                                ? ($feature['name'] ?? $feature['title'] ?? '')
-                                                                : $feature;
-                                                        @endphp
-
-                                                        @if (filled($featureText))
-                                                            <li>
-                                                                <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                                                                    <path d="m4 10 4 4 8-8"
-                                                                          stroke="currentColor"
-                                                                          stroke-width="1.8"
-                                                                          stroke-linecap="round"
-                                                                          stroke-linejoin="round"/>
-                                                                </svg>
-                                                                <span>{{ $featureText }}</span>
-                                                            </li>
-                                                        @endif
-                                                    @endforeach
-                                                </ul>
-                                            @endif
-                                        @else
-                                            <span class="compare-unavailable">Not available</span>
-                                        @endif
-                                    </td>
-                                @endforeach
-                            </tr>
-                        @endfor
-
-                        <!-- One Quote Button Per Service -->
-                        <tr class="compare-cta-row">
-                            <th class="compare-row-label">Next step</th>
-
-                            @foreach ($serviceList as $service)
-                                <td data-service-name="{{ $service->name }}">
-                                    <a class="compare-choose"
-                                       href="#contact"
-                                       aria-label="Request a quote for {{ $service->name }}">
-                                        <span>Request a quote</span>
-                                        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                                            <path d="M4 10h12m-5-5 5 5-5 5"
-                                                  stroke="currentColor"
-                                                  stroke-width="1.8"
-                                                  stroke-linecap="round"
-                                                  stroke-linejoin="round"/>
-                                        </svg>
-                                    </a>
-                                </td>
-                            @endforeach
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
 
 
 
-        @else
-            <p class="service-empty-state">
-                Services are coming soon. Published and active services will appear here automatically.
-            </p>
-        @endif
 
-        <p class="section-footnote">
-            Plan details, deliverables and delivery timelines depend on the confirmed scope.
-            Contact us for a tailored proposal.
-        </p>
 
-    </div>
-</section>
-
-<section class="section pan-route-directory" id="all-pages">
-    <div class="container">
-        <div class="pan-route-heading">
-            <div>
-                <span class="section-label">Explore Patrozen</span>
-                <h2 class="section-title">Every page. <span class="text-gradient">One place to start.</span></h2>
-            </div>
-            <p class="section-copy">A simple directory to reach every public page, service, resource and policy without searching through cards.</p>
-        </div>
-        <div class="pan-route-plain-grid">
-            <div class="pan-route-plain-group"><span>01 / Services</span><h3>Services &amp; solutions</h3><a href="{{ route('services.index') }}">All services</a><a href="{{ route('service-categories.index') }}">Service categories</a><a href="{{ route('industries.index') }}">Industries we serve</a><a href="{{ route('pricing') }}">Pricing &amp; plans</a><a href="{{ route('how-we-work') }}">Our delivery process</a><a href="{{ route('contact') }}">Request a consultation</a></div>
-            <div class="pan-route-plain-group"><span>02 / Work</span><h3>Projects &amp; collaboration</h3><a href="{{ route('case-studies.index') }}">Case studies</a><a href="{{ route('portfolio') }}">Portfolio</a><a href="{{ route('testimonials') }}">Client testimonials</a><a href="{{ route('team.index') }}">Meet the team</a><a href="{{ route('careers') }}">Careers</a><a href="{{ route('contact') }}">Business collaboration</a></div>
-            <div class="pan-route-plain-group"><span>03 / Knowledge</span><h3>Blogs &amp; resources</h3><a href="{{ route('blog.index') }}">Latest articles</a><a href="{{ route('faq') }}">Frequently asked questions</a><a href="{{ route('sitemap') }}">Website sitemap</a><a href="{{ route('about') }}">About Patrozen</a><a href="{{ route('how-we-work') }}">How we work</a><a href="{{ route('contact') }}">Ask a question</a></div>
-            <div class="pan-route-plain-group"><span>04 / Policies</span><h3>Policies &amp; information</h3><a href="{{ route('privacy') }}">Privacy policy</a><a href="{{ route('terms') }}">Terms &amp; conditions</a><a href="{{ route('cookies') }}">Cookie policy</a><a href="{{ route('refund') }}">Refund policy</a><a href="{{ route('faq') }}">Customer FAQs</a><a href="{{ route('contact') }}">Policy questions</a></div>
-            <div class="pan-route-plain-group"><span>05 / Account</span><h3>Your workspace</h3><a href="{{ route('register') }}">Create an account</a><a href="{{ route('login') }}">Sign in</a><a href="{{ route('dashboard') }}">Open dashboard</a><a href="{{ route('contact') }}">Get support</a></div>
-        </div>
-    </div>
-</section>
 
 <style>
 /* =========================================
@@ -3024,96 +2676,8 @@ $testimonials = [
 ];
 @endphp
 
-<section class="section panatomics-testimonials" id="testimonials">
-    <div class="container">
-
-        <div class="pt-heading">
-            <div class="pt-heading-main">
-                <span class="pt-eyebrow">
-                    <span class="pt-eyebrow-line"></span>
-                    CLIENT EXPERIENCES
-                </span>
-
-                <h2 class="pt-title"
-                    data-aos="zoom-out-up"
-                    data-aos-duration="700"
-                    data-aos-easing="ease-out-cubic">
-                    Good work builds trust.<br>
-                    <span>Great partnerships build growth.</span>
-                </h2>
-            </div>
-
-            <p class="pt-intro"
-               data-aos="zoom-out-down"
-               data-aos-duration="700"
-               data-aos-easing="ease-out-cubic">
-                At Patrozen, we bring strategy, design and technology together
-                to help businesses create better digital experiences, improve
-                workflows and build solutions around their goals.
-            </p>
-        </div>
-
-        <div class="pt-grid">
-            @foreach ($testimonials as $index => $testimonial)
-                <article class="pt-card"
-                         data-aos="fade-up"
-                         data-aos-delay="{{ ($index % 3) * 100 }}"
-                         data-aos-duration="700"
-                         data-aos-once="true">
-
-                    <div class="pt-card-top">
-                        <span class="pt-quote" aria-hidden="true">“</span>
-                        <span class="pt-number">
-                            {{ str_pad($index + 1, 2, '0', STR_PAD_LEFT) }}
-                        </span>
-                    </div>
-
-                    <span class="pt-service">
-                        {{ $testimonial['service'] }}
-                    </span>
-
-                    <p class="pt-review">
-                        {{ $testimonial['review'] }}
-                    </p>
-
-                    <div class="pt-author">
-                        <div class="pt-avatar">
-                            {{ $testimonial['initials'] }}
-                        </div>
-
-                        <div class="pt-author-info">
-                            <h3>{{ $testimonial['name'] }}</h3>
-
-                            <p class="pt-location">
-                                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                                    <path d="M20 10C20 15 12 22 12 22S4 15 4 10A8 8 0 1 1 20 10Z"
-                                          stroke="currentColor"
-                                          stroke-width="1.8"/>
-                                    <circle cx="12" cy="10" r="2.5"
-                                            stroke="currentColor"
-                                            stroke-width="1.8"/>
-                                </svg>
-                                {{ $testimonial['location'] }}
-                            </p>
-                        </div>
-
-                        <span class="pt-google-icon" title="Google">
-                            <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                                <path fill="#4285F4" d="M43.6 24.5c0-1.4-.1-2.8-.4-4.1H24v7.8h11a9.4 9.4 0 0 1-4.1 6.2l6.6 5.1c3.9-3.6 6.1-8.8 6.1-15Z"/>
-                                <path fill="#34A853" d="M24 44c5.5 0 10.1-1.8 13.5-4.9l-6.6-5.1c-1.8 1.2-4.1 1.9-6.9 1.9-5.3 0-9.8-3.6-11.4-8.4l-6.8 5.2A20.4 20.4 0 0 0 24 44Z"/>
-                                <path fill="#FBBC05" d="M12.6 27.5a12 12 0 0 1 0-7.1l-6.8-5.2a20.1 20.1 0 0 0 0 17.5l6.8-5.2Z"/>
-                                <path fill="#EA4335" d="M24 12c3 0 5.7 1 7.8 3.1l5.8-5.8C34.1 6 29.5 4 24 4A20.4 20.4 0 0 0 5.8 15.2l6.8 5.2C14.2 15.6 18.7 12 24 12Z"/>
-                            </svg>
-                        </span>
-                    </div>
-                </article>
-            @endforeach
-        </div>
 
 
-
-    </div>
-</section>
 
 <style>
 #testimonials.panatomics-testimonials {
@@ -4253,253 +3817,23 @@ html[data-theme="dark"] .pan-cs-bottom-cta,
 
 
 
-<section class="section trust-section" id="trust">
-<div class="container">
-<div class="expanded-section-heading"><div><span class="section-label">A considered approach</span><h2 class="section-title" data-aos="fade-up-left" data-aos-duration="700" data-aos-easing="ease-out-cubic">Clarity includes <span class="text-gradient">how work is handled.</span></h2></div><p class="section-copy" data-aos="fade-up-right" data-aos-duration="700" data-aos-easing="ease-out-cubic">Good software should make its boundaries understandable. Confirm the exact security, privacy, and data-handling arrangements for your deployment before relying on them.</p></div>
-<div class="trust-grid">
-<article class="trust-card" data-aos="fade-down-left" data-aos-delay="0" data-aos-duration="700" data-aos-easing="ease-out-cubic" data-aos-once="true"><span class="trust-icon">◈</span><h3 data-aos="fade-down-right" data-aos-duration="700" data-aos-easing="ease-out-cubic">Role-aware access</h3><p data-aos="flip-up" data-aos-duration="700" data-aos-easing="ease-out-cubic">Plan who needs access to each part of the workspace and align permissions with responsibilities.</p></article>
-<article class="trust-card" data-aos="flip-down" data-aos-delay="80" data-aos-duration="700" data-aos-easing="ease-out-cubic" data-aos-once="true"><span class="trust-icon">⌕</span><h3 data-aos="flip-left" data-aos-duration="700" data-aos-easing="ease-out-cubic">Clear data practices</h3><p data-aos="flip-right" data-aos-duration="700" data-aos-easing="ease-out-cubic">Agree what information is collected, who can see it, how it is retained, and how requests are handled.</p></article>
-<article class="trust-card" data-aos="slide-up" data-aos-delay="160" data-aos-duration="700" data-aos-easing="ease-out-cubic" data-aos-once="true"><span class="trust-icon">↗</span><h3 data-aos="slide-down" data-aos-duration="700" data-aos-easing="ease-out-cubic">Defined implementation</h3><p data-aos="slide-left" data-aos-duration="700" data-aos-easing="ease-out-cubic">Confirm scope, dependencies, ownership, and support expectations before rollout.</p></article>
-<article class="trust-card" data-aos="slide-right" data-aos-delay="240" data-aos-duration="700" data-aos-easing="ease-out-cubic" data-aos-once="true"><span class="trust-icon">◎</span><h3 data-aos="zoom-in" data-aos-duration="700" data-aos-easing="ease-out-cubic">Transparent communication</h3><p data-aos="zoom-in-up" data-aos-duration="700" data-aos-easing="ease-out-cubic">Keep decisions, limitations, and next steps visible instead of hiding them behind vague promises.</p></article>
-</div>
-<div class="trust-disclaimer"><span aria-hidden="true">ⓘ</span><p data-aos="zoom-in-down" data-aos-duration="700" data-aos-easing="ease-out-cubic">Security certifications, uptime guarantees, and compliance claims are not displayed unless verified for the actual product and hosting environment.</p></div>
-</div>
-</section>
 
-<section class="cta-section" id="contact">
-<div class="container"><div class="cta-card"><div class="cta-copy"><h2 class="cta-title" data-aos="fade-left" data-aos-duration="700" data-aos-easing="ease-out-cubic">Give your best work a better place to happen.</h2><p class="cta-description" data-aos="fade-right" data-aos-duration="700" data-aos-easing="ease-out-cubic">Connect the people, projects, and information that move your business forward. Start with a clearer workspace and build from there.</p></div><div class="cta-actions"><a class="button" data-aos="fade-up-left" data-aos-duration="700" data-aos-easing="ease-out-cubic" href="{{ $landingPrimaryUrl }}">{{ $landingPrimaryLabel }} <svg fill="none" height="14" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="14"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg></a><button class="button secondary" data-aos="fade-up-right" data-aos-duration="700" data-aos-easing="ease-out-cubic" onclick="openContactModal()" type="button">Talk to the team</button><div class="cta-footnote">No obligation · Start with a conversation</div></div></div></div>
-</section>
-<section class="section manifesto-section" id="manifesto">
-<div class="container manifesto-layout">
-<div class="manifesto-stamp"><span>THE PATROZEN<br/>POINT OF VIEW</span><strong data-aos="fade-down-left" data-aos-duration="650" data-aos-easing="ease-out-cubic">Work<br/>should<br/><em data-aos="fade-down-right" data-aos-duration="650" data-aos-easing="ease-out-cubic">flow.</em></strong><span class="stamp-orbit">LESS FRICTION · MORE FOCUS</span></div>
-<div class="manifesto-copy"><span class="section-label">Our point of view</span><h2 class="section-title" data-aos="flip-up" data-aos-duration="700" data-aos-easing="ease-out-cubic">Tools should make the work feel <span class="text-gradient">lighter.</span></h2><p class="section-copy" data-aos="flip-down" data-aos-duration="700" data-aos-easing="ease-out-cubic">The best systems do not ask teams to become experts in another complicated tool. They make the next step easier to see, the owner easier to identify, and the bigger picture easier to understand.</p><div class="manifesto-points"><div><b>01</b><span><strong data-aos="flip-left" data-aos-duration="650" data-aos-easing="ease-out-cubic">Make it understandable</strong><small data-aos="flip-right" data-aos-duration="650" data-aos-easing="ease-out-cubic">Clear language beats needless complexity.</small></span></div><div><b>02</b><span><strong data-aos="slide-up" data-aos-duration="650" data-aos-easing="ease-out-cubic">Keep people in context</strong><small data-aos="slide-down" data-aos-duration="650" data-aos-easing="ease-out-cubic">Work is easier when decisions and ownership are visible.</small></span></div><div><b>03</b><span><strong data-aos="slide-left" data-aos-duration="650" data-aos-easing="ease-out-cubic">Improve one step at a time</strong><small data-aos="slide-right" data-aos-duration="650" data-aos-easing="ease-out-cubic">Useful progress matters more than a big-bang rollout.</small></span></div></div></div>
-</div>
-</section>
 
-<section class="section feature-detail-section" id="client-relationships">
-<div class="container feature-detail-grid">
-<div class="feature-detail-copy"><span class="section-label">Client relationships</span><h2 class="section-title" data-aos="fade-right" data-aos-duration="700" data-aos-easing="ease-out-cubic">Make every client conversation <span class="text-gradient">count.</span></h2><p class="section-copy" data-aos="fade-up-left" data-aos-duration="700" data-aos-easing="ease-out-cubic">Give your team a consistent way to track conversations, understand commitments, and follow through without relying on scattered notes or memory.</p><ul class="check-list"><li data-aos="fade-up-right" data-aos-duration="700" data-aos-easing="ease-out-cubic" data-aos-once="true">Keep key contact details in one agreed place</li><li data-aos="fade-down-left" data-aos-duration="700" data-aos-easing="ease-out-cubic" data-aos-once="true">Make follow-ups and next steps easier to spot</li><li data-aos="fade-down-right" data-aos-duration="700" data-aos-easing="ease-out-cubic" data-aos-once="true">Connect relationship context to ongoing work</li><li data-aos="flip-up" data-aos-duration="700" data-aos-easing="ease-out-cubic" data-aos-once="true">Set expectations before automating any process</li></ul><a class="button button-primary" data-aos="flip-down" data-aos-duration="700" data-aos-easing="ease-out-cubic" href="#contact">Discuss client workflows <span aria-hidden="true">↗</span></a></div>
-<div class="relationship-visual"><div class="relationship-visual-top"><span>RELATIONSHIP JOURNEY</span><span class="relationship-mini-pill">A clearer view</span></div><div class="relationship-track"><div class="relationship-track-line"></div><div class="relationship-stage"><span>01</span><div><strong data-aos="flip-left" data-aos-duration="650" data-aos-easing="ease-out-cubic">First contact</strong><small data-aos="flip-right" data-aos-duration="650" data-aos-easing="ease-out-cubic">Capture the context</small></div><b>↘</b></div><div class="relationship-stage"><span>02</span><div><strong data-aos="slide-up" data-aos-duration="650" data-aos-easing="ease-out-cubic">Follow-up</strong><small data-aos="slide-down" data-aos-duration="650" data-aos-easing="ease-out-cubic">Agree the next step</small></div><b>↗</b></div><div class="relationship-stage"><span>03</span><div><strong data-aos="slide-left" data-aos-duration="650" data-aos-easing="ease-out-cubic">Active work</strong><small data-aos="slide-right" data-aos-duration="650" data-aos-easing="ease-out-cubic">Keep commitments visible</small></div><b>◎</b></div><div class="relationship-stage"><span>04</span><div><strong data-aos="zoom-in" data-aos-duration="650" data-aos-easing="ease-out-cubic">Long-term trust</strong><small data-aos="zoom-in-up" data-aos-duration="650" data-aos-easing="ease-out-cubic">Close the loop</small></div><b>✓</b></div></div><div class="relationship-bottom"><span class="relationship-bottom-mark">P</span><span><strong data-aos="zoom-in-down" data-aos-duration="650" data-aos-easing="ease-out-cubic">Context stays connected</strong><small data-aos="zoom-in-left" data-aos-duration="650" data-aos-easing="ease-out-cubic">Illustrative workflow concept — not a live customer record</small></span></div></div>
-</div>
-</section>
-<section class="section operations-section" id="operations">
-<div class="container">
-<div class="expanded-section-heading"><div><span class="section-label">Operations &amp; delivery</span><h2 class="section-title" data-aos="zoom-in-right" data-aos-duration="700" data-aos-easing="ease-out-cubic">Fewer dropped handovers. <span class="text-gradient">Clearer ownership.</span></h2></div><p class="section-copy" data-aos="zoom-out" data-aos-duration="700" data-aos-easing="ease-out-cubic">When a task crosses from one person or team to another, the next step should not depend on someone remembering to ask.</p></div>
-<div class="operations-grid"><article class="operations-card operations-card-dark" data-aos="zoom-out-up" data-aos-delay="0" data-aos-duration="700" data-aos-easing="ease-out-cubic" data-aos-once="true"><span class="operations-index">01 — VISIBILITY</span><div class="operations-illustration"><span class="op-line"></span><span class="op-dot op-dot-one"></span><span class="op-dot op-dot-two"></span><span class="op-dot op-dot-three"></span><span class="op-chip op-chip-one">Owner</span><span class="op-chip op-chip-two">Next step</span></div><h3 data-aos="zoom-out-down" data-aos-duration="700" data-aos-easing="ease-out-cubic">Know where work stands</h3><p data-aos="zoom-out-left" data-aos-duration="700" data-aos-easing="ease-out-cubic">Make status and next action understandable without a long chain of messages.</p></article><article class="operations-card" data-aos="zoom-out-right" data-aos-delay="80" data-aos-duration="700" data-aos-easing="ease-out-cubic" data-aos-once="true"><span class="operations-index">02 — HANDOVERS</span><div class="handover-illustration"><span>A</span><i>→</i><span>B</span><i>→</i><span>C</span></div><h3 data-aos="fade" data-aos-duration="700" data-aos-easing="ease-out-cubic">Pass context along</h3><p data-aos="fade-up" data-aos-duration="700" data-aos-easing="ease-out-cubic">Keep the important details attached when work moves between people.</p></article><article class="operations-card" data-aos="fade-down" data-aos-delay="160" data-aos-duration="700" data-aos-easing="ease-out-cubic" data-aos-once="true"><span class="operations-index">03 — FOLLOW-THROUGH</span><div class="followup-illustration"><span>✓</span><span>✓</span><span class="followup-pending">…</span></div><h3 data-aos="fade-left" data-aos-duration="700" data-aos-easing="ease-out-cubic">Close the loop</h3><p data-aos="fade-right" data-aos-duration="700" data-aos-easing="ease-out-cubic">Make outstanding actions easier to notice and completed work easier to confirm.</p></article></div>
-</div>
-</section>
-<section class="section roles-section" id="roles">
-<div class="container">
-<div class="expanded-section-heading"><div><span class="section-label">Designed around people</span><h2 class="section-title" data-aos="fade-up-left" data-aos-duration="700" data-aos-easing="ease-out-cubic">One business. <span class="text-gradient">Different points of view.</span></h2></div><p class="section-copy" data-aos="fade-up-right" data-aos-duration="700" data-aos-easing="ease-out-cubic">Teams need different levels of detail. A useful workspace gives each role relevant context without making everyone navigate the same clutter.</p></div>
-<div class="roles-list"><article data-aos="fade-down-left" data-aos-delay="0" data-aos-duration="700" data-aos-easing="ease-out-cubic" data-aos-once="true"><span class="role-avatar role-avatar-purple">L</span><div><h3 data-aos="fade-down-right" data-aos-duration="700" data-aos-easing="ease-out-cubic">Leadership</h3><p data-aos="flip-up" data-aos-duration="700" data-aos-easing="ease-out-cubic">Understand priorities, ownership, and where attention may be needed.</p></div><span class="role-arrow">↗</span></article><article data-aos="flip-down" data-aos-delay="80" data-aos-duration="700" data-aos-easing="ease-out-cubic" data-aos-once="true"><span class="role-avatar role-avatar-mint">O</span><div><h3 data-aos="flip-left" data-aos-duration="700" data-aos-easing="ease-out-cubic">Operations</h3><p data-aos="flip-right" data-aos-duration="700" data-aos-easing="ease-out-cubic">Coordinate active work, handovers, and everyday follow-through.</p></div><span class="role-arrow">↗</span></article><article data-aos="slide-up" data-aos-delay="160" data-aos-duration="700" data-aos-easing="ease-out-cubic" data-aos-once="true"><span class="role-avatar role-avatar-peach">C</span><div><h3 data-aos="slide-down" data-aos-duration="700" data-aos-easing="ease-out-cubic">Client-facing teams</h3><p data-aos="slide-left" data-aos-duration="700" data-aos-easing="ease-out-cubic">Keep conversations, commitments, and next steps connected.</p></div><span class="role-arrow">↗</span></article><article data-aos="slide-right" data-aos-delay="240" data-aos-duration="700" data-aos-easing="ease-out-cubic" data-aos-once="true"><span class="role-avatar role-avatar-blue">I</span><div><h3 data-aos="zoom-in" data-aos-duration="700" data-aos-easing="ease-out-cubic">Individual contributors</h3><p data-aos="zoom-in-up" data-aos-duration="700" data-aos-easing="ease-out-cubic">See what matters today and understand how work fits together.</p></div><span class="role-arrow">↗</span></article></div>
-</div>
-</section>
 
-<section class="pan-core-services" id="digital-marketing">
-    <div class="pan-cs-container">
 
-        <header class="pan-cs-heading">
-            <div class="pan-cs-heading-copy">
-                <span class="pan-cs-label">END-TO-END DIGITAL GROWTH</span>
-                <h2>Digital marketing solutions <span>built around your goals.</span></h2>
-            </div>
-            <p>From search visibility and content strategy to social media growth and website maintenance, Patrozen helps businesses build a stronger digital presence.</p>
-        </header>
 
-        <div class="pan-cs-featured">
-            <div class="pan-cs-featured-content">
-                <span class="pan-cs-eyebrow"><span class="pan-cs-live-dot"></span> DIGITAL GROWTH, CONNECTED</span>
-                <h3>One clear strategy. Multiple ways to grow.</h3>
-                <p>Bring search, content, social media, and website performance together with services shaped around your business priorities.</p>
-                <a href="#contact" class="pan-cs-cta">Discuss your goals <span>↗</span></a>
-            </div>
 
-            <div class="pan-cs-visual" aria-hidden="true">
-                <div class="pan-cs-orbit pan-cs-orbit-one"></div>
-                <div class="pan-cs-orbit pan-cs-orbit-two"></div>
-                <div class="pan-cs-orbit pan-cs-orbit-three"></div>
 
-                <div class="pan-cs-center-mark">
-                    <img src="{{ asset('images/patrozen-logo.svg') }}" alt="Patrozen Logo" width="180" height="39" loading="lazy" decoding="async">
-                </div>
 
-                <span class="pan-cs-orbit-node pan-cs-node-one">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                        <path d="M3 17 9 11l4 4 8-9"/>
-                        <path d="M15 6h6v6"/>
-                    </svg>
-                </span>
 
-                <span class="pan-cs-orbit-node pan-cs-node-two">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                        <circle cx="10.8" cy="10.8" r="6.8"/>
-                        <path d="m16 16 4.5 4.5"/>
-                    </svg>
-                </span>
 
-                <span class="pan-cs-orbit-node pan-cs-node-three">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                        <path d="M4 19V5M4 19h16"/>
-                        <path d="m7 15 3-4 3 2 5-7"/>
-                    </svg>
-                </span>
 
-                <span class="pan-cs-orbit-node pan-cs-node-four">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                        <path d="M12 3 20 6v5c0 5-3.4 8.2-8 10-4.6-1.8-8-5-8-10V6z"/>
-                        <path d="m9 12 2 2 4-4"/>
-                    </svg>
-                </span>
 
-                <span class="pan-cs-float-label pan-cs-float-top">Search visibility</span>
-                <span class="pan-cs-float-label pan-cs-float-bottom">Sustainable growth</span>
-            </div>
-        </div>
 
-        <div class="pan-cs-category-heading">
-            <div>
-                <span class="pan-cs-category-kicker">01 / SEARCH VISIBILITY</span>
-                <h3>SEO Services</h3>
-            </div>
-            <p>Build a stronger search foundation, reach the right audience, and measure progress with clear reporting.</p>
-        </div>
 
-        <div class="ptz-marketing-list">
-            <article class="ptz-marketing-row"><div class="ptz-marketing-index" aria-hidden="true"><span>01</span>
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
-                            <circle cx="10.8" cy="10.8" r="6.8"/>
-                            <path d="m16 16 4.5 4.5M8 11h5M10.5 8.5v5"/>
-                        </svg>
-                    </div><div class="ptz-marketing-title"><h4>SEO Services</h4><small>Organic visibility</small></div><p>Increase organic traffic with search engine optimization strategies tailored to your audience and business goals.</p><a href="#contact" class="pan-cs-link">Explore SEO <span>↗</span></a></article>
 
-            <article class="ptz-marketing-row"><div class="ptz-marketing-index" aria-hidden="true"><span>02</span>
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
-                            <path d="M4 20V5M4 20h16"/>
-                            <path d="m7 15 3-4 3 2 5-7"/>
-                            <circle cx="18" cy="6" r="2"/>
-                        </svg>
-                    </div><div class="ptz-marketing-title"><h4>SEO Audits</h4><small>Actionable insights</small></div><p>Identify website SEO issues, review search performance, and prioritize improvements with an actionable audit.</p><a href="#contact" class="pan-cs-link">Audit your website <span>↗</span></a></article>
 
-            <article class="ptz-marketing-row"><div class="ptz-marketing-index" aria-hidden="true"><span>03</span>
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
-                            <path d="M5 3h10l4 4v14H5z"/>
-                            <path d="M14 3v5h5M8 12h8M8 16h6"/>
-                        </svg>
-                    </div><div class="ptz-marketing-title"><h4>Content SEO</h4><small>Relevant content</small></div><p>Build optimized content around search intent, relevant keywords, and the questions your customers are asking.</p><a href="#contact" class="pan-cs-link">Plan content SEO <span>↗</span></a></article>
 
-            <article class="ptz-marketing-row"><div class="ptz-marketing-index" aria-hidden="true"><span>04</span>
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
-                            <path d="M3 4h18v16H3zM3 9h18M8 9v11M8 14h13"/>
-                        </svg>
-                    </div><div class="ptz-marketing-title"><h4>Ecommerce SEO</h4><small>Product discovery</small></div><p>Improve product and category page discoverability with ecommerce-focused keyword and technical optimization.</p><a href="#contact" class="pan-cs-link">Grow ecommerce SEO <span>↗</span></a></article>
-
-            <article class="ptz-marketing-row"><div class="ptz-marketing-index" aria-hidden="true"><span>05</span>
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
-                            <path d="M10 13a5 5 0 0 0 7.1 0l2-2a5 5 0 0 0-7.1-7.1l-1.1 1.1"/>
-                            <path d="M14 11a5 5 0 0 0-7.1 0l-2 2a5 5 0 0 0 7.1 7.1l1.1-1.1"/>
-                        </svg>
-                    </div><div class="ptz-marketing-title"><h4>Link Building</h4><small>Relevant authority</small></div><p>Develop a backlink strategy focused on relevant websites, useful resources, and sustainable domain authority.</p><a href="#contact" class="pan-cs-link">Build authority <span>↗</span></a></article>
-
-            <article class="ptz-marketing-row"><div class="ptz-marketing-index" aria-hidden="true"><span>06</span>
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
-                            <path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/>
-                            <circle cx="12" cy="10" r="2.5"/>
-                        </svg>
-                    </div><div class="ptz-marketing-title"><h4>Local SEO</h4><small>Local discovery</small></div><p>Improve local search presence and business profile consistency to help nearby customers find your services.</p><a href="#contact" class="pan-cs-link">Improve local SEO <span>↗</span></a></article>
-
-            <article class="ptz-marketing-row"><div class="ptz-marketing-index" aria-hidden="true"><span>07</span>
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
-                            <path d="M4 4h16v16H4z"/>
-                            <path d="M8 8h8M8 12h6M8 15h8"/>
-                        </svg>
-                    </div><div class="ptz-marketing-title"><h4>On-Page SEO</h4><small>Page relevance</small></div><p>Optimize page titles, headings, internal links, and content structure to improve search relevance.</p><a href="#contact" class="pan-cs-link">Optimize your pages <span>↗</span></a></article>
-
-            <article class="ptz-marketing-row"><div class="ptz-marketing-index" aria-hidden="true"><span>08</span>
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
-                            <path d="M12 3v3M12 18v3M3 12h3M18 12h3"/>
-                            <circle cx="12" cy="12" r="6"/>
-                            <path d="m9.5 12 1.7 1.7 3.5-3.5"/>
-                        </svg>
-                    </div><div class="ptz-marketing-title"><h4>Technical SEO</h4><small>Healthy foundations</small></div><p>Address crawlability, indexation, site architecture, and technical issues affecting search visibility.</p><a href="#contact" class="pan-cs-link">Fix technical SEO <span>↗</span></a></article>
-
-            <article class="ptz-marketing-row"><div class="ptz-marketing-index" aria-hidden="true"><span>09</span>
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
-                            <path d="M4 4h16v16H4z"/>
-                            <path d="M8 8h8v8H8zM4 9h4M16 15h4M9 4v4M15 16v4"/>
-                        </svg>
-                    </div><div class="ptz-marketing-title"><h4>Schema SEO</h4><small>Structured data</small></div><p>Implement structured data to help search engines understand your pages and support eligible rich results.</p><a href="#contact" class="pan-cs-link">Improve structured data <span>↗</span></a></article>
-
-            <article class="ptz-marketing-row"><div class="ptz-marketing-index" aria-hidden="true"><span>10</span>
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
-                            <path d="M4 19V5M4 19h16"/>
-                            <rect x="7" y="12" width="3" height="4" rx=".5"/>
-                            <rect x="12" y="9" width="3" height="7" rx=".5"/>
-                            <rect x="17" y="6" width="3" height="10" rx=".5"/>
-                        </svg>
-                    </div><div class="ptz-marketing-title"><h4>SEO Reporting</h4><small>Measurable progress</small></div><p>Track rankings, organic traffic, and search performance with clear reporting and ongoing progress reviews.</p><a href="#contact" class="pan-cs-link">Track performance <span>↗</span></a></article>
-
-            <article class="ptz-marketing-row"><div class="ptz-marketing-index" aria-hidden="true"><span>11</span>
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
-                            <path d="M4 4h16v16H4z"/>
-                            <path d="M8 8h8M8 12h5"/>
-                            <circle cx="16" cy="15" r="3"/>
-                            <path d="m18.2 17.2 2 2"/>
-                        </svg>
-                    </div><div class="ptz-marketing-title"><h4>Google Search Console</h4><small>Search health</small></div><p>Monitor indexing, search queries, click performance, and crawl issues using Google Search Console.</p><a href="#contact" class="pan-cs-link">Monitor search health <span>↗</span></a></article>
-        </div>
-
-        <div class="pan-cs-category-heading pan-cs-secondary-heading">
-            <div>
-                <span class="pan-cs-category-kicker">02 / CONTENT & AUDIENCE</span>
-                <h3>Build your digital presence</h3>
-            </div>
-            <p>Create valuable content and build meaningful connections with your audience across digital channels.</p>
-        </div>
-
-        <div class="ptz-marketing-list">
-            <article class="ptz-marketing-row"><div class="ptz-marketing-index" aria-hidden="true"><span>12</span>
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
-                            <path d="M5 3h10l4 4v14H5z"/>
-                            <path d="M14 3v5h5M8 12h8M8 16h8"/>
-                        </svg>
-                    </div><div class="ptz-marketing-title"><h4>Content Marketing</h4><small>Content that connects</small></div><p>Plan and create useful content that answers audience questions, supports your brand, and encourages conversions.</p><a href="#contact" class="pan-cs-link">Build your content strategy <span>↗</span></a></article>
-
-            <article class="ptz-marketing-row"><div class="ptz-marketing-index" aria-hidden="true"><span>13</span>
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
-                            <rect x="3" y="3" width="18" height="18" rx="5"/>
-                            <circle cx="12" cy="12" r="4"/>
-                            <circle cx="17.5" cy="6.5" r="1"/>
-                        </svg>
-                    </div><div class="ptz-marketing-title"><h4>Social Media Marketing</h4><small>Audience engagement</small></div><p>Grow brand awareness through organic content, audience engagement, and paid social media campaigns.</p><a href="#contact" class="pan-cs-link">Grow on social media <span>↗</span></a></article>
-        </div>
-
-        <div class="pan-cs-category-heading pan-cs-secondary-heading">
-            <div>
-                <span class="pan-cs-category-kicker">03 / PERFORMANCE & RELIABILITY</span>
-                <h3>Keep your website performing</h3>
-            </div>
-            <p>Maintain a reliable, secure, and up-to-date website that supports your wider digital strategy.</p>
-        </div>
-
-        <div class="ptz-marketing-list">
-            <article class="ptz-marketing-row"><div class="ptz-marketing-index" aria-hidden="true"><span>14</span>
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
-                            <path d="M12 3 20 6v5c0 5-3.4 8.2-8 10-4.6-1.8-8-5-8-10V6z"/>
-                            <path d="m9 12 2 2 4-4"/>
-                        </svg>
-                    </div><div class="ptz-marketing-title"><h4>Website Maintenance</h4><small>Security & reliability</small></div><p>Keep your website secure, fast, and up to date with regular updates, performance checks, and technical support.</p><a href="#contact" class="pan-cs-link">Maintain your website <span>↗</span></a></article>
-        </div>
-
-        <div class="pan-cs-bottom-cta">
-            <div>
-                <span class="pan-cs-category-kicker">READY TO GET STARTED?</span>
-                <h3>Let's build your next stage of growth.</h3>
-                <p>Tell us what you're working toward. We'll help you identify the services that fit your business goals.</p>
-            </div>
-            <a href="#contact" class="pan-cs-cta">Let's talk <span>↗</span></a>
-        </div>
-    </div>
-</section>
 
 <style>
 .pan-core-services {
@@ -5405,19 +4739,743 @@ html[data-theme="dark"] .pan-cs-bottom-cta,
 </style>
 
 
-<section class="section outcomes-section" id="outcomes">
-<div class="container outcomes-panel"><div class="outcomes-heading"><span class="section-label">What better coordination looks like</span><h2 class="section-title" data-aos="slide-left" data-aos-duration="700" data-aos-easing="ease-out-cubic">Measure what <span class="text-gradient">actually improves.</span></h2><p class="section-copy" data-aos="slide-right" data-aos-duration="700" data-aos-easing="ease-out-cubic">Instead of promising made-up performance numbers, agree on a baseline and look for meaningful change in the work itself.</p></div><div class="outcome-list"><div><span class="outcome-symbol">↘</span><span><strong data-aos="zoom-in" data-aos-duration="650" data-aos-easing="ease-out-cubic">Less chasing</strong><small data-aos="zoom-in-up" data-aos-duration="650" data-aos-easing="ease-out-cubic">Track repeated status requests and follow-up effort.</small></span></div><div><span class="outcome-symbol">◎</span><span><strong data-aos="zoom-in-down" data-aos-duration="650" data-aos-easing="ease-out-cubic">Clearer ownership</strong><small data-aos="zoom-in-left" data-aos-duration="650" data-aos-easing="ease-out-cubic">Check whether people know who owns the next step.</small></span></div><div><span class="outcome-symbol">↗</span><span><strong data-aos="zoom-in-right" data-aos-duration="650" data-aos-easing="ease-out-cubic">More visible progress</strong><small data-aos="zoom-out" data-aos-duration="650" data-aos-easing="ease-out-cubic">Make work status easier to understand across the team.</small></span></div><div><span class="outcome-symbol">✓</span><span><strong data-aos="zoom-out-up" data-aos-duration="650" data-aos-easing="ease-out-cubic">More consistent follow-through</strong><small data-aos="zoom-out-down" data-aos-duration="650" data-aos-easing="ease-out-cubic">Review how often commitments reach a clear close.</small></span></div></div></div>
+
+
+
+
+
+
+
+
+
+<section class="hero" id="top">
+
+<canvas id="panatomics-three-canvas" class="hero-three-canvas" aria-hidden="true"></canvas>
+
+<div class="container hero-grid">
+
+<div class="hero-copy">
+
+<div class="ptz-hero-kicker"><span aria-hidden="true"></span> TECHNOLOGY · AUTOMATION · GROWTH</div>
+<h1 class="hero-title" data-aos="zoom-in" data-aos-duration="700" data-aos-easing="ease-out-cubic">Build smarter.<br/><span class="line-two">Move with <span class="text-gradient typewriter-word" id="panatomicsTypewriter" data-words="clarity.|confidence.|purpose.|momentum." aria-label="clarity.">clarity.</span><span class="typewriter-cursor" aria-hidden="true"></span></span></h1>
+
+<p class="hero-description" data-aos="zoom-in-up" data-aos-duration="700" data-aos-easing="ease-out-cubic">From high-performing websites and mobile apps to CRM, automation and digital marketing — Patrozen brings the technology and strategy your business needs to move forward.</p>
+
+<div class="hero-actions"><a class="button button-primary" data-aos="zoom-in-down" data-aos-duration="700" data-aos-easing="ease-out-cubic" href="{{ $landingPrimaryUrl }}">{{ $landingPrimaryLabel }} <svg fill="none" height="15" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="15"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg></a><a class="button" data-aos="zoom-in-left" data-aos-duration="700" data-aos-easing="ease-out-cubic" href="#client-relationships"><svg fill="none" height="15" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24" width="15"><path d="m9 18 6-6-6-6"></path></svg>Explore our solutions</a></div>
+
+<div class="hero-proof hero-proof-honest"><strong data-aos="zoom-in-right" data-aos-duration="650" data-aos-easing="ease-out-cubic">Built around your workflow</strong><span> · Designed for everyday coordination</span></div></div>
+
+<div class="hero-footnote"><svg fill="none" height="14" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="14"><path d="m5 12 4 4L19 6"></path></svg>A clearer way to coordinate people, projects, and progress.</div>
+
+</div>
+
+<div aria-label="Subtle animated particle field" class="hero-particle-field">
+
+<canvas aria-hidden="true" data-aos="zoom-out" data-aos-duration="650" data-aos-easing="ease-out-cubic" id="panatomics-particles"></canvas>
+
+<div class="hero-particle-caption">Less friction · More focus · Better work</div>
+
+</div>
+
+</div>
+
 </section>
-<section class="section service-principles-section" id="principles">
+
+<section class="section service-suite" id="services">
+    <div class="container">
+
+        <!-- Section Heading -->
+        <div class="expanded-section-heading services-heading">
+            <div>
+                <span class="section-label">Services &amp; solutions</span>
+                <h2 class="section-title">
+                    Digital solutions.<span class="text-gradient"> Built to move you forward.</span>
+                </h2>
+            </div>
+
+            <p class="section-copy">
+                Explore our development capabilities, then compare the available plans in one transparent table.
+            </p>
+        </div>
+
+        @php
+            $serviceList = collect($services ?? [])
+                ->filter(fn ($service) => (bool) $service->is_active)
+                ->values();
+
+            $servicePlanLists = $serviceList->map(fn ($service) =>
+                collect($service->pricingPlans ?? [])
+                    ->where('is_active', true)
+                    ->sortBy('price')
+                    ->values()
+            );
+
+            $maxPlanRows = max(
+                1,
+                (int) $servicePlanLists->map(fn ($plans) => $plans->count())->max()
+            );
+
+            $formatServicePrice = function ($amount, $currency = 'INR') {
+                $currency = $currency ?: 'INR';
+
+                return ($currency === 'INR' ? '₹' : $currency . ' ')
+                    . number_format((float) $amount, 0);
+            };
+        @endphp
+
+        @if ($serviceList->isNotEmpty())
+
+
+            <!-- Open, sculptural service showcase. All service content comes from the existing catalog. -->
+            <div class="ptz-sculpture">
+                <div class="ptz-sculpture-head">
+                    <span>CAPABILITIES / {{ str_pad($serviceList->count(), 2, '0', STR_PAD_LEFT) }}</span>
+                    <a href="#service-plan-comparison">Compare pricing <span aria-hidden="true">↓</span></a>
+                </div>
+                @foreach ($serviceList as $serviceIndex => $service)
+                    @php
+                        $showcasePlans = $servicePlanLists->get($serviceIndex, collect());
+                        $showcaseStarting = $showcasePlans->min('price') ?? $service->starting_price;
+                        $showcaseCurrency = $showcasePlans->first()?->currency ?? $service->currency ?? 'INR';
+                        $showcaseShape = $serviceIndex % 4;
+                    @endphp
+                    <article class="ptz-sculpture-row">
+                        <div class="ptz-sculpture-visual ptz-shape-{{ $showcaseShape }}" aria-hidden="true">
+                            <div class="ptz-sculpture-grid"></div>
+                            <div class="ptz-sculpture-orbit ptz-orbit-a"></div>
+                            <div class="ptz-sculpture-orbit ptz-orbit-b"></div>
+                            <div class="ptz-sculpture-object">
+                                <svg viewBox="0 0 240 190" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
+                                    <defs>
+                                        <linearGradient id="ptz-metal-{{ $service->id }}" x1="15" y1="10" x2="200" y2="170" gradientUnits="userSpaceOnUse"><stop stop-color="#efffd0"/><stop offset=".42" stop-color="#94bf72"/><stop offset="1" stop-color="#284938"/></linearGradient>
+                                        <linearGradient id="ptz-glass-{{ $service->id }}" x1="35" y1="25" x2="205" y2="175" gradientUnits="userSpaceOnUse"><stop stop-color="#426e50"/><stop offset="1" stop-color="#102021"/></linearGradient>
+                                    </defs>
+                                    @if ($showcaseShape === 0)
+                                        <path d="M26 55 52 32 215 50 215 148 188 170 26 151Z" fill="#182e28" stroke="#80ae75"/>
+                                        <path d="m26 55 162 18 27-23M188 73v97" stroke="#b4d891"/>
+                                        <path d="m26 55 162 18v78L26 133Z" fill="url(#ptz-glass-{{ $service->id }})" stroke="url(#ptz-metal-{{ $service->id }})" stroke-width="2"/>
+                                        <path d="m26 55 162 18v15L26 70Z" fill="#85aa72"/><circle cx="37" cy="64" r="2" fill="#102021"/><circle cx="44" cy="65" r="2" fill="#102021"/>
+                                        <path d="m76 92-13 11 13 14m55-18 13 14-13 11m-16-34-14 36" stroke="#d9f99d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                                    @elseif ($showcaseShape === 1)
+                                        <path d="M77 18 145 30Q160 33 160 48V153Q160 165 148 172L136 179 67 164Q57 162 57 148V38Q57 24 77 18Z" fill="#284938" stroke="#8fbf79"/>
+                                        <path d="M69 25 133 36Q145 39 145 51V164Q145 177 133 174L69 161Q58 159 58 146V38Q58 22 69 25Z" fill="url(#ptz-metal-{{ $service->id }})"/>
+                                        <path d="M69 33 133 44Q137 45 137 51V162Q137 167 132 166L71 154Q65 153 65 146V40Q65 32 69 33Z" fill="url(#ptz-glass-{{ $service->id }})"/>
+                                        <path d="m91 42 21 4" stroke="#d9f99d" stroke-width="3" stroke-linecap="round"/><rect x="78" y="65" width="46" height="39" rx="8" transform="rotate(9 78 65)" fill="#b4d891" fill-opacity=".75"/><path d="m87 82 8 9 15-14M78 118l47 9m-47 4 31 6" stroke="#d9f99d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                                        <path d="M166 68 202 58 218 81 181 93Z" fill="#b4d891" stroke="#d9f99d"/><path d="m181 93 37-12v31l-37 13-15-24V68" fill="#315b43" stroke="#8fbf79"/>
+                                    @elseif ($showcaseShape === 2)
+                                        <path d="m31 69 90-36 88 34-89 39Z" fill="url(#ptz-metal-{{ $service->id }})"/><path d="m31 69 89 37v68l-89-36Z" fill="url(#ptz-glass-{{ $service->id }})" stroke="#8fbf79"/><path d="m120 106 89-39v68l-89 39Z" fill="#335e45" stroke="#8fbf79"/>
+                                        <path d="m66 55 89 36v31l-21 9V100L45 63" fill="#e4fbb8" fill-opacity=".75"/><path d="m92 45 88 34" stroke="#254332" stroke-width="2"/><path d="m49 110 36 15m-36-4 23 10" stroke="#c5e4a3" stroke-width="3" stroke-linecap="round"/>
+                                        <path d="M94 36V29a26 26 0 0 1 52 0v7" stroke="#d9f99d" stroke-width="5" stroke-linecap="round"/>
+                                    @else
+                                        <path d="m120 19 84 48-84 49-84-49Z" fill="url(#ptz-metal-{{ $service->id }})"/><path d="m36 67 84 49v24L36 91Z" fill="#284938" stroke="#9dc486"/><path d="m120 116 84-49v24l-84 49Z" fill="#416f4d" stroke="#9dc486"/>
+                                        <path d="m36 104 84 48 84-48v23l-84 49-84-49Z" fill="url(#ptz-glass-{{ $service->id }})" stroke="#8fbf79"/><path d="M120 152v24" stroke="#8fbf79"/>
+                                        <path d="m82 61 22 29 16-34 15 34 23-29" stroke="#173024" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    @endif
+                                </svg>
+                            </div>
+                            <span class="ptz-sculpture-coordinate">FIG. {{ str_pad($loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
+                        </div>
+                        <div class="ptz-sculpture-copy">
+                            <span class="ptz-sculpture-category"><span aria-hidden="true">{{ str_pad($loop->iteration, 2, '0', STR_PAD_LEFT) }} / </span>{{ $service->category?->name ?? 'Service' }}</span>
+                            <h3>{{ $service->name }}</h3>
+                            <p>{{ \Illuminate\Support\Str::limit(strip_tags($service->tagline ?: ($service->description ?? '')), 180) }}</p>
+                            <div class="ptz-sculpture-actions">
+                                <div class="ptz-sculpture-price">
+                                    @if (!is_null($showcaseStarting))
+                                        <small>Starting from</small>
+                                        <strong>{{ $formatServicePrice($showcaseStarting, $showcaseCurrency) }}</strong>
+                                    @else
+                                        <strong>Request pricing</strong>
+                                    @endif
+                                </div>
+                                <a class="ptz-sculpture-link" href="#contact" aria-label="Request a quote for {{ $service->name }}">Request a quote <span aria-hidden="true">↗</span></a>
+                            </div>
+                        </div>
+                    </article>
+                @endforeach
+            </div>
+
+            <details class="ptz-fold" id="service-plan-comparison"><summary><span><strong>Compare all pricing plans</strong><small>View inclusions, delivery timelines and prices</small></span><span class="ptz-fold-icon" aria-hidden="true"></span></summary><div class="ptz-fold-body"><div class="ptz-compare-intro">
+                <span class="section-label">Plans &amp; pricing</span>
+                <h3>Compare services side by side.</h3>
+                <p>Explore the current plans, inclusions and delivery timelines.</p>
+            </div>
+
+            <!-- Main Comparison Table -->
+            <p class="ptz-table-scroll-note">Swipe or scroll horizontally to compare all services.</p>
+            <div class="service-compare-table-wrap" role="region" aria-label="Service pricing comparison" tabindex="0">
+                <table class="service-compare-table" style="--ptz-service-count: {{ $serviceList->count() }};">
+                    <thead>
+                        <tr>
+                            <th scope="col" class="compare-row-label">
+                                <span class="table-heading-eyebrow">OVERVIEW</span>
+                                <strong>Service details</strong>
+                            </th>
+
+                            @foreach ($serviceList as $service)
+                                <th scope="col">
+                                    <span class="compare-service-category">
+                                        {{ $service->category?->name ?? 'Service' }}
+                                    </span>
+
+                                    <strong class="compare-service-name">
+                                        {{ $service->name }}
+                                    </strong>
+
+                                    <p class="compare-service-description">
+                                        {{ \Illuminate\Support\Str::limit(
+                                            strip_tags($service->tagline ?: ($service->description ?? 'Professional solutions tailored to your business.')),
+                                            180
+                                        ) }}
+                                    </p>
+                                </th>
+                            @endforeach
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <!-- Starting Price -->
+                        <tr class="compare-starting-row">
+                            <th class="compare-row-label">Starting price</th>
+
+                            @foreach ($serviceList as $serviceIndex => $service)
+                                @php
+                                    $plans = $servicePlanLists->get($serviceIndex, collect());
+                                    $starting = $plans->min('price') ?? $service->starting_price;
+                                @endphp
+
+                                <td data-service-name="{{ $service->name }}">
+                                    @if (!is_null($starting))
+                                        <strong class="compare-starting-price">
+                                            {{ $formatServicePrice($starting, $service->currency ?? 'INR') }}
+                                        </strong>
+                                        <span class="compare-price-caption">Starting from</span>
+                                    @else
+                                        <span class="compare-unavailable">Contact for pricing</span>
+                                    @endif
+                                </td>
+                            @endforeach
+                        </tr>
+
+                        <!-- Pricing Plans -->
+                        @for ($planIndex = 0; $planIndex < $maxPlanRows; $planIndex++)
+                            <tr>
+                                <th class="compare-row-label">
+
+
+                                    {{ ['Plan 1', 'Plan 2', 'Plan 3'][$planIndex] ?? 'Plan ' . ($planIndex + 1) }}
+                                </th>
+
+                                @foreach ($serviceList as $serviceIndex => $service)
+                                    @php
+                                        $plans = $servicePlanLists->get($serviceIndex, collect());
+                                        $plan = $plans->get($planIndex);
+                                    @endphp
+
+                                    <td data-service-name="{{ $service->name }}">
+                                        @if ($plan)
+                                            <div class="compare-plan-name">
+                                                {{ $plan->name }}
+
+                                                @if ($plan->is_featured)
+                                                    <span class="compare-popular">Popular</span>
+                                                @endif
+                                            </div>
+
+                                            <div class="compare-plan-price">
+                                                {{ $formatServicePrice(
+                                                    $plan->price,
+                                                    $plan->currency ?? $service->currency ?? 'INR'
+                                                ) }}
+                                            </div>
+
+                                            @if ($plan->compare_at_price && $plan->compare_at_price > $plan->price)
+                                                <del class="compare-old-price">
+                                                    {{ $formatServicePrice(
+                                                        $plan->compare_at_price,
+                                                        $plan->currency ?? $service->currency ?? 'INR'
+                                                    ) }}
+                                                </del>
+                                            @endif
+
+                                            <div class="compare-plan-meta">
+                                                <span>Delivery</span>
+                                                <strong>
+                                                    {{ $plan->delivery_days ? $plan->delivery_days . ' days' : 'To be agreed' }}
+                                                </strong>
+                                            </div>
+
+                                            <div class="compare-plan-meta">
+                                                <span>Revisions</span>
+                                                <strong>
+                                                    {{ $plan->unlimited_revisions ? 'Unlimited' : ($plan->revision_limit ?? 'To be agreed') }}
+                                                </strong>
+                                            </div>
+
+                                            @if (is_array($plan->features) && count($plan->features))
+                                                <ul class="compare-features">
+                                                    @foreach (array_slice($plan->features, 0, 5) as $feature)
+                                                        @php
+                                                            $featureText = is_array($feature)
+                                                                ? ($feature['name'] ?? $feature['title'] ?? '')
+                                                                : $feature;
+                                                        @endphp
+
+                                                        @if (filled($featureText))
+                                                            <li>
+                                                                <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                                                                    <path d="m4 10 4 4 8-8"
+                                                                          stroke="currentColor"
+                                                                          stroke-width="1.8"
+                                                                          stroke-linecap="round"
+                                                                          stroke-linejoin="round"/>
+                                                                </svg>
+                                                                <span>{{ $featureText }}</span>
+                                                            </li>
+                                                        @endif
+                                                    @endforeach
+                                                </ul>
+                                            @endif
+                                        @else
+                                            <span class="compare-unavailable">Not available</span>
+                                        @endif
+                                    </td>
+                                @endforeach
+                            </tr>
+                        @endfor
+
+                        <!-- One Quote Button Per Service -->
+                        <tr class="compare-cta-row">
+                            <th class="compare-row-label">Next step</th>
+
+                            @foreach ($serviceList as $service)
+                                <td data-service-name="{{ $service->name }}">
+                                    <a class="compare-choose"
+                                       href="#contact"
+                                       aria-label="Request a quote for {{ $service->name }}">
+                                        <span>Request a quote</span>
+                                        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                                            <path d="M4 10h12m-5-5 5 5-5 5"
+                                                  stroke="currentColor"
+                                                  stroke-width="1.8"
+                                                  stroke-linecap="round"
+                                                  stroke-linejoin="round"/>
+                                        </svg>
+                                    </a>
+                                </td>
+                            @endforeach
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+</div></details>
+
+
+
+        @else
+            <p class="service-empty-state">
+                Services are coming soon. Published and active services will appear here automatically.
+            </p>
+        @endif
+
+        <p class="section-footnote">
+            Plan details, deliverables and delivery timelines depend on the confirmed scope.
+            Contact us for a tailored proposal.
+        </p>
+
+    </div>
+</section>
+
+<section class="pan-core-services" id="digital-marketing">
+    <div class="pan-cs-container">
+
+        <header class="pan-cs-heading">
+            <div class="pan-cs-heading-copy">
+                <span class="pan-cs-label">END-TO-END DIGITAL GROWTH</span>
+                <h2>Digital marketing solutions <span>built around your goals.</span></h2>
+            </div>
+            <p>From search visibility and content strategy to social media growth and website maintenance, Patrozen helps businesses build a stronger digital presence.</p>
+        </header>
+
+        <div class="pan-cs-featured">
+            <div class="pan-cs-featured-content">
+                <span class="pan-cs-eyebrow"><span class="pan-cs-live-dot"></span> DIGITAL GROWTH, CONNECTED</span>
+                <h3>One clear strategy. Multiple ways to grow.</h3>
+                <p>Bring search, content, social media, and website performance together with services shaped around your business priorities.</p>
+                <a href="#contact" class="pan-cs-cta">Discuss your goals <span>↗</span></a>
+            </div>
+
+            <div class="pan-cs-visual" aria-hidden="true">
+                <div class="pan-cs-orbit pan-cs-orbit-one"></div>
+                <div class="pan-cs-orbit pan-cs-orbit-two"></div>
+                <div class="pan-cs-orbit pan-cs-orbit-three"></div>
+
+                <div class="pan-cs-center-mark">
+                    <img src="{{ asset('images/patrozen-logo.svg') }}" alt="Patrozen Logo" width="180" height="39" loading="lazy" decoding="async">
+                </div>
+
+                <span class="pan-cs-orbit-node pan-cs-node-one">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <path d="M3 17 9 11l4 4 8-9"/>
+                        <path d="M15 6h6v6"/>
+                    </svg>
+                </span>
+
+                <span class="pan-cs-orbit-node pan-cs-node-two">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <circle cx="10.8" cy="10.8" r="6.8"/>
+                        <path d="m16 16 4.5 4.5"/>
+                    </svg>
+                </span>
+
+                <span class="pan-cs-orbit-node pan-cs-node-three">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <path d="M4 19V5M4 19h16"/>
+                        <path d="m7 15 3-4 3 2 5-7"/>
+                    </svg>
+                </span>
+
+                <span class="pan-cs-orbit-node pan-cs-node-four">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                        <path d="M12 3 20 6v5c0 5-3.4 8.2-8 10-4.6-1.8-8-5-8-10V6z"/>
+                        <path d="m9 12 2 2 4-4"/>
+                    </svg>
+                </span>
+
+                <span class="pan-cs-float-label pan-cs-float-top">Search visibility</span>
+                <span class="pan-cs-float-label pan-cs-float-bottom">Sustainable growth</span>
+            </div>
+        </div>
+
+        <details class="ptz-fold ptz-marketing-fold"><summary><span><strong>SEO Services</strong><small>Build a stronger search foundation, reach the right audience, and measure progress with clear reporting.</small></span><span class="ptz-fold-count">11 services</span><span class="ptz-fold-icon" aria-hidden="true"></span></summary><div class="ptz-fold-body"><div class="ptz-marketing-list">
+            <article class="ptz-marketing-row"><div class="ptz-marketing-index" aria-hidden="true"><span>01</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                            <circle cx="10.8" cy="10.8" r="6.8"/>
+                            <path d="m16 16 4.5 4.5M8 11h5M10.5 8.5v5"/>
+                        </svg>
+                    </div><div class="ptz-marketing-title"><h4>SEO Services</h4><small>Organic visibility</small></div><p>Increase organic traffic with search engine optimization strategies tailored to your audience and business goals.</p><a href="#contact" class="pan-cs-link">Explore SEO <span>↗</span></a></article>
+
+            <article class="ptz-marketing-row"><div class="ptz-marketing-index" aria-hidden="true"><span>02</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                            <path d="M4 20V5M4 20h16"/>
+                            <path d="m7 15 3-4 3 2 5-7"/>
+                            <circle cx="18" cy="6" r="2"/>
+                        </svg>
+                    </div><div class="ptz-marketing-title"><h4>SEO Audits</h4><small>Actionable insights</small></div><p>Identify website SEO issues, review search performance, and prioritize improvements with an actionable audit.</p><a href="#contact" class="pan-cs-link">Audit your website <span>↗</span></a></article>
+
+            <article class="ptz-marketing-row"><div class="ptz-marketing-index" aria-hidden="true"><span>03</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                            <path d="M5 3h10l4 4v14H5z"/>
+                            <path d="M14 3v5h5M8 12h8M8 16h6"/>
+                        </svg>
+                    </div><div class="ptz-marketing-title"><h4>Content SEO</h4><small>Relevant content</small></div><p>Build optimized content around search intent, relevant keywords, and the questions your customers are asking.</p><a href="#contact" class="pan-cs-link">Plan content SEO <span>↗</span></a></article>
+
+            <article class="ptz-marketing-row"><div class="ptz-marketing-index" aria-hidden="true"><span>04</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                            <path d="M3 4h18v16H3zM3 9h18M8 9v11M8 14h13"/>
+                        </svg>
+                    </div><div class="ptz-marketing-title"><h4>Ecommerce SEO</h4><small>Product discovery</small></div><p>Improve product and category page discoverability with ecommerce-focused keyword and technical optimization.</p><a href="#contact" class="pan-cs-link">Grow ecommerce SEO <span>↗</span></a></article>
+
+            <article class="ptz-marketing-row"><div class="ptz-marketing-index" aria-hidden="true"><span>05</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                            <path d="M10 13a5 5 0 0 0 7.1 0l2-2a5 5 0 0 0-7.1-7.1l-1.1 1.1"/>
+                            <path d="M14 11a5 5 0 0 0-7.1 0l-2 2a5 5 0 0 0 7.1 7.1l1.1-1.1"/>
+                        </svg>
+                    </div><div class="ptz-marketing-title"><h4>Link Building</h4><small>Relevant authority</small></div><p>Develop a backlink strategy focused on relevant websites, useful resources, and sustainable domain authority.</p><a href="#contact" class="pan-cs-link">Build authority <span>↗</span></a></article>
+
+            <article class="ptz-marketing-row"><div class="ptz-marketing-index" aria-hidden="true"><span>06</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                            <path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/>
+                            <circle cx="12" cy="10" r="2.5"/>
+                        </svg>
+                    </div><div class="ptz-marketing-title"><h4>Local SEO</h4><small>Local discovery</small></div><p>Improve local search presence and business profile consistency to help nearby customers find your services.</p><a href="#contact" class="pan-cs-link">Improve local SEO <span>↗</span></a></article>
+
+            <article class="ptz-marketing-row"><div class="ptz-marketing-index" aria-hidden="true"><span>07</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                            <path d="M4 4h16v16H4z"/>
+                            <path d="M8 8h8M8 12h6M8 15h8"/>
+                        </svg>
+                    </div><div class="ptz-marketing-title"><h4>On-Page SEO</h4><small>Page relevance</small></div><p>Optimize page titles, headings, internal links, and content structure to improve search relevance.</p><a href="#contact" class="pan-cs-link">Optimize your pages <span>↗</span></a></article>
+
+            <article class="ptz-marketing-row"><div class="ptz-marketing-index" aria-hidden="true"><span>08</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                            <path d="M12 3v3M12 18v3M3 12h3M18 12h3"/>
+                            <circle cx="12" cy="12" r="6"/>
+                            <path d="m9.5 12 1.7 1.7 3.5-3.5"/>
+                        </svg>
+                    </div><div class="ptz-marketing-title"><h4>Technical SEO</h4><small>Healthy foundations</small></div><p>Address crawlability, indexation, site architecture, and technical issues affecting search visibility.</p><a href="#contact" class="pan-cs-link">Fix technical SEO <span>↗</span></a></article>
+
+            <article class="ptz-marketing-row"><div class="ptz-marketing-index" aria-hidden="true"><span>09</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                            <path d="M4 4h16v16H4z"/>
+                            <path d="M8 8h8v8H8zM4 9h4M16 15h4M9 4v4M15 16v4"/>
+                        </svg>
+                    </div><div class="ptz-marketing-title"><h4>Schema SEO</h4><small>Structured data</small></div><p>Implement structured data to help search engines understand your pages and support eligible rich results.</p><a href="#contact" class="pan-cs-link">Improve structured data <span>↗</span></a></article>
+
+            <article class="ptz-marketing-row"><div class="ptz-marketing-index" aria-hidden="true"><span>10</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                            <path d="M4 19V5M4 19h16"/>
+                            <rect x="7" y="12" width="3" height="4" rx=".5"/>
+                            <rect x="12" y="9" width="3" height="7" rx=".5"/>
+                            <rect x="17" y="6" width="3" height="10" rx=".5"/>
+                        </svg>
+                    </div><div class="ptz-marketing-title"><h4>SEO Reporting</h4><small>Measurable progress</small></div><p>Track rankings, organic traffic, and search performance with clear reporting and ongoing progress reviews.</p><a href="#contact" class="pan-cs-link">Track performance <span>↗</span></a></article>
+
+            <article class="ptz-marketing-row"><div class="ptz-marketing-index" aria-hidden="true"><span>11</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                            <path d="M4 4h16v16H4z"/>
+                            <path d="M8 8h8M8 12h5"/>
+                            <circle cx="16" cy="15" r="3"/>
+                            <path d="m18.2 17.2 2 2"/>
+                        </svg>
+                    </div><div class="ptz-marketing-title"><h4>Google Search Console</h4><small>Search health</small></div><p>Monitor indexing, search queries, click performance, and crawl issues using Google Search Console.</p><a href="#contact" class="pan-cs-link">Monitor search health <span>↗</span></a></article>
+        </div></div></details>
+
+        <details class="ptz-fold ptz-marketing-fold"><summary><span><strong>Build your digital presence</strong><small>Create valuable content and build meaningful connections with your audience across digital channels.</small></span><span class="ptz-fold-count">2 services</span><span class="ptz-fold-icon" aria-hidden="true"></span></summary><div class="ptz-fold-body"><div class="ptz-marketing-list">
+            <article class="ptz-marketing-row"><div class="ptz-marketing-index" aria-hidden="true"><span>12</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                            <path d="M5 3h10l4 4v14H5z"/>
+                            <path d="M14 3v5h5M8 12h8M8 16h8"/>
+                        </svg>
+                    </div><div class="ptz-marketing-title"><h4>Content Marketing</h4><small>Content that connects</small></div><p>Plan and create useful content that answers audience questions, supports your brand, and encourages conversions.</p><a href="#contact" class="pan-cs-link">Build your content strategy <span>↗</span></a></article>
+
+            <article class="ptz-marketing-row"><div class="ptz-marketing-index" aria-hidden="true"><span>13</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                            <rect x="3" y="3" width="18" height="18" rx="5"/>
+                            <circle cx="12" cy="12" r="4"/>
+                            <circle cx="17.5" cy="6.5" r="1"/>
+                        </svg>
+                    </div><div class="ptz-marketing-title"><h4>Social Media Marketing</h4><small>Audience engagement</small></div><p>Grow brand awareness through organic content, audience engagement, and paid social media campaigns.</p><a href="#contact" class="pan-cs-link">Grow on social media <span>↗</span></a></article>
+        </div></div></details>
+
+        <details class="ptz-fold ptz-marketing-fold"><summary><span><strong>Keep your website performing</strong><small>Maintain a reliable, secure, and up-to-date website that supports your wider digital strategy.</small></span><span class="ptz-fold-count">1 service</span><span class="ptz-fold-icon" aria-hidden="true"></span></summary><div class="ptz-fold-body"><div class="ptz-marketing-list">
+            <article class="ptz-marketing-row"><div class="ptz-marketing-index" aria-hidden="true"><span>14</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+                            <path d="M12 3 20 6v5c0 5-3.4 8.2-8 10-4.6-1.8-8-5-8-10V6z"/>
+                            <path d="m9 12 2 2 4-4"/>
+                        </svg>
+                    </div><div class="ptz-marketing-title"><h4>Website Maintenance</h4><small>Security & reliability</small></div><p>Keep your website secure, fast, and up to date with regular updates, performance checks, and technical support.</p><a href="#contact" class="pan-cs-link">Maintain your website <span>↗</span></a></article>
+        </div></div></details>
+
+        <div class="pan-cs-bottom-cta">
+            <div>
+                <span class="pan-cs-category-kicker">READY TO GET STARTED?</span>
+                <h3>Let's build your next stage of growth.</h3>
+                <p>Tell us what you're working toward. We'll help you identify the services that fit your business goals.</p>
+            </div>
+            <a href="#contact" class="pan-cs-cta">Let's talk <span>↗</span></a>
+        </div>
+    </div>
+</section>
+
+<section class="section ptz-flow-section" id="workflow-map"><div class="container">
+<div class="expanded-section-heading"><div><span class="section-label">HOW WE WORK</span><h2 class="section-title">From idea to <span class="text-gradient">impact.</span></h2></div><p class="section-copy">Explore each stage of a typical project. The final process is tailored to the agreed scope.</p></div>
+@php $workflowSteps = collect(config('patrozen-workflow.steps', []))->values(); @endphp
+@if ($workflowSteps->isNotEmpty())
+<div class="ptz-flow" data-ptz-flow style="--ptz-steps: {{ $workflowSteps->count() }}">
+<div class="ptz-flow-track" role="group" aria-label="Project workflow stages"><div class="ptz-flow-rail" aria-hidden="true"><span></span></div>
+@foreach ($workflowSteps as $i => $step)
+<button type="button" class="ptz-flow-node" data-step="{{ $i }}" aria-controls="ptz-flow-stage-{{ $i }}" aria-expanded="true"><span class="ptz-flow-orb">{{ str_pad($i + 1, 2, '0', STR_PAD_LEFT) }}</span><strong>{{ $step['title'] }}</strong><small>{{ $step['subtitle'] }}</small></button>
+@endforeach
+</div>
+<div class="ptz-flow-panels">
+@foreach ($workflowSteps as $i => $step)
+<div class="ptz-flow-stage" id="ptz-flow-stage-{{ $i }}" data-stage="{{ $i }}"><div><span class="section-label">STAGE {{ str_pad($i + 1, 2, '0', STR_PAD_LEFT) }}</span><h3>{{ $step['title'] }}</h3><p>{{ $step['description'] }}</p></div><div class="ptz-flow-output"><small>Expected outcome</small><strong>{{ $step['output'] }}</strong></div></div>
+@endforeach
+</div></div>
+@endif
+</div></section>
+
+<section class="section panatomics-testimonials" id="testimonials">
+    <div class="container">
+
+        <div class="pt-heading">
+            <div class="pt-heading-main">
+                <span class="pt-eyebrow">
+                    <span class="pt-eyebrow-line"></span>
+                    CLIENT EXPERIENCES
+                </span>
+
+                <h2 class="pt-title"
+                    data-aos="zoom-out-up"
+                    data-aos-duration="700"
+                    data-aos-easing="ease-out-cubic">
+                    Good work builds trust.<br>
+                    <span>Great partnerships build growth.</span>
+                </h2>
+            </div>
+
+            <p class="pt-intro"
+               data-aos="zoom-out-down"
+               data-aos-duration="700"
+               data-aos-easing="ease-out-cubic">
+                At Patrozen, we bring strategy, design and technology together
+                to help businesses create better digital experiences, improve
+                workflows and build solutions around their goals.
+            </p>
+        </div>
+
+        <div class="pt-grid">
+            @foreach (array_slice($testimonials, 0, 2, true) as $index => $testimonial)
+                <article class="pt-card"
+                         data-aos="fade-up"
+                         data-aos-delay="{{ ($index % 3) * 100 }}"
+                         data-aos-duration="700"
+                         data-aos-once="true">
+
+                    <div class="pt-card-top">
+                        <span class="pt-quote" aria-hidden="true">“</span>
+                        <span class="pt-number">
+                            {{ str_pad($index + 1, 2, '0', STR_PAD_LEFT) }}
+                        </span>
+                    </div>
+
+                    <span class="pt-service">
+                        {{ $testimonial['service'] }}
+                    </span>
+
+                    <p class="pt-review">
+                        {{ $testimonial['review'] }}
+                    </p>
+
+                    <div class="pt-author">
+                        <div class="pt-avatar">
+                            {{ $testimonial['initials'] }}
+                        </div>
+
+                        <div class="pt-author-info">
+                            <h3>{{ $testimonial['name'] }}</h3>
+
+                            <p class="pt-location">
+                                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                    <path d="M20 10C20 15 12 22 12 22S4 15 4 10A8 8 0 1 1 20 10Z"
+                                          stroke="currentColor"
+                                          stroke-width="1.8"/>
+                                    <circle cx="12" cy="10" r="2.5"
+                                            stroke="currentColor"
+                                            stroke-width="1.8"/>
+                                </svg>
+                                {{ $testimonial['location'] }}
+                            </p>
+                        </div>
+
+                        <span class="pt-google-icon" title="Google">
+                            <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                <path fill="#4285F4" d="M43.6 24.5c0-1.4-.1-2.8-.4-4.1H24v7.8h11a9.4 9.4 0 0 1-4.1 6.2l6.6 5.1c3.9-3.6 6.1-8.8 6.1-15Z"/>
+                                <path fill="#34A853" d="M24 44c5.5 0 10.1-1.8 13.5-4.9l-6.6-5.1c-1.8 1.2-4.1 1.9-6.9 1.9-5.3 0-9.8-3.6-11.4-8.4l-6.8 5.2A20.4 20.4 0 0 0 24 44Z"/>
+                                <path fill="#FBBC05" d="M12.6 27.5a12 12 0 0 1 0-7.1l-6.8-5.2a20.1 20.1 0 0 0 0 17.5l6.8-5.2Z"/>
+                                <path fill="#EA4335" d="M24 12c3 0 5.7 1 7.8 3.1l5.8-5.8C34.1 6 29.5 4 24 4A20.4 20.4 0 0 0 5.8 15.2l6.8 5.2C14.2 15.6 18.7 12 24 12Z"/>
+                            </svg>
+                        </span>
+                    </div>
+                </article>
+            @endforeach
+        </div>
+        @if (count($testimonials) > 2)
+        <details class="ptz-fold"><summary><span><strong>More client experiences</strong></span><span class="ptz-fold-count">{{ count($testimonials) - 2 }} more</span><span class="ptz-fold-icon" aria-hidden="true"></span></summary><div class="ptz-fold-body"><div class="pt-grid">
+        @foreach (array_slice($testimonials, 2, null, true) as $index => $testimonial)
+                <article class="pt-card"
+                         data-aos="fade-up"
+                         data-aos-delay="{{ ($index % 3) * 100 }}"
+                         data-aos-duration="700"
+                         data-aos-once="true">
+
+                    <div class="pt-card-top">
+                        <span class="pt-quote" aria-hidden="true">“</span>
+                        <span class="pt-number">
+                            {{ str_pad($index + 1, 2, '0', STR_PAD_LEFT) }}
+                        </span>
+                    </div>
+
+                    <span class="pt-service">
+                        {{ $testimonial['service'] }}
+                    </span>
+
+                    <p class="pt-review">
+                        {{ $testimonial['review'] }}
+                    </p>
+
+                    <div class="pt-author">
+                        <div class="pt-avatar">
+                            {{ $testimonial['initials'] }}
+                        </div>
+
+                        <div class="pt-author-info">
+                            <h3>{{ $testimonial['name'] }}</h3>
+
+                            <p class="pt-location">
+                                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                    <path d="M20 10C20 15 12 22 12 22S4 15 4 10A8 8 0 1 1 20 10Z"
+                                          stroke="currentColor"
+                                          stroke-width="1.8"/>
+                                    <circle cx="12" cy="10" r="2.5"
+                                            stroke="currentColor"
+                                            stroke-width="1.8"/>
+                                </svg>
+                                {{ $testimonial['location'] }}
+                            </p>
+                        </div>
+
+                        <span class="pt-google-icon" title="Google">
+                            <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                <path fill="#4285F4" d="M43.6 24.5c0-1.4-.1-2.8-.4-4.1H24v7.8h11a9.4 9.4 0 0 1-4.1 6.2l6.6 5.1c3.9-3.6 6.1-8.8 6.1-15Z"/>
+                                <path fill="#34A853" d="M24 44c5.5 0 10.1-1.8 13.5-4.9l-6.6-5.1c-1.8 1.2-4.1 1.9-6.9 1.9-5.3 0-9.8-3.6-11.4-8.4l-6.8 5.2A20.4 20.4 0 0 0 24 44Z"/>
+                                <path fill="#FBBC05" d="M12.6 27.5a12 12 0 0 1 0-7.1l-6.8-5.2a20.1 20.1 0 0 0 0 17.5l6.8-5.2Z"/>
+                                <path fill="#EA4335" d="M24 12c3 0 5.7 1 7.8 3.1l5.8-5.8C34.1 6 29.5 4 24 4A20.4 20.4 0 0 0 5.8 15.2l6.8 5.2C14.2 15.6 18.7 12 24 12Z"/>
+                            </svg>
+                        </span>
+                    </div>
+                </article>
+            @endforeach
+        </div></div></details>
+        @endif
+        <div hidden>
+        </div>
+
+
+
+    </div>
+</section>
+
+<section class="section ptz-explore-section" id="explore-more"><div class="container"><div class="expanded-section-heading"><div><span class="section-label">EXPLORE MORE</span><h2 class="section-title">The thinking <span class="text-gradient">behind the work.</span></h2></div><p class="section-copy">Explore the details that matter to your team, whenever you need them.</p></div><details class="ptz-fold ptz-secondary-fold"><summary><span><strong>Our approach, trust & working principles</strong><small>How we think about good software and delivery</small></span><span class="ptz-fold-icon" aria-hidden="true"></span></summary><div class="ptz-secondary-body"><section class="section manifesto-section" id="manifesto">
+<div class="container manifesto-layout">
+<div class="manifesto-stamp"><span>THE PATROZEN<br/>POINT OF VIEW</span><strong data-aos="fade-down-left" data-aos-duration="650" data-aos-easing="ease-out-cubic">Work<br/>should<br/><em data-aos="fade-down-right" data-aos-duration="650" data-aos-easing="ease-out-cubic">flow.</em></strong><span class="stamp-orbit">LESS FRICTION · MORE FOCUS</span></div>
+<div class="manifesto-copy"><span class="section-label">Our point of view</span><h2 class="section-title" data-aos="flip-up" data-aos-duration="700" data-aos-easing="ease-out-cubic">Tools should make the work feel <span class="text-gradient">lighter.</span></h2><p class="section-copy" data-aos="flip-down" data-aos-duration="700" data-aos-easing="ease-out-cubic">The best systems do not ask teams to become experts in another complicated tool. They make the next step easier to see, the owner easier to identify, and the bigger picture easier to understand.</p><div class="manifesto-points"><div><b>01</b><span><strong data-aos="flip-left" data-aos-duration="650" data-aos-easing="ease-out-cubic">Make it understandable</strong><small data-aos="flip-right" data-aos-duration="650" data-aos-easing="ease-out-cubic">Clear language beats needless complexity.</small></span></div><div><b>02</b><span><strong data-aos="slide-up" data-aos-duration="650" data-aos-easing="ease-out-cubic">Keep people in context</strong><small data-aos="slide-down" data-aos-duration="650" data-aos-easing="ease-out-cubic">Work is easier when decisions and ownership are visible.</small></span></div><div><b>03</b><span><strong data-aos="slide-left" data-aos-duration="650" data-aos-easing="ease-out-cubic">Improve one step at a time</strong><small data-aos="slide-right" data-aos-duration="650" data-aos-easing="ease-out-cubic">Useful progress matters more than a big-bang rollout.</small></span></div></div></div>
+</div>
+</section><section class="section trust-section" id="trust">
+<div class="container">
+<div class="expanded-section-heading"><div><span class="section-label">A considered approach</span><h2 class="section-title" data-aos="fade-up-left" data-aos-duration="700" data-aos-easing="ease-out-cubic">Clarity includes <span class="text-gradient">how work is handled.</span></h2></div><p class="section-copy" data-aos="fade-up-right" data-aos-duration="700" data-aos-easing="ease-out-cubic">Good software should make its boundaries understandable. Confirm the exact security, privacy, and data-handling arrangements for your deployment before relying on them.</p></div>
+<div class="trust-grid">
+<article class="trust-card" data-aos="fade-down-left" data-aos-delay="0" data-aos-duration="700" data-aos-easing="ease-out-cubic" data-aos-once="true"><span class="trust-icon">◈</span><h3 data-aos="fade-down-right" data-aos-duration="700" data-aos-easing="ease-out-cubic">Role-aware access</h3><p data-aos="flip-up" data-aos-duration="700" data-aos-easing="ease-out-cubic">Plan who needs access to each part of the workspace and align permissions with responsibilities.</p></article>
+<article class="trust-card" data-aos="flip-down" data-aos-delay="80" data-aos-duration="700" data-aos-easing="ease-out-cubic" data-aos-once="true"><span class="trust-icon">⌕</span><h3 data-aos="flip-left" data-aos-duration="700" data-aos-easing="ease-out-cubic">Clear data practices</h3><p data-aos="flip-right" data-aos-duration="700" data-aos-easing="ease-out-cubic">Agree what information is collected, who can see it, how it is retained, and how requests are handled.</p></article>
+<article class="trust-card" data-aos="slide-up" data-aos-delay="160" data-aos-duration="700" data-aos-easing="ease-out-cubic" data-aos-once="true"><span class="trust-icon">↗</span><h3 data-aos="slide-down" data-aos-duration="700" data-aos-easing="ease-out-cubic">Defined implementation</h3><p data-aos="slide-left" data-aos-duration="700" data-aos-easing="ease-out-cubic">Confirm scope, dependencies, ownership, and support expectations before rollout.</p></article>
+<article class="trust-card" data-aos="slide-right" data-aos-delay="240" data-aos-duration="700" data-aos-easing="ease-out-cubic" data-aos-once="true"><span class="trust-icon">◎</span><h3 data-aos="zoom-in" data-aos-duration="700" data-aos-easing="ease-out-cubic">Transparent communication</h3><p data-aos="zoom-in-up" data-aos-duration="700" data-aos-easing="ease-out-cubic">Keep decisions, limitations, and next steps visible instead of hiding them behind vague promises.</p></article>
+</div>
+<div class="trust-disclaimer"><span aria-hidden="true">ⓘ</span><p data-aos="zoom-in-down" data-aos-duration="700" data-aos-easing="ease-out-cubic">Security certifications, uptime guarantees, and compliance claims are not displayed unless verified for the actual product and hosting environment.</p></div>
+</div>
+</section><section class="section service-principles-section" id="principles">
 <div class="container">
 <div class="expanded-section-heading"><div><span class="section-label">Our working principles</span><h2 class="section-title" data-aos="zoom-out-left" data-aos-duration="700" data-aos-easing="ease-out-cubic">A better system starts with <span class="text-gradient">better decisions.</span></h2></div><p class="section-copy" data-aos="zoom-out-right" data-aos-duration="700" data-aos-easing="ease-out-cubic">A polished interface is not enough. The way a system is introduced and maintained matters just as much.</p></div>
 <div class="principle-grid"><article data-aos="fade" data-aos-delay="0" data-aos-duration="700" data-aos-easing="ease-out-cubic" data-aos-once="true"><span>01</span><h3 data-aos="fade-up" data-aos-duration="700" data-aos-easing="ease-out-cubic">Useful before impressive</h3><p data-aos="fade-down" data-aos-duration="700" data-aos-easing="ease-out-cubic">Prioritize the problems your team actually needs to solve.</p></article><article data-aos="fade-left" data-aos-delay="80" data-aos-duration="700" data-aos-easing="ease-out-cubic" data-aos-once="true"><span>02</span><h3 data-aos="fade-right" data-aos-duration="700" data-aos-easing="ease-out-cubic">Simple by default</h3><p data-aos="fade-up-left" data-aos-duration="700" data-aos-easing="ease-out-cubic">Keep steps, labels, and decisions understandable.</p></article><article data-aos="fade-up-right" data-aos-delay="160" data-aos-duration="700" data-aos-easing="ease-out-cubic" data-aos-once="true"><span>03</span><h3 data-aos="fade-down-left" data-aos-duration="700" data-aos-easing="ease-out-cubic">Honest about limits</h3><p data-aos="fade-down-right" data-aos-duration="700" data-aos-easing="ease-out-cubic">Confirm capability and scope before making commitments.</p></article><article data-aos="flip-up" data-aos-delay="240" data-aos-duration="700" data-aos-easing="ease-out-cubic" data-aos-once="true"><span>04</span><h3 data-aos="flip-down" data-aos-duration="700" data-aos-easing="ease-out-cubic">Built to be improved</h3><p data-aos="flip-left" data-aos-duration="700" data-aos-easing="ease-out-cubic">Use feedback to refine the process as needs change.</p></article></div>
 </div>
-</section>
-<section class="section questions-section" id="questions">
-<div class="container questions-layout"><div><span class="section-label">Before you begin</span><h2 class="section-title" data-aos="flip-right" data-aos-duration="700" data-aos-easing="ease-out-cubic">Good questions lead to <span class="text-gradient">better setups.</span></h2><p class="section-copy" data-aos="slide-up" data-aos-duration="700" data-aos-easing="ease-out-cubic">You do not need every answer before starting. These are useful things to clarify together.</p></div><div class="question-stack"><details data-aos="slide-down" data-aos-duration="700" data-aos-easing="ease-out-cubic"><summary data-aos="slide-left" data-aos-duration="700" data-aos-easing="ease-out-cubic">What should we prepare before a first conversation?<span>+</span></summary><p data-aos="slide-right" data-aos-duration="700" data-aos-easing="ease-out-cubic">A rough outline of your current workflow, the tools involved, recurring blockers, and the result you want to improve is enough.</p></details><details data-aos="zoom-in" data-aos-duration="700" data-aos-easing="ease-out-cubic"><summary data-aos="zoom-in-up" data-aos-duration="700" data-aos-easing="ease-out-cubic">Can we start with one team or process?<span>+</span></summary><p data-aos="zoom-in-down" data-aos-duration="700" data-aos-easing="ease-out-cubic">Yes. A focused pilot is often a practical way to validate the workflow before widening the scope.</p></details><details data-aos="zoom-in-left" data-aos-duration="700" data-aos-easing="ease-out-cubic"><summary data-aos="zoom-in-right" data-aos-duration="700" data-aos-easing="ease-out-cubic">Will existing tools need to be replaced?<span>+</span></summary><p data-aos="zoom-out" data-aos-duration="700" data-aos-easing="ease-out-cubic">Not necessarily. First map what each tool does and confirm which connections or changes are practical.</p></details><details data-aos="zoom-out-up" data-aos-duration="700" data-aos-easing="ease-out-cubic"><summary data-aos="zoom-out-down" data-aos-duration="700" data-aos-easing="ease-out-cubic">How do we know if it is working?<span>+</span></summary><p data-aos="zoom-out-left" data-aos-duration="700" data-aos-easing="ease-out-cubic">Agree on a baseline and a small set of observable signals, such as fewer status requests or clearer task ownership.</p></details></div></div>
-</section>
-<section class="section resource-section" id="resources">
+</section></div></details><details class="ptz-fold ptz-secondary-fold"><summary><span><strong>Business solutions & measurable outcomes</strong><small>Client relationships, operations and roles</small></span><span class="ptz-fold-icon" aria-hidden="true"></span></summary><div class="ptz-secondary-body"><section class="section feature-detail-section" id="client-relationships">
+<div class="container feature-detail-grid">
+<div class="feature-detail-copy"><span class="section-label">Client relationships</span><h2 class="section-title" data-aos="fade-right" data-aos-duration="700" data-aos-easing="ease-out-cubic">Make every client conversation <span class="text-gradient">count.</span></h2><p class="section-copy" data-aos="fade-up-left" data-aos-duration="700" data-aos-easing="ease-out-cubic">Give your team a consistent way to track conversations, understand commitments, and follow through without relying on scattered notes or memory.</p><ul class="check-list"><li data-aos="fade-up-right" data-aos-duration="700" data-aos-easing="ease-out-cubic" data-aos-once="true">Keep key contact details in one agreed place</li><li data-aos="fade-down-left" data-aos-duration="700" data-aos-easing="ease-out-cubic" data-aos-once="true">Make follow-ups and next steps easier to spot</li><li data-aos="fade-down-right" data-aos-duration="700" data-aos-easing="ease-out-cubic" data-aos-once="true">Connect relationship context to ongoing work</li><li data-aos="flip-up" data-aos-duration="700" data-aos-easing="ease-out-cubic" data-aos-once="true">Set expectations before automating any process</li></ul><a class="button button-primary" data-aos="flip-down" data-aos-duration="700" data-aos-easing="ease-out-cubic" href="#contact">Discuss client workflows <span aria-hidden="true">↗</span></a></div>
+<div class="relationship-visual"><div class="relationship-visual-top"><span>RELATIONSHIP JOURNEY</span><span class="relationship-mini-pill">A clearer view</span></div><div class="relationship-track"><div class="relationship-track-line"></div><div class="relationship-stage"><span>01</span><div><strong data-aos="flip-left" data-aos-duration="650" data-aos-easing="ease-out-cubic">First contact</strong><small data-aos="flip-right" data-aos-duration="650" data-aos-easing="ease-out-cubic">Capture the context</small></div><b>↘</b></div><div class="relationship-stage"><span>02</span><div><strong data-aos="slide-up" data-aos-duration="650" data-aos-easing="ease-out-cubic">Follow-up</strong><small data-aos="slide-down" data-aos-duration="650" data-aos-easing="ease-out-cubic">Agree the next step</small></div><b>↗</b></div><div class="relationship-stage"><span>03</span><div><strong data-aos="slide-left" data-aos-duration="650" data-aos-easing="ease-out-cubic">Active work</strong><small data-aos="slide-right" data-aos-duration="650" data-aos-easing="ease-out-cubic">Keep commitments visible</small></div><b>◎</b></div><div class="relationship-stage"><span>04</span><div><strong data-aos="zoom-in" data-aos-duration="650" data-aos-easing="ease-out-cubic">Long-term trust</strong><small data-aos="zoom-in-up" data-aos-duration="650" data-aos-easing="ease-out-cubic">Close the loop</small></div><b>✓</b></div></div><div class="relationship-bottom"><span class="relationship-bottom-mark">P</span><span><strong data-aos="zoom-in-down" data-aos-duration="650" data-aos-easing="ease-out-cubic">Context stays connected</strong><small data-aos="zoom-in-left" data-aos-duration="650" data-aos-easing="ease-out-cubic">Illustrative workflow concept — not a live customer record</small></span></div></div>
+</div>
+</section><section class="section operations-section" id="operations">
+<div class="container">
+<div class="expanded-section-heading"><div><span class="section-label">Operations &amp; delivery</span><h2 class="section-title" data-aos="zoom-in-right" data-aos-duration="700" data-aos-easing="ease-out-cubic">Fewer dropped handovers. <span class="text-gradient">Clearer ownership.</span></h2></div><p class="section-copy" data-aos="zoom-out" data-aos-duration="700" data-aos-easing="ease-out-cubic">When a task crosses from one person or team to another, the next step should not depend on someone remembering to ask.</p></div>
+<div class="operations-grid"><article class="operations-card operations-card-dark" data-aos="zoom-out-up" data-aos-delay="0" data-aos-duration="700" data-aos-easing="ease-out-cubic" data-aos-once="true"><span class="operations-index">01 — VISIBILITY</span><div class="operations-illustration"><span class="op-line"></span><span class="op-dot op-dot-one"></span><span class="op-dot op-dot-two"></span><span class="op-dot op-dot-three"></span><span class="op-chip op-chip-one">Owner</span><span class="op-chip op-chip-two">Next step</span></div><h3 data-aos="zoom-out-down" data-aos-duration="700" data-aos-easing="ease-out-cubic">Know where work stands</h3><p data-aos="zoom-out-left" data-aos-duration="700" data-aos-easing="ease-out-cubic">Make status and next action understandable without a long chain of messages.</p></article><article class="operations-card" data-aos="zoom-out-right" data-aos-delay="80" data-aos-duration="700" data-aos-easing="ease-out-cubic" data-aos-once="true"><span class="operations-index">02 — HANDOVERS</span><div class="handover-illustration"><span>A</span><i>→</i><span>B</span><i>→</i><span>C</span></div><h3 data-aos="fade" data-aos-duration="700" data-aos-easing="ease-out-cubic">Pass context along</h3><p data-aos="fade-up" data-aos-duration="700" data-aos-easing="ease-out-cubic">Keep the important details attached when work moves between people.</p></article><article class="operations-card" data-aos="fade-down" data-aos-delay="160" data-aos-duration="700" data-aos-easing="ease-out-cubic" data-aos-once="true"><span class="operations-index">03 — FOLLOW-THROUGH</span><div class="followup-illustration"><span>✓</span><span>✓</span><span class="followup-pending">…</span></div><h3 data-aos="fade-left" data-aos-duration="700" data-aos-easing="ease-out-cubic">Close the loop</h3><p data-aos="fade-right" data-aos-duration="700" data-aos-easing="ease-out-cubic">Make outstanding actions easier to notice and completed work easier to confirm.</p></article></div>
+</div>
+</section><section class="section roles-section" id="roles">
+<div class="container">
+<div class="expanded-section-heading"><div><span class="section-label">Designed around people</span><h2 class="section-title" data-aos="fade-up-left" data-aos-duration="700" data-aos-easing="ease-out-cubic">One business. <span class="text-gradient">Different points of view.</span></h2></div><p class="section-copy" data-aos="fade-up-right" data-aos-duration="700" data-aos-easing="ease-out-cubic">Teams need different levels of detail. A useful workspace gives each role relevant context without making everyone navigate the same clutter.</p></div>
+<div class="roles-list"><article data-aos="fade-down-left" data-aos-delay="0" data-aos-duration="700" data-aos-easing="ease-out-cubic" data-aos-once="true"><span class="role-avatar role-avatar-purple">L</span><div><h3 data-aos="fade-down-right" data-aos-duration="700" data-aos-easing="ease-out-cubic">Leadership</h3><p data-aos="flip-up" data-aos-duration="700" data-aos-easing="ease-out-cubic">Understand priorities, ownership, and where attention may be needed.</p></div><span class="role-arrow">↗</span></article><article data-aos="flip-down" data-aos-delay="80" data-aos-duration="700" data-aos-easing="ease-out-cubic" data-aos-once="true"><span class="role-avatar role-avatar-mint">O</span><div><h3 data-aos="flip-left" data-aos-duration="700" data-aos-easing="ease-out-cubic">Operations</h3><p data-aos="flip-right" data-aos-duration="700" data-aos-easing="ease-out-cubic">Coordinate active work, handovers, and everyday follow-through.</p></div><span class="role-arrow">↗</span></article><article data-aos="slide-up" data-aos-delay="160" data-aos-duration="700" data-aos-easing="ease-out-cubic" data-aos-once="true"><span class="role-avatar role-avatar-peach">C</span><div><h3 data-aos="slide-down" data-aos-duration="700" data-aos-easing="ease-out-cubic">Client-facing teams</h3><p data-aos="slide-left" data-aos-duration="700" data-aos-easing="ease-out-cubic">Keep conversations, commitments, and next steps connected.</p></div><span class="role-arrow">↗</span></article><article data-aos="slide-right" data-aos-delay="240" data-aos-duration="700" data-aos-easing="ease-out-cubic" data-aos-once="true"><span class="role-avatar role-avatar-blue">I</span><div><h3 data-aos="zoom-in" data-aos-duration="700" data-aos-easing="ease-out-cubic">Individual contributors</h3><p data-aos="zoom-in-up" data-aos-duration="700" data-aos-easing="ease-out-cubic">See what matters today and understand how work fits together.</p></div><span class="role-arrow">↗</span></article></div>
+</div>
+</section><section class="section outcomes-section" id="outcomes">
+<div class="container outcomes-panel"><div class="outcomes-heading"><span class="section-label">What better coordination looks like</span><h2 class="section-title" data-aos="slide-left" data-aos-duration="700" data-aos-easing="ease-out-cubic">Measure what <span class="text-gradient">actually improves.</span></h2><p class="section-copy" data-aos="slide-right" data-aos-duration="700" data-aos-easing="ease-out-cubic">Instead of promising made-up performance numbers, agree on a baseline and look for meaningful change in the work itself.</p></div><div class="outcome-list"><div><span class="outcome-symbol">↘</span><span><strong data-aos="zoom-in" data-aos-duration="650" data-aos-easing="ease-out-cubic">Less chasing</strong><small data-aos="zoom-in-up" data-aos-duration="650" data-aos-easing="ease-out-cubic">Track repeated status requests and follow-up effort.</small></span></div><div><span class="outcome-symbol">◎</span><span><strong data-aos="zoom-in-down" data-aos-duration="650" data-aos-easing="ease-out-cubic">Clearer ownership</strong><small data-aos="zoom-in-left" data-aos-duration="650" data-aos-easing="ease-out-cubic">Check whether people know who owns the next step.</small></span></div><div><span class="outcome-symbol">↗</span><span><strong data-aos="zoom-in-right" data-aos-duration="650" data-aos-easing="ease-out-cubic">More visible progress</strong><small data-aos="zoom-out" data-aos-duration="650" data-aos-easing="ease-out-cubic">Make work status easier to understand across the team.</small></span></div><div><span class="outcome-symbol">✓</span><span><strong data-aos="zoom-out-up" data-aos-duration="650" data-aos-easing="ease-out-cubic">More consistent follow-through</strong><small data-aos="zoom-out-down" data-aos-duration="650" data-aos-easing="ease-out-cubic">Review how often commitments reach a clear close.</small></span></div></div></div>
+</section></div></details><details class="ptz-fold ptz-secondary-fold"><summary><span><strong>Guides, resources & getting started</strong><small>Practical preparation for your first conversation</small></span><span class="ptz-fold-icon" aria-hidden="true"></span></summary><div class="ptz-secondary-body"><section class="section resource-section" id="resources">
 <div class="container">
 <div class="expanded-section-heading"><div><span class="section-label">Guides &amp; resources</span><h2 class="section-title" data-aos="zoom-out-right" data-aos-duration="700" data-aos-easing="ease-out-cubic">Useful thinking for <span class="text-gradient">better work.</span></h2></div><p class="section-copy" data-aos="fade" data-aos-duration="700" data-aos-easing="ease-out-cubic">Use these practical prompts to start a better conversation about how your team works today and what you would like to improve.</p></div>
 <div class="resource-grid">
@@ -5427,9 +5485,33 @@ html[data-theme="dark"] .pan-cs-bottom-cta,
 </div>
 <p class="section-footnote" data-aos="slide-up" data-aos-duration="700" data-aos-easing="ease-out-cubic">These are starting-point concepts, not downloadable resources or promises of measured outcomes.</p>
 </div>
-</section>
-<section class="section contact-prep-section" id="contact-prep">
+</section><section class="section contact-prep-section" id="contact-prep">
 <div class="container contact-prep-panel"><div class="contact-prep-symbol">P<span>✳</span></div><div><span class="section-label">Make the first conversation useful</span><h2 class="section-title" data-aos="slide-down" data-aos-duration="700" data-aos-easing="ease-out-cubic">Bring the messy version. <span class="text-gradient">We can start there.</span></h2><p class="section-copy" data-aos="slide-left" data-aos-duration="700" data-aos-easing="ease-out-cubic">You do not need a perfect brief. Tell us what is hard to coordinate, what you already use, and what a better day would look like.</p></div><a class="button button-primary" data-aos="slide-right" data-aos-duration="700" data-aos-easing="ease-out-cubic" href="#contact">Start a conversation <span aria-hidden="true">↗</span></a></div>
+</section></div></details><details class="ptz-fold ptz-secondary-fold"><summary><span><strong>Explore all website pages</strong><small>Complete public page directory</small></span><span class="ptz-fold-icon" aria-hidden="true"></span></summary><div class="ptz-secondary-body"><section class="section pan-route-directory" id="all-pages">
+    <div class="container">
+        <div class="pan-route-heading">
+            <div>
+                <span class="section-label">Explore Patrozen</span>
+                <h2 class="section-title">Every page. <span class="text-gradient">One place to start.</span></h2>
+            </div>
+            <p class="section-copy">A simple directory to reach every public page, service, resource and policy without searching through cards.</p>
+        </div>
+        <div class="pan-route-plain-grid">
+            <div class="pan-route-plain-group"><span>01 / Services</span><h3>Services &amp; solutions</h3><a href="{{ route('services.index') }}">All services</a><a href="{{ route('service-categories.index') }}">Service categories</a><a href="{{ route('industries.index') }}">Industries we serve</a><a href="{{ route('pricing') }}">Pricing &amp; plans</a><a href="{{ route('how-we-work') }}">Our delivery process</a><a href="{{ route('contact') }}">Request a consultation</a></div>
+            <div class="pan-route-plain-group"><span>02 / Work</span><h3>Projects &amp; collaboration</h3><a href="{{ route('case-studies.index') }}">Case studies</a><a href="{{ route('portfolio') }}">Portfolio</a><a href="{{ route('testimonials') }}">Client testimonials</a><a href="{{ route('team.index') }}">Meet the team</a><a href="{{ route('careers') }}">Careers</a><a href="{{ route('contact') }}">Business collaboration</a></div>
+            <div class="pan-route-plain-group"><span>03 / Knowledge</span><h3>Blogs &amp; resources</h3><a href="{{ route('blog.index') }}">Latest articles</a><a href="{{ route('faq') }}">Frequently asked questions</a><a href="{{ route('sitemap') }}">Website sitemap</a><a href="{{ route('about') }}">About Patrozen</a><a href="{{ route('how-we-work') }}">How we work</a><a href="{{ route('contact') }}">Ask a question</a></div>
+            <div class="pan-route-plain-group"><span>04 / Policies</span><h3>Policies &amp; information</h3><a href="{{ route('privacy') }}">Privacy policy</a><a href="{{ route('terms') }}">Terms &amp; conditions</a><a href="{{ route('cookies') }}">Cookie policy</a><a href="{{ route('refund') }}">Refund policy</a><a href="{{ route('faq') }}">Customer FAQs</a><a href="{{ route('contact') }}">Policy questions</a></div>
+            <div class="pan-route-plain-group"><span>05 / Account</span><h3>Your workspace</h3><a href="{{ route('register') }}">Create an account</a><a href="{{ route('login') }}">Sign in</a><a href="{{ route('dashboard') }}">Open dashboard</a><a href="{{ route('contact') }}">Get support</a></div>
+        </div>
+    </div>
+</section></div></details></div></section>
+
+<section class="section questions-section" id="questions">
+<div class="container questions-layout"><div><span class="section-label">Before you begin</span><h2 class="section-title" data-aos="flip-right" data-aos-duration="700" data-aos-easing="ease-out-cubic">Good questions lead to <span class="text-gradient">better setups.</span></h2><p class="section-copy" data-aos="slide-up" data-aos-duration="700" data-aos-easing="ease-out-cubic">You do not need every answer before starting. These are useful things to clarify together.</p></div><div class="question-stack"><details data-aos="slide-down" data-aos-duration="700" data-aos-easing="ease-out-cubic"><summary data-aos="slide-left" data-aos-duration="700" data-aos-easing="ease-out-cubic">What should we prepare before a first conversation?<span>+</span></summary><p data-aos="slide-right" data-aos-duration="700" data-aos-easing="ease-out-cubic">A rough outline of your current workflow, the tools involved, recurring blockers, and the result you want to improve is enough.</p></details><details data-aos="zoom-in" data-aos-duration="700" data-aos-easing="ease-out-cubic"><summary data-aos="zoom-in-up" data-aos-duration="700" data-aos-easing="ease-out-cubic">Can we start with one team or process?<span>+</span></summary><p data-aos="zoom-in-down" data-aos-duration="700" data-aos-easing="ease-out-cubic">Yes. A focused pilot is often a practical way to validate the workflow before widening the scope.</p></details><details data-aos="zoom-in-left" data-aos-duration="700" data-aos-easing="ease-out-cubic"><summary data-aos="zoom-in-right" data-aos-duration="700" data-aos-easing="ease-out-cubic">Will existing tools need to be replaced?<span>+</span></summary><p data-aos="zoom-out" data-aos-duration="700" data-aos-easing="ease-out-cubic">Not necessarily. First map what each tool does and confirm which connections or changes are practical.</p></details><details data-aos="zoom-out-up" data-aos-duration="700" data-aos-easing="ease-out-cubic"><summary data-aos="zoom-out-down" data-aos-duration="700" data-aos-easing="ease-out-cubic">How do we know if it is working?<span>+</span></summary><p data-aos="zoom-out-left" data-aos-duration="700" data-aos-easing="ease-out-cubic">Agree on a baseline and a small set of observable signals, such as fewer status requests or clearer task ownership.</p></details></div></div>
+</section>
+
+<section class="cta-section" id="contact">
+<div class="container"><div class="cta-card"><div class="cta-copy"><h2 class="cta-title" data-aos="fade-left" data-aos-duration="700" data-aos-easing="ease-out-cubic">Give your best work a better place to happen.</h2><p class="cta-description" data-aos="fade-right" data-aos-duration="700" data-aos-easing="ease-out-cubic">Connect the people, projects, and information that move your business forward. Start with a clearer workspace and build from there.</p></div><div class="cta-actions"><a class="button" data-aos="fade-up-left" data-aos-duration="700" data-aos-easing="ease-out-cubic" href="{{ $landingPrimaryUrl }}">{{ $landingPrimaryLabel }} <svg fill="none" height="14" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="14"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg></a><button class="button secondary" data-aos="fade-up-right" data-aos-duration="700" data-aos-easing="ease-out-cubic" onclick="openContactModal()" type="button">Talk to the team</button><div class="cta-footnote">No obligation · Start with a conversation</div></div></div></div>
 </section>
 
 
@@ -8186,7 +8268,8 @@ iframe{width:100%}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 
-<link rel="stylesheet" href="{{ asset('css/patrozen-theme.css') }}?v=20261216-8">
+<link rel="stylesheet" href="{{ asset('css/patrozen-theme.css') }}?v=20261216-9">
+<script defer src="{{ asset('js/patrozen-workflow.js') }}?v=20261216-9"></script>
 </body>
 </html>
 
