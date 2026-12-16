@@ -1,0 +1,89 @@
+/* Patrozen public website — shared visual language with the existing mega-menu. */
+:root,html[data-theme="dark"]{
+ color-scheme:dark;--bg:#0b1314;--surface:#111e1f;--surface-soft:#182828;--text:#f5f7f2;--muted:#b1bdb5;--line:#344542;
+ --primary:#d9f99d;--primary-deep:#a9cf76;--primary-soft:#263a28;--mint:#d9f99d;--mint-strong:#a9cf76;--blue:#d9f99d;--peach:#c2d8a7;
+ --pan-blue:#d9f99d;--pan-orange:#c2d8a7;--pan-green:#a9cf76;--pan-white:#f5f7f2;--pan-muted:#b1bdb5;
+ --max:1240px;--shadow:0 24px 70px #0004;--ptz-accent:#d9f99d;--ptz-ease:cubic-bezier(.22,.8,.25,1);
+}
+html,html body{background:#0b1314!important;color:var(--text)!important}
+html{scroll-padding-top:110px}
+html body .container{width:min(1240px,calc(100% - 56px));max-width:1240px}
+html body main>section:not(.hero):not(.cta-section){background:var(--bg)!important;border-top:1px solid #ffffff0b}
+html body main>section:is(.pan-route-directory,.operations-section,.questions-section,.resource-section,.roles-section){background:#0e191a!important}
+html body main>section.section{padding-block:clamp(64px,7vw,108px)}
+html body main>section.hero{margin-top:0!important;padding-top:clamp(132px,12vw,186px)!important;padding-bottom:clamp(64px,8vw,110px)!important;background:radial-gradient(ellipse at 78% 20%,#263a28 0%,transparent 44%),#0b1314!important;min-height:0!important}
+html body .hero:before{background:radial-gradient(circle,#d9f99d12,transparent 68%)}
+html body .hero:after{background:radial-gradient(circle,#7ebc8214,transparent 70%)}
+html body .hero-grid{grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);gap:clamp(24px,4vw,60px)!important;align-items:center}
+html body .hero-copy{padding-block:18px}
+.ptz-hero-kicker{display:inline-flex;align-items:center;gap:10px;padding:8px 13px;border:1px solid #d9f99d30;border-radius:100px;background:#d9f99d09;color:#d9f99d;font-size:10px;font-weight:650;letter-spacing:1.5px}
+.ptz-hero-kicker span{width:7px;height:7px;border-radius:50%;background:#d9f99d;box-shadow:0 0 0 4px #d9f99d18}
+html body main .hero-title{font-family:"Space Grotesk","Outfit",sans-serif!important;font-size:clamp(46px,6.1vw,86px)!important;font-weight:700!important;line-height:1.03!important;letter-spacing:-.065em!important;margin-top:24px!important;max-width:800px;text-wrap:balance}
+html body main .hero-title .line-two{display:block;background:none!important;color:var(--text)!important;-webkit-text-fill-color:currentColor}
+html body main .hero-title .text-gradient,html body main .section-title .text-gradient,html body main .pt-title span,html body main .pan-cs-heading h2 span{background:linear-gradient(110deg,#f1ffd6,#d9f99d 55%,#a9cf76)!important;background-clip:text!important;-webkit-background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important}
+html body .typewriter-cursor{background:#d9f99d!important;color:#d9f99d!important}
+html body .hero-description{max-width:580px;font-size:clamp(15px,1.35vw,18px)!important;line-height:1.75!important}
+html body .hero-particle-field{min-width:0;max-width:100%;border:1px solid #d9f99d24;border-radius:28px;background:radial-gradient(ellipse,#243a2b 0%,#111e1f 55%,#0e191a 100%);box-shadow:0 30px 90px #0005,inset 0 1px 0 #ffffff0a;overflow:hidden}
+html body .hero-particle-caption{color:#b1bdb5!important;letter-spacing:.12em}
+html body main :is(.section-title,.pt-title,.pan-cs-heading h2){font-family:"Space Grotesk","Outfit",sans-serif!important;font-weight:700!important;letter-spacing:-.045em!important;line-height:1.12!important;text-wrap:balance}
+html body main :is(.section-copy,.pt-intro,.pan-cs-heading>p){font-size:15px!important;line-height:1.8!important;color:var(--muted)!important}
+html body main :is(.section-label,.pt-eyebrow,.pan-cs-label,.pan-cs-category-kicker,.resource-type,.feature-link){color:#d9f99d!important;letter-spacing:1.35px}
+html body main :is(.feature-card,.trust-card,.pt-card,.operations-card,.resource-card,.pan-cs-card,.price-card,.relationship-visual,.outcomes-panel,.contact-prep-panel,.reviews-panel,.pan-cs-featured,.manifesto-stamp,.roles-list article,.principle-grid article,.question-stack details,.pan-route-plain-group){
+ background:linear-gradient(145deg,#182828,#111e1f 72%)!important;color:var(--text)!important;border:1px solid #ffffff18!important;border-radius:24px!important;box-shadow:0 12px 36px #0002!important;min-width:0
+}
+html body main :is(.feature-card,.trust-card,.pt-card,.operations-card,.resource-card,.pan-cs-card,.price-card,.roles-list article,.principle-grid article,.pan-route-plain-group):hover{border-color:#d9f99d64!important;box-shadow:0 18px 50px #0004!important}
+html body main :is(.trust-icon,.feature-icon,.pan-cs-icon,.outcome-symbol,.relationship-bottom-mark,.contact-prep-symbol,.role-avatar,.pt-avatar){background:#d9f99d12!important;border-color:#d9f99d30!important;color:#d9f99d!important}
+html body main :is(.pt-service,.pt-quote,.pan-cs-number,.pan-cs-link,.compare-starting-price,.compare-plan-price,.compare-popular,.compare-service-category,.pan-mobile-service-label){color:#d9f99d!important}
+html body #testimonials .pt-card:before,html body #testimonials .pt-eyebrow-line{background:linear-gradient(90deg,#d9f99d,#66875c)!important}
+html body main :is(.button-primary,.compare-choose,.pan-cs-cta,.pan-cs-bottom-cta a),html body .lead-form-actions .button-primary,html body #panChatFab{background:#d9f99d!important;color:#15220c!important;border:1px solid #d9f99d!important;border-radius:100px!important;box-shadow:0 8px 28px #d9f99d16!important;font-weight:650!important}
+html body main :is(.button-primary,.compare-choose,.pan-cs-cta,.pan-cs-bottom-cta a):hover,html body .lead-form-actions .button-primary:hover,html body #panChatFab:hover{background:#efffd0!important;color:#15220c!important;border-color:#efffd0!important}
+html body main :is(.button-primary,.compare-choose,.pan-cs-cta) :is(span,svg){background:none!important;color:#15220c!important}
+html body main .button:not(.button-primary),html body .site-footer .social-link{background:#ffffff06!important;color:var(--text)!important;border:1px solid #ffffff25!important;border-radius:100px!important}
+html body main .hero-actions .button{min-height:54px;padding-inline:24px;font-size:14px!important}
+html body main a:not(.button):not(.compare-choose):not(.pan-cs-cta):not(.social-link){color:#d9f99d}
+html body main a:not(.button):not(.compare-choose):not(.pan-cs-cta):not(.social-link):hover{color:#efffd0}
+html body #services :is(.service-compare-table-wrap,.service-plan-table-wrap,.service-cost-note,.pan-mobile-service-card){border-color:#344542!important;background:#111e1f!important;border-radius:20px!important}
+html body #services table :is(th,td){border-color:#344542!important}
+html body #services table thead th{background:#263a28!important;color:#f5f7f2!important}
+html body #services table tbody tr:nth-child(odd) td{background:#111e1f!important}
+html body #services table tbody tr:nth-child(even) td{background:#182828!important}
+html body #services table tbody tr:hover td{background:#203332!important}
+html body #services table .compare-row-label{background:#203332!important;color:#d9f99d!important}
+html body #services .pan-mobile-service-card-head{background:linear-gradient(130deg,#263a28,#182828)!important;border-color:#344542!important}
+html body #services .pan-mobile-service-detail{border-color:#344542!important}
+html body main .cta-section{padding-block:50px 86px;background:var(--bg)!important}
+html body main .cta-card{background:radial-gradient(circle at 92% 5%,#405b32,transparent 45%),linear-gradient(135deg,#22352b,#142122 75%)!important;border:1px solid #d9f99d3a!important;border-radius:30px!important;box-shadow:0 26px 70px #0004!important}
+html body main .cta-card .cta-description,html body main .cta-card .cta-footnote{color:#c2d8a7!important}
+html body main .cta-card .cta-actions .button:not(.secondary){background:#d9f99d!important;border-color:#d9f99d!important;color:#15220c!important}
+html body main .cta-card .cta-actions .button:not(.secondary) *{color:#15220c!important}
+html body .site-footer{background:#0e191a!important;border-top:1px solid #ffffff18!important;padding-block:60px 25px}
+html body .site-footer .footer-brand-logo{width:190px;height:auto}
+html body .site-footer :is(.footer-column-title,.footer-links a:hover){color:#d9f99d!important}
+html body .site-footer :is(.footer-links a,.footer-brand-copy){font-size:13px!important;line-height:1.65}
+html body #panChatPanel,html body #panChatPanel .pan-chat-header{background:#111e1f!important;border-color:#344542!important;color:var(--text)!important}
+html body #leadModalBackdrop .lead-modal{background:#111e1f!important;color:#f5f7f2!important;border:1px solid #344542!important;border-radius:24px!important}
+html body #leadModalBackdrop .lead-modal-head{background:#182828!important;border-color:#344542!important}
+html body #leadModalBackdrop .lead-modal-head :is(h2,p),html body #leadModalBackdrop .lead-field label,html body #leadModalBackdrop .lead-form-note{color:#e0e9df!important}
+html body #leadModalBackdrop .lead-field :is(input,select,textarea){background:#0e191a!important;color:#f5f7f2!important;border-color:#435b50!important}
+html body #leadModalBackdrop .lead-field :is(input,select,textarea):focus{border-color:#d9f99d!important;box-shadow:0 0 0 3px #d9f99d20!important}
+html body :is(a,button,summary,input,select,textarea):focus-visible{outline:2px solid #d9f99d!important;outline-offset:3px}
+@media(max-width:900px){
+ html body .container{width:calc(100% - 36px)}
+ html body .hero-grid{grid-template-columns:minmax(0,1fr)}
+ html body main>section.hero{padding-top:120px!important;padding-bottom:58px!important}
+ html body .hero-particle-field{width:100%;max-width:680px;margin-inline:auto}
+}
+@media(max-width:620px){
+ html{scroll-padding-top:92px}
+ html body .container{width:calc(100% - 28px)}
+ html body main>section.section{padding-block:58px}
+ html body main>section.hero{padding-top:108px!important;padding-bottom:48px!important}
+ html body main .hero-title{font-size:clamp(39px,10vw,58px)!important}
+ html body main .hero-actions .button{min-height:48px;padding-inline:14px;font-size:12px!important}
+ html body .hero-particle-field{border-radius:20px}
+ html body main :is(.feature-card,.trust-card,.pt-card,.operations-card,.resource-card,.pan-cs-card,.price-card,.contact-prep-panel){border-radius:20px!important}
+ html body #services table.service-plan-table tbody tr td,html body #services .service-cost-note table tbody td{background:transparent!important}
+ html body #services .service-compare-table-wrap{border:0!important;background:transparent!important}
+ html body main .cta-card{border-radius:22px!important}
+}
+@media(prefers-reduced-motion:reduce){html body .hero-title .text-gradient{animation:none!important}}
