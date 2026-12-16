@@ -1625,9 +1625,170 @@ main{background:var(--bg)}
     $landingUserInitial = mb_strtoupper(mb_substr($landingUserName !== '' ? $landingUserName : 'U', 0, 1));
 @endphp
 
-@include('public.partials.navigation')
-<link rel="stylesheet" href="{{ asset('css/patrozen-navigation.css') }}?v=20261216-6">
+<header id="patrozen-navigation" aria-label="Website header">
+    <div class="ptz-bar">
+        <a class="ptz-brand" href="{{ url('/') }}" aria-label="Patrozen home">
+            <img class="ptz-logo" src="{{ asset('images/patrozen-logo.svg') }}?v=1" alt="PATROZEN" width="620" height="121" fetchpriority="high">
+        </a>
+        <nav class="ptz-links" id="ptz-primary-nav" aria-label="Primary navigation">
+            <a href="{{ url('/') }}" aria-current="page">Home</a>
+            <details class="ptz-dropdown"><summary>Services <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="ptz-dropdown-panel"><div class="ptz-mega-intro"><span class="ptz-eyebrow">BUILD. LAUNCH. SCALE.</span><strong class="ptz-mega-title">Technology that moves your business forward.</strong><p>Explore our development capabilities and compare plans.</p><a class="ptz-mega-cta" href="#services">Compare all services <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11"/></svg></a></div><div class="ptz-mega-grid"><a class="ptz-mega-card" href="#services"><span class="ptz-mega-icon"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-2-15-4 18"/></svg></span><span><strong>Website development</strong><small>Explore website development plans</small></span></a><a class="ptz-mega-card" href="#services"><span class="ptz-mega-icon"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 18h4"/></svg></span><span><strong>Mobile app development</strong><small>Explore mobile application plans</small></span></a><a class="ptz-mega-card" href="#services"><span class="ptz-mega-icon"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h18l-1 13H4L3 8Zm5 0V6a4 4 0 0 1 8 0v2"/></svg></span><span><strong>Shopify &amp; e-commerce</strong><small>Explore online store development plans</small></span></a><a class="ptz-mega-card" href="#contact"><span class="ptz-mega-icon"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11a8 8 0 0 1-8 8H6l-3 3v-8a9 9 0 1 1 18-3Z"/></svg></span><span><strong>Custom project enquiry</strong><small>Discuss your specific requirements</small></span></a></div></div></details>
+<details class="ptz-dropdown"><summary>Solutions <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="ptz-dropdown-panel"><div class="ptz-mega-intro"><span class="ptz-eyebrow">SMARTER BUSINESS</span><strong class="ptz-mega-title">Connect your work. Accelerate growth.</strong><p>Explore ways to simplify business operations and collaborate better.</p><a class="ptz-mega-cta" href="#contact">Discuss your requirements <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11"/></svg></a></div><div class="ptz-mega-grid"><a class="ptz-mega-card" href="#client-relationships"><span class="ptz-mega-icon"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="7" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2M16 4a3 3 0 0 1 0 6m5 10v-2a5 5 0 0 0-3-4"/></svg></span><span><strong>Client relationships</strong><small>Manage leads and client conversations</small></span></a><a class="ptz-mega-card" href="#operations"><span class="ptz-mega-icon"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></span><span><strong>Business operations</strong><small>Coordinate work and automate processes</small></span></a><a class="ptz-mega-card" href="#roles"><span class="ptz-mega-icon"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5m-18 5 9 5 9-5"/></svg></span><span><strong>Team management</strong><small>Clear responsibilities and collaboration</small></span></a><a class="ptz-mega-card" href="#outcomes"><span class="ptz-mega-icon"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18M7 15l5-5 4 3 5-7"/></svg></span><span><strong>Performance &amp; growth</strong><small>Track meaningful business outcomes</small></span></a></div></div></details>
+<details class="ptz-dropdown"><summary>Company <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="ptz-dropdown-panel"><div class="ptz-mega-intro"><span class="ptz-eyebrow">MEET PATROZEN</span><strong class="ptz-mega-title">Technology with a purpose.</strong><p>Discover our approach, resources and the way we work.</p><a class="ptz-mega-cta" href="#contact">Get in touch <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11"/></svg></a></div><div class="ptz-mega-grid"><a class="ptz-mega-card" href="#manifesto"><span class="ptz-mega-icon"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5m-18 5 9 5 9-5"/></svg></span><span><strong>About our approach</strong><small>What drives our work</small></span></a><a class="ptz-mega-card" href="#testimonials"><span class="ptz-mega-icon"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="7" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2M16 4a3 3 0 0 1 0 6m5 10v-2a5 5 0 0 0-3-4"/></svg></span><span><strong>Client experiences</strong><small>Trust and partnerships</small></span></a><a class="ptz-mega-card" href="#resources"><span class="ptz-mega-icon"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v16M3 4h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5v15h-5a4 4 0 0 0-4 2 4 4 0 0 0-4-2H3V4Z"/></svg></span><span><strong>Resources</strong><small>Ideas for better business workflows</small></span></a><a class="ptz-mega-card" href="#questions"><span class="ptz-mega-icon"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11a8 8 0 0 1-8 8H6l-3 3v-8a9 9 0 1 1 18-3Z"/></svg></span><span><strong>FAQs</strong><small>Answers to common questions</small></span></a></div></div></details>
+            <a href="#contact">Contact</a>
+            <div class="ptz-mobile-actions">
+                @auth
+                    <a class="ptz-secondary" href="{{ route('dashboard') }}">Dashboard</a>
+                @else
+                    <a class="ptz-secondary" href="{{ $landingLoginUrl }}">Client login</a>
+                @endauth
+                <a class="ptz-cta" href="#contact">Let’s talk <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11"/></svg></a>
+            </div>
+        </nav>
+        <div class="ptz-actions">
+            @auth
+                <a class="ptz-secondary" href="{{ route('dashboard') }}">Dashboard</a>
+            @else
+                <a class="ptz-secondary" href="{{ $landingLoginUrl }}">Client login</a>
+            @endauth
+            <a class="ptz-cta" href="#contact">Let’s talk <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11"/></svg></a>
+        </div>
+        <button class="ptz-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="ptz-primary-nav">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path class="ptz-menu-icon" d="M4 6h16M4 12h16M4 18h16"/><path class="ptz-close-icon" d="m6 6 12 12M18 6 6 18"/></svg>
+        </button>
+    </div>
+</header>
+<style id="patrozen-navigation-styles">
+#mobileMenu[hidden]{display:none!important}
+#patrozen-navigation{--ptz-ink:#f5f7f2;--ptz-muted:#b1b9b4;--ptz-accent:#d9f99d;--ptz-edge:rgba(255,255,255,.13);position:fixed;top:16px;left:0;right:0;z-index:99999;pointer-events:none;color:var(--ptz-ink);font-family:"Outfit",system-ui,sans-serif;transition:top .25s ease}
+#patrozen-navigation *{box-sizing:border-box}
+#patrozen-navigation a{text-decoration:none;color:inherit}
+#patrozen-navigation .ptz-bar{pointer-events:auto;position:relative;max-width:1240px;width:calc(100% - 56px);min-height:72px;margin:0 auto;padding:10px 12px 10px 22px;display:flex;align-items:center;justify-content:space-between;gap:20px;border:1px solid var(--ptz-edge);border-radius:24px;background:rgba(14,22,23,.94);backdrop-filter:blur(24px) saturate(140%);-webkit-backdrop-filter:blur(24px) saturate(140%);box-shadow:0 10px 36px #0003,inset 0 1px 0 #ffffff09;transition:background .25s,box-shadow .25s}
+#patrozen-navigation[data-scrolled="true"]{top:10px}
+#patrozen-navigation[data-scrolled="true"] .ptz-bar{background:rgba(10,17,19,.98);box-shadow:0 12px 42px #0006}
+#patrozen-navigation .ptz-brand{display:flex;align-items:center;gap:9px;flex-shrink:0}
+#patrozen-navigation .ptz-mark{display:block;flex-shrink:0}
+#patrozen-navigation .ptz-wordmark{display:block;font-family:"Space Grotesk","Outfit",sans-serif;font-size:29px;font-weight:700;letter-spacing:-1.8px;line-height:1;color:var(--ptz-ink)}
+#patrozen-navigation .ptz-wordmark span{color:var(--ptz-accent)}
+#patrozen-navigation .ptz-links{display:flex;align-items:center;justify-content:center;gap:2px;min-width:0;margin:0;padding:4px;background:#ffffff06;border:1px solid #ffffff0b;border-radius:100px}
+#patrozen-navigation .ptz-links>a,#patrozen-navigation summary{display:flex;align-items:center;gap:6px;white-space:nowrap;font-size:14px;font-weight:500;color:var(--ptz-muted);padding:10px 15px;border-radius:100px;cursor:pointer;line-height:1.25;transition:background .18s,color .18s}
+#patrozen-navigation .ptz-links>a:hover,#patrozen-navigation summary:hover,#patrozen-navigation details[open]>summary,#patrozen-navigation .ptz-links>a[aria-current]{background:#ffffff10;color:var(--ptz-ink)}
+#patrozen-navigation .ptz-links>a[aria-current]{color:var(--ptz-accent)}
+#patrozen-navigation summary{list-style:none}
+#patrozen-navigation summary::-webkit-details-marker{display:none}
+#patrozen-navigation summary svg{opacity:.7;transition:transform .2s}
+#patrozen-navigation details[open]>summary svg{transform:rotate(180deg)}
+#patrozen-navigation .ptz-dropdown{position:static;margin:0}
+#patrozen-navigation .ptz-dropdown-panel{position:absolute;top:calc(100% + 10px);left:50%;transform:translateX(-50%);width:min(600px,calc(100vw - 52px));padding:18px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;background:#111c1d;border:1px solid var(--ptz-edge);border-radius:20px;box-shadow:0 24px 70px #0007;animation:ptzReveal .18s ease both}
+#patrozen-navigation details:not([open])>.ptz-dropdown-panel{display:none}
+#patrozen-navigation .ptz-eyebrow{grid-column:1/-1;display:flex;justify-content:space-between;padding:4px 10px 14px;border-bottom:1px solid var(--ptz-edge);margin-bottom:4px;color:var(--ptz-accent);font-size:10px;letter-spacing:1.5px;font-weight:600}
+#patrozen-navigation .ptz-eyebrow span{color:#8e9992;font-variant-numeric:tabular-nums}
+#patrozen-navigation .ptz-dropdown-panel a{position:relative;display:block;padding:15px 32px 15px 12px;border-radius:12px;border:1px solid transparent;transition:background .18s,border-color .18s}
+#patrozen-navigation .ptz-dropdown-panel a:after{content:"↗";position:absolute;right:12px;top:15px;color:var(--ptz-accent);opacity:.6;transition:transform .18s,opacity .18s}
+#patrozen-navigation .ptz-dropdown-panel a:hover{background:#ffffff09;border-color:var(--ptz-edge)}
+#patrozen-navigation .ptz-dropdown-panel a:hover:after{transform:translate(2px,-2px);opacity:1}
+#patrozen-navigation .ptz-dropdown-panel strong{display:block;color:var(--ptz-ink);font-size:14px;font-weight:600}
+#patrozen-navigation .ptz-dropdown-panel small{display:block;color:var(--ptz-muted);font-size:12px;line-height:1.5;margin-top:5px}
+#patrozen-navigation .ptz-actions,#patrozen-navigation .ptz-mobile-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
+#patrozen-navigation .ptz-secondary,#patrozen-navigation .ptz-cta{display:inline-flex;align-items:center;justify-content:center;gap:13px;min-height:48px;padding:0 16px;border-radius:100px;font-size:14px;font-weight:600;white-space:nowrap;transition:background .18s,color .18s,transform .18s}
+#patrozen-navigation .ptz-secondary{color:var(--ptz-ink)}
+#patrozen-navigation .ptz-secondary:hover{background:#ffffff10}
+#patrozen-navigation .ptz-cta{background:var(--ptz-accent);color:#15220c;border:1px solid transparent;padding-inline:20px;box-shadow:0 3px 16px #c9f7841a}
+#patrozen-navigation .ptz-cta:hover{background:#efffd0}
+#patrozen-navigation .ptz-cta svg{flex-shrink:0;transition:transform .18s}
+#patrozen-navigation .ptz-cta:hover svg{transform:translate(2px,-2px)}
+#patrozen-navigation .ptz-toggle{display:none;width:44px;height:44px;align-items:center;justify-content:center;background:#ffffff09;color:var(--ptz-ink);border:1px solid var(--ptz-edge);border-radius:50%;cursor:pointer;flex-shrink:0}
+#patrozen-navigation .ptz-close-icon,#patrozen-navigation .ptz-mobile-actions{display:none}
+#patrozen-navigation .ptz-toggle[aria-expanded="true"] .ptz-menu-icon{display:none}
+#patrozen-navigation .ptz-toggle[aria-expanded="true"] .ptz-close-icon{display:block}
+#patrozen-navigation :is(a,button,summary):focus-visible{outline:2px solid var(--ptz-accent);outline-offset:3px}
+html{scroll-padding-top:112px}
+@keyframes ptzReveal{from{opacity:0;translate:0 -5px}to{opacity:1;translate:0 0}}
+@media(min-width:1101px) and (max-width:1150px){
+ #patrozen-navigation .ptz-bar{width:calc(100% - 32px);gap:10px;padding-left:16px}
+ #patrozen-navigation .ptz-links>a,#patrozen-navigation summary{padding-inline:10px;font-size:13px}
+ #patrozen-navigation .ptz-secondary,#patrozen-navigation .ptz-cta{padding-inline:13px;font-size:13px}
+}
+@media(max-width:1020px){
+ #patrozen-navigation,#patrozen-navigation[data-scrolled="true"]{top:10px}
+ #patrozen-navigation .ptz-bar{width:calc(100% - 24px);min-height:64px;padding:8px 10px 8px 15px;gap:10px;border-radius:20px}
+ #patrozen-navigation .ptz-actions{display:none}
+ #patrozen-navigation .ptz-toggle{display:flex}
+ #patrozen-navigation .ptz-links{display:none;position:absolute;top:calc(100% + 8px);left:0;right:0;flex-direction:column;align-items:stretch;gap:4px;background:#111c1d;padding:14px;border:1px solid var(--ptz-edge);border-radius:20px;max-height:calc(100dvh - 100px);overflow:auto;overscroll-behavior:contain;box-shadow:0 20px 50px #0005}
+ #patrozen-navigation[data-menu-open="true"] .ptz-links{display:flex;animation:ptzReveal .18s ease both}
+ #patrozen-navigation .ptz-links>a,#patrozen-navigation summary{min-height:46px;justify-content:space-between;font-size:15px;border-radius:10px}
+ #patrozen-navigation .ptz-dropdown-panel{position:static;width:auto;transform:none;box-shadow:none;margin:4px 0 8px;padding:10px;background:#ffffff04;grid-template-columns:1fr;border-radius:12px}
+ #patrozen-navigation .ptz-mobile-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;padding-top:12px;border-top:1px solid var(--ptz-edge)}
+ #patrozen-navigation .ptz-mobile-actions .ptz-secondary{border:1px solid var(--ptz-edge)}
+ html{scroll-padding-top:92px}
+}
+@media(max-width:380px){
+ #patrozen-navigation .ptz-wordmark{font-size:25px}
+ #patrozen-navigation .ptz-mark{width:32px;height:32px}
+ #patrozen-navigation .ptz-mobile-actions{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){#patrozen-navigation,#patrozen-navigation *{transition:none!important;animation:none!important}}
 
+#patrozen-navigation .ptz-logo{display:block;width:clamp(160px,17vw,210px);height:auto;max-width:100%;object-fit:contain}
+#patrozen-navigation .ptz-dropdown-panel{width:min(890px,calc(100vw - 56px));grid-template-columns:minmax(0,.85fr) minmax(0,1.9fr);gap:22px;padding:20px;left:50%;top:calc(100% + 8px);background:#101b1c;border-radius:22px}
+#patrozen-navigation .ptz-mega-intro{min-width:0;display:flex;flex-direction:column;align-items:flex-start;padding:20px;border:1px solid #d9f99d25;border-radius:15px;background:linear-gradient(145deg,#263a28,#152222 80%)}
+#patrozen-navigation .ptz-mega-intro .ptz-eyebrow{display:block;border:0;padding:0;margin:0 0 14px;font-size:10px;letter-spacing:1.5px}
+#patrozen-navigation .ptz-mega-intro .ptz-mega-title{font-family:"Space Grotesk","Outfit",sans-serif;font-size:22px;letter-spacing:-.8px;line-height:1.2;font-weight:700;color:#f5f7f2}
+#patrozen-navigation .ptz-mega-intro p{color:#b1b9b4;font-size:13px;line-height:1.6;margin:10px 0 18px}
+#patrozen-navigation .ptz-mega-intro .ptz-mega-cta{display:inline-flex;align-items:center;gap:8px;margin-top:auto;padding:0;color:#d9f99d;font-size:12px;font-weight:650;border:0}
+#patrozen-navigation .ptz-mega-cta svg{width:15px;height:15px}
+#patrozen-navigation .ptz-mega-intro .ptz-mega-cta:after{display:none}
+#patrozen-navigation .ptz-mega-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:center;gap:8px;min-width:0}
+#patrozen-navigation .ptz-mega-grid .ptz-mega-card{display:flex;align-items:flex-start;gap:12px;padding:16px 25px 16px 12px;min-width:0}
+#patrozen-navigation .ptz-mega-icon{display:grid;place-items:center;flex-shrink:0;width:40px;height:40px;border-radius:11px;background:#d9f99d12;border:1px solid #d9f99d20;color:#d9f99d}
+#patrozen-navigation .ptz-mega-card strong{font-size:14px;line-height:1.3}
+#patrozen-navigation .ptz-mega-card small{font-size:12px;line-height:1.45}
+@media(min-width:1101px){#patrozen-navigation .ptz-links>a,#patrozen-navigation summary{padding-inline:12px}}
+@media(max-width:1100px){
+ #patrozen-navigation,#patrozen-navigation[data-scrolled="true"]{top:10px}
+ #patrozen-navigation .ptz-bar{width:calc(100% - 24px);min-height:64px;padding:8px 10px 8px 15px;gap:10px;border-radius:20px}
+ #patrozen-navigation .ptz-logo{width:180px}
+ #patrozen-navigation .ptz-actions{display:none}
+ #patrozen-navigation .ptz-toggle{display:flex}
+ #patrozen-navigation .ptz-links{display:none;position:absolute;top:calc(100% + 8px);left:0;right:0;flex-direction:column;align-items:stretch;gap:4px;background:#111c1d;padding:14px;border:1px solid var(--ptz-edge);border-radius:20px;max-height:calc(100dvh - 100px);overflow:auto;overscroll-behavior:contain;box-shadow:0 20px 50px #0005}
+ #patrozen-navigation[data-menu-open="true"] .ptz-links{display:flex}
+ #patrozen-navigation .ptz-links>a,#patrozen-navigation summary{min-height:46px;justify-content:space-between;font-size:15px;border-radius:10px}
+ #patrozen-navigation .ptz-dropdown-panel{position:static;width:100%;transform:none;box-shadow:none;margin:4px 0 8px;padding:10px;background:#ffffff04;grid-template-columns:1fr;gap:10px;border-radius:12px}
+ #patrozen-navigation .ptz-mega-intro{padding:14px}
+ #patrozen-navigation .ptz-mega-intro .ptz-mega-title{font-size:18px}
+ #patrozen-navigation .ptz-mega-intro p{margin:6px 0 12px}
+ #patrozen-navigation .ptz-mega-grid .ptz-mega-card{padding:12px 24px 12px 8px;gap:9px}
+ #patrozen-navigation .ptz-mega-icon{width:34px;height:34px}
+ #patrozen-navigation .ptz-mobile-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;padding-top:12px;border-top:1px solid var(--ptz-edge)}
+ #patrozen-navigation .ptz-mobile-actions .ptz-secondary{border:1px solid var(--ptz-edge)}
+ html{scroll-padding-top:92px}
+}
+@media(max-width:520px){#patrozen-navigation .ptz-mega-grid{grid-template-columns:1fr}#patrozen-navigation .ptz-logo{width:164px}}
+@media(max-width:350px){#patrozen-navigation .ptz-mobile-actions{grid-template-columns:1fr}}
+</style>
+<script id="patrozen-navigation-script">
+(function(){
+    const header=document.getElementById('patrozen-navigation');
+    if(!header)return;
+    const toggle=header.querySelector('.ptz-toggle');
+    const nav=header.querySelector('.ptz-links');
+    const dropdowns=Array.from(nav.querySelectorAll('details'));
+    const desktop=window.matchMedia('(min-width:1021px)');
+    const updateScroll=()=>{header.dataset.scrolled=String(window.scrollY>24);};
+    updateScroll();
+    window.addEventListener('scroll',updateScroll,{passive:true});
+    const updateActive=()=>{const hash=window.location.hash;nav.querySelectorAll(':scope > a').forEach(link=>{const active=hash?link.getAttribute('href')===hash:!link.getAttribute('href').startsWith('#');if(active)link.setAttribute('aria-current',hash?'location':'page');else link.removeAttribute('aria-current');});};
+    updateActive();window.addEventListener('hashchange',updateActive);
+    function closeDropdowns(except){dropdowns.forEach(item=>{if(item!==except)item.open=false;});}
+    function setMenu(open){header.dataset.menuOpen=String(open);toggle.setAttribute('aria-expanded',String(open));toggle.setAttribute('aria-label',open?'Close navigation':'Open navigation');if(!open)closeDropdowns();}
+    toggle.addEventListener('click',()=>setMenu(toggle.getAttribute('aria-expanded')!=='true'));
+    dropdowns.forEach(item=>item.addEventListener('toggle',()=>{if(item.open)closeDropdowns(item);}));
+    header.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{setMenu(false);}));
+    document.addEventListener('click',event=>{if(!header.contains(event.target))setMenu(false);});
+    document.addEventListener('keydown',event=>{if(event.key!=='Escape')return;const opened=dropdowns.find(item=>item.open);if(opened){opened.open=false;opened.querySelector('summary').focus();}else if(toggle.getAttribute('aria-expanded')==='true'){setMenu(false);toggle.focus();}});
+    desktop.addEventListener('change',()=>setMenu(false));
+})();
+</script>
 
 
 <nav hidden inert aria-hidden="true" aria-label="Legacy mobile navigation" class="mobile-menu" data-aos="flip-down" data-aos-duration="650" data-aos-easing="ease-out-cubic" id="mobileMenu">
@@ -1745,7 +1906,234 @@ main{background:var(--bg)}
 @media(max-width:620px){#services .service-compare-table{min-width:700px}#services .service-compare-table th,#services .service-compare-table td{padding:12px 10px}#services .service-compare-table .compare-row-label{width:120px}#services .compare-service-name{font-size:15px}#services .compare-plan-price{font-size:18px}}
 </style>
 
-@include('public.partials.comparison')
+<section class="section service-suite" id="services">
+    <div class="container">
+
+        <!-- Section Heading -->
+        <div class="expanded-section-heading services-heading">
+            <div>
+                <span class="section-label">Services &amp; solutions</span>
+                <h2 class="section-title">
+                    Compare services
+                    <span class="text-gradient">side by side.</span>
+                </h2>
+            </div>
+
+            <p class="section-copy">
+                Compare our available development services and pricing plans in one transparent table.
+            </p>
+        </div>
+
+        @php
+            $serviceList = collect($services ?? [])
+                ->filter(fn ($service) => (bool) $service->is_active)
+                ->values();
+
+            $servicePlanLists = $serviceList->map(fn ($service) =>
+                collect($service->pricingPlans ?? [])
+                    ->where('is_active', true)
+                    ->sortBy('price')
+                    ->values()
+            );
+
+            $maxPlanRows = max(
+                1,
+                (int) $servicePlanLists->map(fn ($plans) => $plans->count())->max()
+            );
+
+            $formatServicePrice = function ($amount, $currency = 'INR') {
+                $currency = $currency ?: 'INR';
+
+                return ($currency === 'INR' ? '₹' : $currency . ' ')
+                    . number_format((float) $amount, 0);
+            };
+        @endphp
+
+        @if ($serviceList->isNotEmpty())
+
+            <!-- Main Comparison Table -->
+            <p class="ptz-table-scroll-note">Swipe or scroll horizontally to compare all services.</p>
+            <div class="service-compare-table-wrap" role="region" aria-label="Service pricing comparison" tabindex="0">
+                <table class="service-compare-table" style="--ptz-service-count: {{ $serviceList->count() }};">
+                    <thead>
+                        <tr>
+                            <th scope="col" class="compare-row-label">
+                                <span class="table-heading-eyebrow">OVERVIEW</span>
+                                <strong>Service details</strong>
+                            </th>
+
+                            @foreach ($serviceList as $service)
+                                <th scope="col">
+                                    <span class="compare-service-category">
+                                        {{ $service->category?->name ?? 'Service' }}
+                                    </span>
+
+                                    <strong class="compare-service-name">
+                                        {{ $service->name }}
+                                    </strong>
+
+                                    <p class="compare-service-description">
+                                        {{ \Illuminate\Support\Str::limit(
+                                            strip_tags($service->tagline ?: ($service->description ?? 'Professional solutions tailored to your business.')),
+                                            180
+                                        ) }}
+                                    </p>
+                                </th>
+                            @endforeach
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <!-- Starting Price -->
+                        <tr class="compare-starting-row">
+                            <th class="compare-row-label">Starting price</th>
+
+                            @foreach ($serviceList as $serviceIndex => $service)
+                                @php
+                                    $plans = $servicePlanLists->get($serviceIndex, collect());
+                                    $starting = $plans->min('price') ?? $service->starting_price;
+                                @endphp
+
+                                <td data-service-name="{{ $service->name }}">
+                                    @if (!is_null($starting))
+                                        <strong class="compare-starting-price">
+                                            {{ $formatServicePrice($starting, $service->currency ?? 'INR') }}
+                                        </strong>
+                                        <span class="compare-price-caption">Starting from</span>
+                                    @else
+                                        <span class="compare-unavailable">Contact for pricing</span>
+                                    @endif
+                                </td>
+                            @endforeach
+                        </tr>
+
+                        <!-- Pricing Plans -->
+                        @for ($planIndex = 0; $planIndex < $maxPlanRows; $planIndex++)
+                            <tr>
+                                <th class="compare-row-label">
+
+
+                                    {{ ['Plan 1', 'Plan 2', 'Plan 3'][$planIndex] ?? 'Plan ' . ($planIndex + 1) }}
+                                </th>
+
+                                @foreach ($serviceList as $serviceIndex => $service)
+                                    @php
+                                        $plans = $servicePlanLists->get($serviceIndex, collect());
+                                        $plan = $plans->get($planIndex);
+                                    @endphp
+
+                                    <td data-service-name="{{ $service->name }}">
+                                        @if ($plan)
+                                            <div class="compare-plan-name">
+                                                {{ $plan->name }}
+
+                                                @if ($plan->is_featured)
+                                                    <span class="compare-popular">Popular</span>
+                                                @endif
+                                            </div>
+
+                                            <div class="compare-plan-price">
+                                                {{ $formatServicePrice(
+                                                    $plan->price,
+                                                    $plan->currency ?? $service->currency ?? 'INR'
+                                                ) }}
+                                            </div>
+
+                                            @if ($plan->compare_at_price && $plan->compare_at_price > $plan->price)
+                                                <del class="compare-old-price">
+                                                    {{ $formatServicePrice(
+                                                        $plan->compare_at_price,
+                                                        $plan->currency ?? $service->currency ?? 'INR'
+                                                    ) }}
+                                                </del>
+                                            @endif
+
+                                            <div class="compare-plan-meta">
+                                                <span>Delivery</span>
+                                                <strong>
+                                                    {{ $plan->delivery_days ? $plan->delivery_days . ' days' : 'To be agreed' }}
+                                                </strong>
+                                            </div>
+
+                                            <div class="compare-plan-meta">
+                                                <span>Revisions</span>
+                                                <strong>
+                                                    {{ $plan->unlimited_revisions ? 'Unlimited' : ($plan->revision_limit ?? 'To be agreed') }}
+                                                </strong>
+                                            </div>
+
+                                            @if (is_array($plan->features) && count($plan->features))
+                                                <ul class="compare-features">
+                                                    @foreach (array_slice($plan->features, 0, 5) as $feature)
+                                                        @php
+                                                            $featureText = is_array($feature)
+                                                                ? ($feature['name'] ?? $feature['title'] ?? '')
+                                                                : $feature;
+                                                        @endphp
+
+                                                        @if (filled($featureText))
+                                                            <li>
+                                                                <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                                                                    <path d="m4 10 4 4 8-8"
+                                                                          stroke="currentColor"
+                                                                          stroke-width="1.8"
+                                                                          stroke-linecap="round"
+                                                                          stroke-linejoin="round"/>
+                                                                </svg>
+                                                                <span>{{ $featureText }}</span>
+                                                            </li>
+                                                        @endif
+                                                    @endforeach
+                                                </ul>
+                                            @endif
+                                        @else
+                                            <span class="compare-unavailable">Not available</span>
+                                        @endif
+                                    </td>
+                                @endforeach
+                            </tr>
+                        @endfor
+
+                        <!-- One Quote Button Per Service -->
+                        <tr class="compare-cta-row">
+                            <th class="compare-row-label">Next step</th>
+
+                            @foreach ($serviceList as $service)
+                                <td data-service-name="{{ $service->name }}">
+                                    <a class="compare-choose"
+                                       href="#contact"
+                                       aria-label="Request a quote for {{ $service->name }}">
+                                        <span>Request a quote</span>
+                                        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                                            <path d="M4 10h12m-5-5 5 5-5 5"
+                                                  stroke="currentColor"
+                                                  stroke-width="1.8"
+                                                  stroke-linecap="round"
+                                                  stroke-linejoin="round"/>
+                                        </svg>
+                                    </a>
+                                </td>
+                            @endforeach
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+
+
+        @else
+            <p class="service-empty-state">
+                Services are coming soon. Published and active services will appear here automatically.
+            </p>
+        @endif
+
+        <p class="section-footnote">
+            Plan details, deliverables and delivery timelines depend on the confirmed scope.
+            Contact us for a tailored proposal.
+        </p>
+
+    </div>
+</section>
 
 <section class="section pan-route-directory" id="all-pages">
     <div class="container">
@@ -7849,7 +8237,7 @@ iframe{width:100%}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 
-<link rel="stylesheet" href="{{ asset('css/patrozen-theme.css') }}?v=20261216-6">
+<link rel="stylesheet" href="{{ asset('css/patrozen-theme.css') }}?v=20261216-5">
 </body>
 </html>
 

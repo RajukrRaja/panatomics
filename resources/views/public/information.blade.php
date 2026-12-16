@@ -1,5 +1,0 @@
-@extends('public.layout')
-@section('content')
-<section class="public-hero"><div class="public-shell"><span class="public-kicker">{{ $label ?? 'PATROZEN / TECHNOLOGY' }}</span><h1>{{ $title }}</h1><p>{{ $intro ?? '' }}</p><div class="public-actions"><a class="public-btn" href="{{ route('contact') }}">Discuss your project ↗</a><a class="public-btn public-secondary" href="{{ route('services.index') }}">Explore services</a></div></div></section>
-<section class="public-section"><div class="public-shell">@if(!empty($cards))<div class="public-grid">@foreach($cards as $card)<article class="public-card"><span class="public-index">{{ str_pad($loop->iteration,2,'0',STR_PAD_LEFT) }}</span><h2>{{ $card[0] }}</h2><p>{{ $card[1] }}</p></article>@endforeach</div>@endif @if(!empty($note))<p class="public-notice">{{ $note }}</p>@endif</div></section>
-@endsection
