@@ -1824,7 +1824,7 @@ html{scroll-padding-top:112px}
 
 <p class="hero-description" data-aos="zoom-in-up" data-aos-duration="700" data-aos-easing="ease-out-cubic">From high-performing websites and mobile apps to CRM, automation and digital marketing — Patrozen brings the technology and strategy your business needs to move forward.</p>
 
-<div class="hero-actions"><a class="button button-primary" data-aos="zoom-in-down" data-aos-duration="700" data-aos-easing="ease-out-cubic" href="{{ $landingPrimaryUrl }}">{{ $landingPrimaryLabel }} <svg fill="none" height="15" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="15"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg></a><a class="button" data-aos="zoom-in-left" data-aos-duration="700" data-aos-easing="ease-out-cubic" href="#platform"><svg fill="none" height="15" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24" width="15"><path d="m9 18 6-6-6-6"></path></svg>Explore our solutions</a></div>
+<div class="hero-actions"><a class="button button-primary" data-aos="zoom-in-down" data-aos-duration="700" data-aos-easing="ease-out-cubic" href="{{ $landingPrimaryUrl }}">{{ $landingPrimaryLabel }} <svg fill="none" height="15" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="15"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg></a><a class="button" data-aos="zoom-in-left" data-aos-duration="700" data-aos-easing="ease-out-cubic" href="#client-relationships"><svg fill="none" height="15" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24" width="15"><path d="m9 18 6-6-6-6"></path></svg>Explore our solutions</a></div>
 
 <div class="hero-proof hero-proof-honest"><strong data-aos="zoom-in-right" data-aos-duration="650" data-aos-easing="ease-out-cubic">Built around your workflow</strong><span> · Designed for everyday coordination</span></div></div>
 
@@ -2214,7 +2214,7 @@ html{scroll-padding-top:112px}
     <div class="container">
         <div class="pan-route-heading">
             <div>
-                <span class="section-label">Explore Panatomics</span>
+                <span class="section-label">Explore Patrozen</span>
                 <h2 class="section-title">Every page. <span class="text-gradient">One place to start.</span></h2>
             </div>
             <p class="section-copy">A simple directory to reach every public page, service, resource and policy without searching through cards.</p>
@@ -2222,7 +2222,7 @@ html{scroll-padding-top:112px}
         <div class="pan-route-plain-grid">
             <div class="pan-route-plain-group"><span>01 / Services</span><h3>Services &amp; solutions</h3><a href="{{ route('services.index') }}">All services</a><a href="{{ route('service-categories.index') }}">Service categories</a><a href="{{ route('industries.index') }}">Industries we serve</a><a href="{{ route('pricing') }}">Pricing &amp; plans</a><a href="{{ route('how-we-work') }}">Our delivery process</a><a href="{{ route('contact') }}">Request a consultation</a></div>
             <div class="pan-route-plain-group"><span>02 / Work</span><h3>Projects &amp; collaboration</h3><a href="{{ route('case-studies.index') }}">Case studies</a><a href="{{ route('portfolio') }}">Portfolio</a><a href="{{ route('testimonials') }}">Client testimonials</a><a href="{{ route('team.index') }}">Meet the team</a><a href="{{ route('careers') }}">Careers</a><a href="{{ route('contact') }}">Business collaboration</a></div>
-            <div class="pan-route-plain-group"><span>03 / Knowledge</span><h3>Blogs &amp; resources</h3><a href="{{ route('blog.index') }}">Latest articles</a><a href="{{ route('faq') }}">Frequently asked questions</a><a href="{{ route('sitemap') }}">Website sitemap</a><a href="{{ route('about') }}">About Panatomics</a><a href="{{ route('how-we-work') }}">How we work</a><a href="{{ route('contact') }}">Ask a question</a></div>
+            <div class="pan-route-plain-group"><span>03 / Knowledge</span><h3>Blogs &amp; resources</h3><a href="{{ route('blog.index') }}">Latest articles</a><a href="{{ route('faq') }}">Frequently asked questions</a><a href="{{ route('sitemap') }}">Website sitemap</a><a href="{{ route('about') }}">About Patrozen</a><a href="{{ route('how-we-work') }}">How we work</a><a href="{{ route('contact') }}">Ask a question</a></div>
             <div class="pan-route-plain-group"><span>04 / Policies</span><h3>Policies &amp; information</h3><a href="{{ route('privacy') }}">Privacy policy</a><a href="{{ route('terms') }}">Terms &amp; conditions</a><a href="{{ route('cookies') }}">Cookie policy</a><a href="{{ route('refund') }}">Refund policy</a><a href="{{ route('faq') }}">Customer FAQs</a><a href="{{ route('contact') }}">Policy questions</a></div>
             <div class="pan-route-plain-group"><span>05 / Account</span><h3>Your workspace</h3><a href="{{ route('register') }}">Create an account</a><a href="{{ route('login') }}">Sign in</a><a href="{{ route('dashboard') }}">Open dashboard</a><a href="{{ route('contact') }}">Get support</a></div>
         </div>
@@ -2991,35 +2991,35 @@ $testimonials = [
         'name' => 'Business Client',
         'location' => 'New Delhi, India',
         'service' => 'Website Design & Development',
-        'review' => 'Thank you to the Panatomics team for helping us shape a more professional digital presence. We wanted a website that communicated our services clearly, looked modern on every device and made it easier for visitors to understand our business. The team focused on the overall experience, including layout, navigation, responsive design and content structure. We especially appreciate the attention given to the small details that make a website feel consistent and easy to use. Having a digital solution planned around our business goals makes the entire experience much more valuable.'
+        'review' => 'Thank you to the Patrozen team for helping us shape a more professional digital presence. We wanted a website that communicated our services clearly, looked modern on every device and made it easier for visitors to understand our business. The team focused on the overall experience, including layout, navigation, responsive design and content structure. We especially appreciate the attention given to the small details that make a website feel consistent and easy to use. Having a digital solution planned around our business goals makes the entire experience much more valuable.'
     ],
     [
         'initials' => 'ST',
         'name' => 'Startup Client',
         'location' => 'Gurugram, Haryana, India',
         'service' => 'Custom Software Development',
-        'review' => 'We are thankful to Panatomics for taking a thoughtful approach to our software requirements. Our idea needed more than a basic website; it required a solution that could support our workflows and adapt as the business grows. Discussing the functionality, user journey, technical structure and future improvements helped us understand how the different pieces fit together. We appreciate the emphasis on building something practical and maintainable instead of adding unnecessary complexity. Thank you for helping us think through our digital requirements and turn a broad idea into a more structured development plan.'
+        'review' => 'We are thankful to Patrozen for taking a thoughtful approach to our software requirements. Our idea needed more than a basic website; it required a solution that could support our workflows and adapt as the business grows. Discussing the functionality, user journey, technical structure and future improvements helped us understand how the different pieces fit together. We appreciate the emphasis on building something practical and maintainable instead of adding unnecessary complexity. Thank you for helping us think through our digital requirements and turn a broad idea into a more structured development plan.'
     ],
     [
         'initials' => 'PT',
         'name' => 'Product Team',
         'location' => 'Noida, Uttar Pradesh, India',
         'service' => 'UI/UX & Product Design',
-        'review' => 'Thank you, Panatomics, for keeping the user experience at the centre of the design process. We wanted an interface that felt intuitive, with clearer navigation, consistent components and a smoother journey between important actions. The focus was not only on making screens look attractive but also on making the product easier to understand and use. This kind of structured thinking is valuable when a product has multiple features and different user needs. We appreciate the attention to usability, visual consistency and the importance of creating a design system that can support future improvements.'
+        'review' => 'Thank you, Patrozen, for keeping the user experience at the centre of the design process. We wanted an interface that felt intuitive, with clearer navigation, consistent components and a smoother journey between important actions. The focus was not only on making screens look attractive but also on making the product easier to understand and use. This kind of structured thinking is valuable when a product has multiple features and different user needs. We appreciate the attention to usability, visual consistency and the importance of creating a design system that can support future improvements.'
     ],
     [
         'initials' => 'OP',
         'name' => 'Operations Client',
         'location' => 'Bengaluru, Karnataka, India',
         'service' => 'CRM & Business Automation',
-        'review' => 'We appreciate the practical approach Panatomics brings to business technology. When teams manage customer information, internal tasks and follow-ups across different tools, it can become difficult to maintain visibility and consistency. A well-planned digital workflow can help organize information, clarify responsibilities and reduce repetitive manual work. We are thankful for the attention given to understanding the business process before considering possible solutions. From dashboards and integrations to role-based access and automation, the important thing is creating systems that are useful for the people working with them every day.'
+        'review' => 'We appreciate the practical approach Patrozen brings to business technology. When teams manage customer information, internal tasks and follow-ups across different tools, it can become difficult to maintain visibility and consistency. A well-planned digital workflow can help organize information, clarify responsibilities and reduce repetitive manual work. We are thankful for the attention given to understanding the business process before considering possible solutions. From dashboards and integrations to role-based access and automation, the important thing is creating systems that are useful for the people working with them every day.'
     ],
     [
         'initials' => 'GT',
         'name' => 'Growth Client',
         'location' => 'Mumbai, Maharashtra, India',
         'service' => 'Digital Strategy & Development',
-        'review' => 'Thank you to Panatomics for taking a long-term view of digital projects. A website or application needs to remain useful as customer expectations change and a business introduces new services, integrations and features. Thinking about performance, maintainability, future enhancements and the overall user experience from the beginning can make those changes easier to plan. We value the connection between design, technology and business objectives. A strong digital foundation is not just about launching a product; it is also about making informed decisions about what to improve next and how the solution can continue to support the business.'
+        'review' => 'Thank you to Patrozen for taking a long-term view of digital projects. A website or application needs to remain useful as customer expectations change and a business introduces new services, integrations and features. Thinking about performance, maintainability, future enhancements and the overall user experience from the beginning can make those changes easier to plan. We value the connection between design, technology and business objectives. A strong digital foundation is not just about launching a product; it is also about making informed decisions about what to improve next and how the solution can continue to support the business.'
     ],
 ];
 @endphp
@@ -3047,7 +3047,7 @@ $testimonials = [
                data-aos="zoom-out-down"
                data-aos-duration="700"
                data-aos-easing="ease-out-cubic">
-                At Panatomics, we bring strategy, design and technology together
+                At Patrozen, we bring strategy, design and technology together
                 to help businesses create better digital experiences, improve
                 workflows and build solutions around their goals.
             </p>
@@ -4271,7 +4271,7 @@ html[data-theme="dark"] .pan-cs-bottom-cta,
 </section>
 <section class="section manifesto-section" id="manifesto">
 <div class="container manifesto-layout">
-<div class="manifesto-stamp"><span>THE PANATOMICS<br/>POINT OF VIEW</span><strong data-aos="fade-down-left" data-aos-duration="650" data-aos-easing="ease-out-cubic">Work<br/>should<br/><em data-aos="fade-down-right" data-aos-duration="650" data-aos-easing="ease-out-cubic">flow.</em></strong><span class="stamp-orbit">LESS FRICTION · MORE FOCUS</span></div>
+<div class="manifesto-stamp"><span>THE PATROZEN<br/>POINT OF VIEW</span><strong data-aos="fade-down-left" data-aos-duration="650" data-aos-easing="ease-out-cubic">Work<br/>should<br/><em data-aos="fade-down-right" data-aos-duration="650" data-aos-easing="ease-out-cubic">flow.</em></strong><span class="stamp-orbit">LESS FRICTION · MORE FOCUS</span></div>
 <div class="manifesto-copy"><span class="section-label">Our point of view</span><h2 class="section-title" data-aos="flip-up" data-aos-duration="700" data-aos-easing="ease-out-cubic">Tools should make the work feel <span class="text-gradient">lighter.</span></h2><p class="section-copy" data-aos="flip-down" data-aos-duration="700" data-aos-easing="ease-out-cubic">The best systems do not ask teams to become experts in another complicated tool. They make the next step easier to see, the owner easier to identify, and the bigger picture easier to understand.</p><div class="manifesto-points"><div><b>01</b><span><strong data-aos="flip-left" data-aos-duration="650" data-aos-easing="ease-out-cubic">Make it understandable</strong><small data-aos="flip-right" data-aos-duration="650" data-aos-easing="ease-out-cubic">Clear language beats needless complexity.</small></span></div><div><b>02</b><span><strong data-aos="slide-up" data-aos-duration="650" data-aos-easing="ease-out-cubic">Keep people in context</strong><small data-aos="slide-down" data-aos-duration="650" data-aos-easing="ease-out-cubic">Work is easier when decisions and ownership are visible.</small></span></div><div><b>03</b><span><strong data-aos="slide-left" data-aos-duration="650" data-aos-easing="ease-out-cubic">Improve one step at a time</strong><small data-aos="slide-right" data-aos-duration="650" data-aos-easing="ease-out-cubic">Useful progress matters more than a big-bang rollout.</small></span></div></div></div>
 </div>
 </section>
@@ -4303,7 +4303,7 @@ html[data-theme="dark"] .pan-cs-bottom-cta,
                 <span class="pan-cs-label">END-TO-END DIGITAL GROWTH</span>
                 <h2>Digital marketing solutions <span>built around your goals.</span></h2>
             </div>
-            <p>From search visibility and content strategy to social media growth and website maintenance, Panatomics helps businesses build a stronger digital presence.</p>
+            <p>From search visibility and content strategy to social media growth and website maintenance, Patrozen helps businesses build a stronger digital presence.</p>
         </header>
 
         <div class="pan-cs-featured">
@@ -4320,7 +4320,7 @@ html[data-theme="dark"] .pan-cs-bottom-cta,
                 <div class="pan-cs-orbit pan-cs-orbit-three"></div>
 
                 <div class="pan-cs-center-mark">
-                    <img src="{{ asset('images/logo.png') }}" alt="Panatomics Logo" width="180" height="39" loading="lazy" decoding="async">
+                    <img src="{{ asset('images/patrozen-logo.svg') }}" alt="Patrozen Logo" width="180" height="39" loading="lazy" decoding="async">
                 </div>
 
                 <span class="pan-cs-orbit-node pan-cs-node-one">
@@ -4364,187 +4364,88 @@ html[data-theme="dark"] .pan-cs-bottom-cta,
             <p>Build a stronger search foundation, reach the right audience, and measure progress with clear reporting.</p>
         </div>
 
-        <div class="pan-cs-grid">
-            <article class="pan-cs-card">
-                <div class="pan-cs-card-top">
-                    <div class="pan-cs-icon">
+        <div class="ptz-marketing-list">
+            <article class="ptz-marketing-row"><div class="ptz-marketing-index" aria-hidden="true"><span>01</span>
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
                             <circle cx="10.8" cy="10.8" r="6.8"/>
                             <path d="m16 16 4.5 4.5M8 11h5M10.5 8.5v5"/>
                         </svg>
-                    </div>
-                    <span class="pan-cs-number">01</span>
-                </div>
-                <h4>SEO Services</h4>
-                <p>Increase organic traffic with search engine optimization strategies tailored to your audience and business goals.</p>
-                <div class="pan-cs-outcome"><span>FOCUS</span><strong>Organic visibility</strong></div>
-                <a href="#contact" class="pan-cs-link">Explore SEO <span>↗</span></a>
-            </article>
+                    </div><div class="ptz-marketing-title"><h4>SEO Services</h4><small>Organic visibility</small></div><p>Increase organic traffic with search engine optimization strategies tailored to your audience and business goals.</p><a href="#contact" class="pan-cs-link">Explore SEO <span>↗</span></a></article>
 
-            <article class="pan-cs-card">
-                <div class="pan-cs-card-top">
-                    <div class="pan-cs-icon">
+            <article class="ptz-marketing-row"><div class="ptz-marketing-index" aria-hidden="true"><span>02</span>
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
                             <path d="M4 20V5M4 20h16"/>
                             <path d="m7 15 3-4 3 2 5-7"/>
                             <circle cx="18" cy="6" r="2"/>
                         </svg>
-                    </div>
-                    <span class="pan-cs-number">02</span>
-                </div>
-                <h4>SEO Audits</h4>
-                <p>Identify website SEO issues, review search performance, and prioritize improvements with an actionable audit.</p>
-                <div class="pan-cs-outcome"><span>FOCUS</span><strong>Actionable insights</strong></div>
-                <a href="#contact" class="pan-cs-link">Audit your website <span>↗</span></a>
-            </article>
+                    </div><div class="ptz-marketing-title"><h4>SEO Audits</h4><small>Actionable insights</small></div><p>Identify website SEO issues, review search performance, and prioritize improvements with an actionable audit.</p><a href="#contact" class="pan-cs-link">Audit your website <span>↗</span></a></article>
 
-            <article class="pan-cs-card">
-                <div class="pan-cs-card-top">
-                    <div class="pan-cs-icon">
+            <article class="ptz-marketing-row"><div class="ptz-marketing-index" aria-hidden="true"><span>03</span>
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
                             <path d="M5 3h10l4 4v14H5z"/>
                             <path d="M14 3v5h5M8 12h8M8 16h6"/>
                         </svg>
-                    </div>
-                    <span class="pan-cs-number">03</span>
-                </div>
-                <h4>Content SEO</h4>
-                <p>Build optimized content around search intent, relevant keywords, and the questions your customers are asking.</p>
-                <div class="pan-cs-outcome"><span>FOCUS</span><strong>Relevant content</strong></div>
-                <a href="#contact" class="pan-cs-link">Plan content SEO <span>↗</span></a>
-            </article>
+                    </div><div class="ptz-marketing-title"><h4>Content SEO</h4><small>Relevant content</small></div><p>Build optimized content around search intent, relevant keywords, and the questions your customers are asking.</p><a href="#contact" class="pan-cs-link">Plan content SEO <span>↗</span></a></article>
 
-            <article class="pan-cs-card">
-                <div class="pan-cs-card-top">
-                    <div class="pan-cs-icon">
+            <article class="ptz-marketing-row"><div class="ptz-marketing-index" aria-hidden="true"><span>04</span>
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
                             <path d="M3 4h18v16H3zM3 9h18M8 9v11M8 14h13"/>
                         </svg>
-                    </div>
-                    <span class="pan-cs-number">04</span>
-                </div>
-                <h4>Ecommerce SEO</h4>
-                <p>Improve product and category page discoverability with ecommerce-focused keyword and technical optimization.</p>
-                <div class="pan-cs-outcome"><span>FOCUS</span><strong>Product discovery</strong></div>
-                <a href="#contact" class="pan-cs-link">Grow ecommerce SEO <span>↗</span></a>
-            </article>
+                    </div><div class="ptz-marketing-title"><h4>Ecommerce SEO</h4><small>Product discovery</small></div><p>Improve product and category page discoverability with ecommerce-focused keyword and technical optimization.</p><a href="#contact" class="pan-cs-link">Grow ecommerce SEO <span>↗</span></a></article>
 
-            <article class="pan-cs-card">
-                <div class="pan-cs-card-top">
-                    <div class="pan-cs-icon">
+            <article class="ptz-marketing-row"><div class="ptz-marketing-index" aria-hidden="true"><span>05</span>
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
                             <path d="M10 13a5 5 0 0 0 7.1 0l2-2a5 5 0 0 0-7.1-7.1l-1.1 1.1"/>
                             <path d="M14 11a5 5 0 0 0-7.1 0l-2 2a5 5 0 0 0 7.1 7.1l1.1-1.1"/>
                         </svg>
-                    </div>
-                    <span class="pan-cs-number">05</span>
-                </div>
-                <h4>Link Building</h4>
-                <p>Develop a backlink strategy focused on relevant websites, useful resources, and sustainable domain authority.</p>
-                <div class="pan-cs-outcome"><span>FOCUS</span><strong>Relevant authority</strong></div>
-                <a href="#contact" class="pan-cs-link">Build authority <span>↗</span></a>
-            </article>
+                    </div><div class="ptz-marketing-title"><h4>Link Building</h4><small>Relevant authority</small></div><p>Develop a backlink strategy focused on relevant websites, useful resources, and sustainable domain authority.</p><a href="#contact" class="pan-cs-link">Build authority <span>↗</span></a></article>
 
-            <article class="pan-cs-card">
-                <div class="pan-cs-card-top">
-                    <div class="pan-cs-icon">
+            <article class="ptz-marketing-row"><div class="ptz-marketing-index" aria-hidden="true"><span>06</span>
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
                             <path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/>
                             <circle cx="12" cy="10" r="2.5"/>
                         </svg>
-                    </div>
-                    <span class="pan-cs-number">06</span>
-                </div>
-                <h4>Local SEO</h4>
-                <p>Improve local search presence and business profile consistency to help nearby customers find your services.</p>
-                <div class="pan-cs-outcome"><span>FOCUS</span><strong>Local discovery</strong></div>
-                <a href="#contact" class="pan-cs-link">Improve local SEO <span>↗</span></a>
-            </article>
+                    </div><div class="ptz-marketing-title"><h4>Local SEO</h4><small>Local discovery</small></div><p>Improve local search presence and business profile consistency to help nearby customers find your services.</p><a href="#contact" class="pan-cs-link">Improve local SEO <span>↗</span></a></article>
 
-            <article class="pan-cs-card">
-                <div class="pan-cs-card-top">
-                    <div class="pan-cs-icon">
+            <article class="ptz-marketing-row"><div class="ptz-marketing-index" aria-hidden="true"><span>07</span>
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
                             <path d="M4 4h16v16H4z"/>
                             <path d="M8 8h8M8 12h6M8 15h8"/>
                         </svg>
-                    </div>
-                    <span class="pan-cs-number">07</span>
-                </div>
-                <h4>On-Page SEO</h4>
-                <p>Optimize page titles, headings, internal links, and content structure to improve search relevance.</p>
-                <div class="pan-cs-outcome"><span>FOCUS</span><strong>Page relevance</strong></div>
-                <a href="#contact" class="pan-cs-link">Optimize your pages <span>↗</span></a>
-            </article>
+                    </div><div class="ptz-marketing-title"><h4>On-Page SEO</h4><small>Page relevance</small></div><p>Optimize page titles, headings, internal links, and content structure to improve search relevance.</p><a href="#contact" class="pan-cs-link">Optimize your pages <span>↗</span></a></article>
 
-            <article class="pan-cs-card">
-                <div class="pan-cs-card-top">
-                    <div class="pan-cs-icon">
+            <article class="ptz-marketing-row"><div class="ptz-marketing-index" aria-hidden="true"><span>08</span>
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
                             <path d="M12 3v3M12 18v3M3 12h3M18 12h3"/>
                             <circle cx="12" cy="12" r="6"/>
                             <path d="m9.5 12 1.7 1.7 3.5-3.5"/>
                         </svg>
-                    </div>
-                    <span class="pan-cs-number">08</span>
-                </div>
-                <h4>Technical SEO</h4>
-                <p>Address crawlability, indexation, site architecture, and technical issues affecting search visibility.</p>
-                <div class="pan-cs-outcome"><span>FOCUS</span><strong>Healthy foundations</strong></div>
-                <a href="#contact" class="pan-cs-link">Fix technical SEO <span>↗</span></a>
-            </article>
+                    </div><div class="ptz-marketing-title"><h4>Technical SEO</h4><small>Healthy foundations</small></div><p>Address crawlability, indexation, site architecture, and technical issues affecting search visibility.</p><a href="#contact" class="pan-cs-link">Fix technical SEO <span>↗</span></a></article>
 
-            <article class="pan-cs-card">
-                <div class="pan-cs-card-top">
-                    <div class="pan-cs-icon">
+            <article class="ptz-marketing-row"><div class="ptz-marketing-index" aria-hidden="true"><span>09</span>
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
                             <path d="M4 4h16v16H4z"/>
                             <path d="M8 8h8v8H8zM4 9h4M16 15h4M9 4v4M15 16v4"/>
                         </svg>
-                    </div>
-                    <span class="pan-cs-number">09</span>
-                </div>
-                <h4>Schema SEO</h4>
-                <p>Implement structured data to help search engines understand your pages and support eligible rich results.</p>
-                <div class="pan-cs-outcome"><span>FOCUS</span><strong>Structured data</strong></div>
-                <a href="#contact" class="pan-cs-link">Improve structured data <span>↗</span></a>
-            </article>
+                    </div><div class="ptz-marketing-title"><h4>Schema SEO</h4><small>Structured data</small></div><p>Implement structured data to help search engines understand your pages and support eligible rich results.</p><a href="#contact" class="pan-cs-link">Improve structured data <span>↗</span></a></article>
 
-            <article class="pan-cs-card">
-                <div class="pan-cs-card-top">
-                    <div class="pan-cs-icon">
+            <article class="ptz-marketing-row"><div class="ptz-marketing-index" aria-hidden="true"><span>10</span>
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
                             <path d="M4 19V5M4 19h16"/>
                             <rect x="7" y="12" width="3" height="4" rx=".5"/>
                             <rect x="12" y="9" width="3" height="7" rx=".5"/>
                             <rect x="17" y="6" width="3" height="10" rx=".5"/>
                         </svg>
-                    </div>
-                    <span class="pan-cs-number">10</span>
-                </div>
-                <h4>SEO Reporting</h4>
-                <p>Track rankings, organic traffic, and search performance with clear reporting and ongoing progress reviews.</p>
-                <div class="pan-cs-outcome"><span>FOCUS</span><strong>Measurable progress</strong></div>
-                <a href="#contact" class="pan-cs-link">Track performance <span>↗</span></a>
-            </article>
+                    </div><div class="ptz-marketing-title"><h4>SEO Reporting</h4><small>Measurable progress</small></div><p>Track rankings, organic traffic, and search performance with clear reporting and ongoing progress reviews.</p><a href="#contact" class="pan-cs-link">Track performance <span>↗</span></a></article>
 
-            <article class="pan-cs-card">
-                <div class="pan-cs-card-top">
-                    <div class="pan-cs-icon">
+            <article class="ptz-marketing-row"><div class="ptz-marketing-index" aria-hidden="true"><span>11</span>
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
                             <path d="M4 4h16v16H4z"/>
                             <path d="M8 8h8M8 12h5"/>
                             <circle cx="16" cy="15" r="3"/>
                             <path d="m18.2 17.2 2 2"/>
                         </svg>
-                    </div>
-                    <span class="pan-cs-number">11</span>
-                </div>
-                <h4>Google Search Console</h4>
-                <p>Monitor indexing, search queries, click performance, and crawl issues using Google Search Console.</p>
-                <div class="pan-cs-outcome"><span>FOCUS</span><strong>Search health</strong></div>
-                <a href="#contact" class="pan-cs-link">Monitor search health <span>↗</span></a>
-            </article>
+                    </div><div class="ptz-marketing-title"><h4>Google Search Console</h4><small>Search health</small></div><p>Monitor indexing, search queries, click performance, and crawl issues using Google Search Console.</p><a href="#contact" class="pan-cs-link">Monitor search health <span>↗</span></a></article>
         </div>
 
         <div class="pan-cs-category-heading pan-cs-secondary-heading">
@@ -4555,39 +4456,21 @@ html[data-theme="dark"] .pan-cs-bottom-cta,
             <p>Create valuable content and build meaningful connections with your audience across digital channels.</p>
         </div>
 
-        <div class="pan-cs-grid pan-cs-secondary-grid">
-            <article class="pan-cs-card">
-                <div class="pan-cs-card-top">
-                    <div class="pan-cs-icon">
+        <div class="ptz-marketing-list">
+            <article class="ptz-marketing-row"><div class="ptz-marketing-index" aria-hidden="true"><span>12</span>
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
                             <path d="M5 3h10l4 4v14H5z"/>
                             <path d="M14 3v5h5M8 12h8M8 16h8"/>
                         </svg>
-                    </div>
-                    <span class="pan-cs-number">12</span>
-                </div>
-                <h4>Content Marketing</h4>
-                <p>Plan and create useful content that answers audience questions, supports your brand, and encourages conversions.</p>
-                <div class="pan-cs-outcome"><span>FOCUS</span><strong>Content that connects</strong></div>
-                <a href="#contact" class="pan-cs-link">Build your content strategy <span>↗</span></a>
-            </article>
+                    </div><div class="ptz-marketing-title"><h4>Content Marketing</h4><small>Content that connects</small></div><p>Plan and create useful content that answers audience questions, supports your brand, and encourages conversions.</p><a href="#contact" class="pan-cs-link">Build your content strategy <span>↗</span></a></article>
 
-            <article class="pan-cs-card">
-                <div class="pan-cs-card-top">
-                    <div class="pan-cs-icon">
+            <article class="ptz-marketing-row"><div class="ptz-marketing-index" aria-hidden="true"><span>13</span>
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
                             <rect x="3" y="3" width="18" height="18" rx="5"/>
                             <circle cx="12" cy="12" r="4"/>
                             <circle cx="17.5" cy="6.5" r="1"/>
                         </svg>
-                    </div>
-                    <span class="pan-cs-number">13</span>
-                </div>
-                <h4>Social Media Marketing</h4>
-                <p>Grow brand awareness through organic content, audience engagement, and paid social media campaigns.</p>
-                <div class="pan-cs-outcome"><span>FOCUS</span><strong>Audience engagement</strong></div>
-                <a href="#contact" class="pan-cs-link">Grow on social media <span>↗</span></a>
-            </article>
+                    </div><div class="ptz-marketing-title"><h4>Social Media Marketing</h4><small>Audience engagement</small></div><p>Grow brand awareness through organic content, audience engagement, and paid social media campaigns.</p><a href="#contact" class="pan-cs-link">Grow on social media <span>↗</span></a></article>
         </div>
 
         <div class="pan-cs-category-heading pan-cs-secondary-heading">
@@ -4598,22 +4481,13 @@ html[data-theme="dark"] .pan-cs-bottom-cta,
             <p>Maintain a reliable, secure, and up-to-date website that supports your wider digital strategy.</p>
         </div>
 
-        <div class="pan-cs-grid pan-cs-maintenance-grid">
-            <article class="pan-cs-card">
-                <div class="pan-cs-card-top">
-                    <div class="pan-cs-icon">
+        <div class="ptz-marketing-list">
+            <article class="ptz-marketing-row"><div class="ptz-marketing-index" aria-hidden="true"><span>14</span>
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
                             <path d="M12 3 20 6v5c0 5-3.4 8.2-8 10-4.6-1.8-8-5-8-10V6z"/>
                             <path d="m9 12 2 2 4-4"/>
                         </svg>
-                    </div>
-                    <span class="pan-cs-number">14</span>
-                </div>
-                <h4>Website Maintenance</h4>
-                <p>Keep your website secure, fast, and up to date with regular updates, performance checks, and technical support.</p>
-                <div class="pan-cs-outcome"><span>FOCUS</span><strong>Security & reliability</strong></div>
-                <a href="#contact" class="pan-cs-link">Maintain your website <span>↗</span></a>
-            </article>
+                    </div><div class="ptz-marketing-title"><h4>Website Maintenance</h4><small>Security & reliability</small></div><p>Keep your website secure, fast, and up to date with regular updates, performance checks, and technical support.</p><a href="#contact" class="pan-cs-link">Maintain your website <span>↗</span></a></article>
         </div>
 
         <div class="pan-cs-bottom-cta">
@@ -8312,7 +8186,7 @@ iframe{width:100%}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 
-<link rel="stylesheet" href="{{ asset('css/patrozen-theme.css') }}?v=20261216-7">
+<link rel="stylesheet" href="{{ asset('css/patrozen-theme.css') }}?v=20261216-8">
 </body>
 </html>
 

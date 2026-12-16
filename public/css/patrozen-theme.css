@@ -349,3 +349,100 @@ html body main #services .ptz-compare-intro p{font-size:15px!important;color:#c0
  html body main #services .ptz-sculpture-head{letter-spacing:.04em}
 }
 @media(prefers-reduced-motion:reduce){html body main #services .ptz-sculpture-object{transform:none!important;transition:none!important}}
+
+
+/* Homepage editorial redesign: open composition, no repeated boxed content cards. */
+html body main>section.section,html body main>section.pan-core-services{padding-block:clamp(52px,6.4vw,94px)!important}
+html body main :is(.pan-route-plain-group,.pt-card,.trust-card,.operations-card,.roles-list article,.principle-grid article,.resource-card,.question-stack details,.pan-cs-featured,.pan-cs-bottom-cta,.outcomes-panel,.contact-prep-panel,.cta-card,.manifesto-stamp){background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;min-width:0!important}
+html body main :is(.pan-route-plain-group,.pt-card,.trust-card,.operations-card,.roles-list article,.principle-grid article,.resource-card,.question-stack details,.pan-cs-featured,.pan-cs-bottom-cta,.outcomes-panel,.contact-prep-panel,.cta-card,.manifesto-stamp):hover{background:transparent!important;border-color:transparent!important;box-shadow:none!important;transform:none!important}
+html body main :is(.pan-route-plain-group,.pt-card,.trust-card,.operations-card,.principle-grid article,.resource-card,.cta-card,.pan-cs-featured)::before,
+html body main :is(.pan-route-plain-group,.pt-card,.trust-card,.operations-card,.principle-grid article,.resource-card,.cta-card,.pan-cs-featured)::after{content:none!important;display:none!important}
+html body main :is(.pt-card,.trust-card,.operations-card,.principle-grid article,.resource-card,.pan-route-plain-group){min-height:0!important;height:auto!important;padding:clamp(16px,2.3vw,30px) 0!important}
+html body main :is(.pan-route-plain-grid,.trust-grid,.principle-grid){gap:0 clamp(24px,4vw,54px)!important;border-top:1px solid #40544b}
+html body main :is(.pan-route-plain-group,.trust-card,.principle-grid article){border-bottom:1px solid #40544b!important}
+html body main .pan-route-plain-group a{min-height:42px!important;display:flex!important;align-items:center;overflow-wrap:anywhere}
+html body main #all-pages .pan-route-plain-group h3{font-size:clamp(19px,2vw,25px)!important}
+html body main #trust .trust-icon{display:inline-flex!important;align-items:center;justify-content:center;background:transparent!important;border:0!important;box-shadow:none!important;color:#d9f99d!important;font-size:34px!important;margin-bottom:12px}
+html body main #trust .trust-card h3,html body main #principles .principle-grid article h3{font-size:clamp(20px,2vw,26px)!important;margin-bottom:10px!important}
+html body main #principles .principle-grid article>span{display:block!important;background:transparent!important;border:0!important;color:#d9f99d!important;font-size:36px!important;font-weight:400!important;letter-spacing:-.06em;margin-bottom:14px}
+/* Client quotes as a continuous editorial column, not individual review cards. */
+html body main #testimonials .pt-grid{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:0!important;border-top:1px solid #40544b}
+html body main #testimonials .pt-card{display:grid!important;grid-template-columns:minmax(110px,.25fr) minmax(0,1fr) minmax(160px,.46fr);column-gap:clamp(20px,4vw,55px)!important;row-gap:10px!important;align-items:center;position:relative;border-bottom:1px solid #40544b!important;padding:clamp(20px,3vw,38px) 0!important;overflow:visible!important}
+html body main #testimonials .pt-card-top{grid-column:1;grid-row:1;display:flex!important;align-items:center;justify-content:flex-start!important;gap:12px!important;margin:0!important}
+html body main #testimonials .pt-quote{font-size:60px!important;line-height:.8!important}
+html body main #testimonials .pt-number{background:none!important;border:0!important;color:#9db5a1!important}
+html body main #testimonials .pt-service{grid-column:1;grid-row:2;white-space:normal!important;background:none!important;border:0!important;padding:0!important;margin:0!important;align-self:start}
+html body main #testimonials .pt-review{grid-column:2;grid-row:1/3;font-size:clamp(17px,1.8vw,23px)!important;line-height:1.65!important;color:#f5f7f2!important;margin:0!important}
+html body main #testimonials .pt-author{grid-column:3;grid-row:1/3;border:0!important;padding:0!important;margin:0!important;min-width:0;flex-wrap:wrap}
+html body main #testimonials .pt-author-info{min-width:0}
+html body main #testimonials .pt-avatar{flex-shrink:0;background:#d9f99d12!important;border:0!important}
+/* Connected process timeline with the original illustrations. */
+html body main #operations .operations-grid{position:relative;gap:clamp(24px,4vw,56px)!important;border-top:1px solid #66875c!important}
+html body main #operations .operations-card{position:relative;padding-top:30px!important}
+html body main #operations .operations-index{color:#d9f99d!important;font-size:12px!important;letter-spacing:.09em}
+html body main #operations :is(.operations-illustration,.handover-illustration,.followup-illustration){background:radial-gradient(ellipse at center,#8fbe7120,transparent 70%)!important;border:0!important;border-radius:0!important;box-shadow:none!important;min-height:115px;transform:perspective(700px) rotateX(7deg)}
+html body main #operations .operations-card h3{font-size:clamp(22px,2.5vw,30px)!important}
+html body main #roles .roles-list{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:0!important;border-top:1px solid #40544b}
+html body main #roles .roles-list article{display:flex!important;gap:clamp(14px,3vw,32px)!important;padding:22px 0!important;border-bottom:1px solid #40544b!important;align-items:center}
+html body main #roles .roles-list article:hover{border-bottom:1px solid #86ac73!important}
+html body main #roles .role-avatar{background:transparent!important;border:0!important;color:#d9f99d!important;font-size:29px!important}
+html body main #roles .roles-list article>div{flex:1;min-width:0}
+html body main #roles .role-arrow{margin-left:auto;color:#d9f99d!important}
+/* Digital marketing: dense service directory with columns instead of fourteen cards. */
+html body main #digital-marketing .pan-cs-featured{padding:0!important;margin-bottom:clamp(36px,6vw,75px)!important;gap:clamp(24px,5vw,72px)!important;overflow:visible!important}
+html body main #digital-marketing .pan-cs-visual{background:radial-gradient(ellipse,#a9cf7626,transparent 70%)!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+html body main #digital-marketing .pan-cs-center-mark{background:transparent!important;border:0!important;box-shadow:none!important}
+html body main #digital-marketing .pan-cs-center-mark img{max-width:80%;height:auto}
+html body main #digital-marketing .pan-cs-category-heading{padding:0!important;margin:clamp(36px,5vw,64px) 0 18px!important;background:transparent!important;border:0!important}
+html body main #digital-marketing .ptz-marketing-list{border-top:1px solid #40544b;display:block}
+html body main #digital-marketing .ptz-marketing-row{display:grid;grid-template-columns:72px minmax(145px,.85fr) minmax(0,1.5fr) minmax(125px,.65fr);align-items:center;gap:clamp(12px,2vw,28px);padding:20px 0;border-bottom:1px solid #40544b;background:transparent;min-width:0}
+html body main #digital-marketing .ptz-marketing-row:hover{border-bottom-color:#90b377}
+html body main #digital-marketing .ptz-marketing-index{display:flex;align-items:center;gap:10px;color:#a9cf76;font-size:11px;font-variant-numeric:tabular-nums}
+html body main #digital-marketing .ptz-marketing-index svg{width:28px;height:28px;color:#d9f99d;flex-shrink:0;filter:drop-shadow(0 5px 8px #96c77335)}
+html body main #digital-marketing .ptz-marketing-title h4{font-size:clamp(16px,1.6vw,21px)!important;line-height:1.3!important;margin:0 0 5px!important}
+html body main #digital-marketing .ptz-marketing-title small{font-size:11px!important;color:#a9cf76!important}
+html body main #digital-marketing .ptz-marketing-row p{margin:0!important;font-size:14px!important;line-height:1.65!important}
+html body main #digital-marketing .ptz-marketing-row .pan-cs-link{display:flex!important;align-items:center;gap:8px;justify-content:space-between;min-height:44px;margin:0!important;padding:0!important;border:0!important;background:transparent!important;font-size:13px!important;line-height:1.5;text-decoration:none;overflow-wrap:anywhere}
+html body main #digital-marketing .ptz-marketing-row .pan-cs-link span{flex-shrink:0}
+html body main #digital-marketing .pan-cs-bottom-cta{border-top:1px solid #40544b!important;padding:32px 0 0!important;margin-top:40px!important}
+/* Open resource index with dimensional illustration on the left. */
+html body main #resources .resource-grid{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:0!important;border-top:1px solid #40544b}
+html body main #resources .resource-card{display:grid!important;grid-template-columns:minmax(110px,.38fr) minmax(0,1fr);column-gap:clamp(20px,5vw,64px)!important;row-gap:8px!important;align-items:center;border-bottom:1px solid #40544b!important;padding:clamp(20px,3vw,32px) 0!important}
+html body main #resources .resource-art{grid-column:1;grid-row:1/5;min-width:0;min-height:120px!important;max-height:170px;background:radial-gradient(ellipse,#86b56f26,transparent 73%)!important;border:0!important;border-radius:0!important;box-shadow:none!important;margin:0!important;transform:perspective(650px) rotateY(-8deg)}
+html body main #resources .resource-type{grid-column:2;grid-row:1;margin:0!important}
+html body main #resources .resource-card h3{grid-column:2;grid-row:2;margin:0!important;font-size:clamp(22px,2.8vw,32px)!important}
+html body main #resources .resource-card p{grid-column:2;grid-row:3;margin:0!important}
+html body main #resources .resource-card a{grid-column:2;grid-row:4;display:inline-flex;align-items:center;gap:8px;min-height:44px;justify-self:start;margin:0!important}
+html body main #questions .question-stack{gap:0!important;border-top:1px solid #40544b}
+html body main #questions .question-stack details{padding:0!important;border-bottom:1px solid #40544b!important}
+html body main #questions .question-stack summary{padding:20px 0!important;min-height:52px;gap:15px}
+html body main #questions .question-stack details p{padding:0 28px 20px 0!important}
+html body main #outcomes .outcome-list>div{background:transparent!important;border:0!important;border-bottom:1px solid #40544b!important;border-radius:0!important;box-shadow:none!important;padding:18px 0!important}
+html body main #outcomes .outcomes-panel,html body main #contact-prep .contact-prep-panel{padding-block:0!important}
+html body main #contact .cta-card{padding:clamp(28px,4vw,52px) 0!important;border-top:1px solid #66875c!important;border-bottom:1px solid #66875c!important}
+html body main #manifesto .manifesto-stamp{background:radial-gradient(ellipse,#8fbf7923,transparent 70%)!important;perspective:800px}
+html body main #manifesto .manifesto-stamp strong{transform:rotateY(-7deg);text-shadow:0 5px 0 #172d20,0 14px 24px #0007}
+html body main #top .hero-particle-field{background:radial-gradient(ellipse,#a9cf761e,transparent 72%)!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+html body main #client-relationships .relationship-visual{border:0!important;border-radius:0!important;box-shadow:none!important;background:radial-gradient(ellipse,#a9cf761c,transparent 74%)!important}
+@media(max-width:900px){
+ html body main #digital-marketing .ptz-marketing-row{grid-template-columns:58px minmax(0,1fr) minmax(0,1.15fr);gap:8px 16px}
+ html body main #digital-marketing .ptz-marketing-row .pan-cs-link{grid-column:2/4;justify-content:flex-start}
+ html body main #testimonials .pt-card{grid-template-columns:minmax(90px,.25fr) minmax(0,1fr)}
+ html body main #testimonials .pt-author{grid-column:2;grid-row:3}
+ html body main #operations .operations-grid{grid-template-columns:minmax(0,1fr)!important;gap:0!important}
+ html body main #operations .operations-card{border-bottom:1px solid #40544b!important}
+}
+@media(max-width:620px){
+ html body main :is(.pan-route-plain-group,.trust-card,.operations-card,.principle-grid article,.resource-card,.pt-card){padding-inline:0!important}
+ html body main #testimonials .pt-card{display:flex!important;flex-direction:column;align-items:flex-start;gap:12px!important}
+ html body main #testimonials .pt-review{font-size:17px!important}
+ html body main #digital-marketing .ptz-marketing-row{grid-template-columns:42px minmax(0,1fr);padding:17px 0;gap:8px 12px}
+ html body main #digital-marketing .ptz-marketing-index{flex-direction:column;gap:5px;grid-column:1;grid-row:1/3;align-self:start}
+ html body main #digital-marketing .ptz-marketing-index svg{width:23px;height:23px}
+ html body main #digital-marketing .ptz-marketing-row p,html body main #digital-marketing .ptz-marketing-row .pan-cs-link{grid-column:2}
+ html body main #resources .resource-card{grid-template-columns:84px minmax(0,1fr);gap:8px 14px!important}
+ html body main #resources .resource-art{min-height:92px!important;align-self:start}
+ html body main #resources .resource-card h3{font-size:21px!important}
+ html body main #resources .resource-card a{font-size:13px!important}
+}
+@media(prefers-reduced-motion:reduce){html body main :is(.operations-illustration,.handover-illustration,.followup-illustration,.resource-art,.manifesto-stamp strong){transform:none!important}}
