@@ -7975,7 +7975,7 @@ var detail=document.createElement('div');
 detail.className='pan-mobile-service-detail';
 var label=document.createElement('div');
 label.className='pan-mobile-service-label';
-label.textContent=labelCell.innerText.trim();
+label.textContent=labelCell.textContent.trim();
 var value=document.createElement('div');
 value.className='pan-mobile-service-value';
 value.innerHTML=valueCell.innerHTML;
@@ -7989,7 +7989,7 @@ cards.appendChild(card);
 wrap.appendChild(cards);
 }
 root.querySelectorAll('.service-plan-table').forEach(function(planTable){
-var headers=Array.from(planTable.querySelectorAll('thead th')).map(function(th){return th.innerText.trim()});
+var headers=Array.from(planTable.querySelectorAll('thead th')).map(function(th){return th.textContent.trim()});
 planTable.querySelectorAll('tbody tr').forEach(function(row){
 Array.from(row.children).forEach(function(cell,index){
 if(cell.tagName==='TD'&&!cell.hasAttribute('data-label'))cell.setAttribute('data-label',headers[index]||'Details');
@@ -8237,7 +8237,7 @@ iframe{width:100%}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 
-<link rel="stylesheet" href="{{ asset('css/patrozen-theme.css') }}?v=20261216">
+<link rel="stylesheet" href="{{ asset('css/patrozen-theme.css') }}?v=20261216-2">
 </body>
 </html>
 
