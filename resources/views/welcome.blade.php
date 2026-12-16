@@ -1914,13 +1914,12 @@ html{scroll-padding-top:112px}
             <div>
                 <span class="section-label">Services &amp; solutions</span>
                 <h2 class="section-title">
-                    Compare services
-                    <span class="text-gradient">side by side.</span>
+                    Digital solutions.<span class="text-gradient"> Built to move you forward.</span>
                 </h2>
             </div>
 
             <p class="section-copy">
-                Compare our available development services and pricing plans in one transparent table.
+                Explore our development capabilities, then compare the available plans in one transparent table.
             </p>
         </div>
 
@@ -1950,6 +1949,82 @@ html{scroll-padding-top:112px}
         @endphp
 
         @if ($serviceList->isNotEmpty())
+
+
+            <!-- Open, sculptural service showcase. All service content comes from the existing catalog. -->
+            <div class="ptz-sculpture">
+                <div class="ptz-sculpture-head">
+                    <span>CAPABILITIES / {{ str_pad($serviceList->count(), 2, '0', STR_PAD_LEFT) }}</span>
+                    <a href="#service-plan-comparison">Compare pricing <span aria-hidden="true">↓</span></a>
+                </div>
+                @foreach ($serviceList as $serviceIndex => $service)
+                    @php
+                        $showcasePlans = $servicePlanLists->get($serviceIndex, collect());
+                        $showcaseStarting = $showcasePlans->min('price') ?? $service->starting_price;
+                        $showcaseCurrency = $showcasePlans->first()?->currency ?? $service->currency ?? 'INR';
+                        $showcaseShape = $serviceIndex % 4;
+                    @endphp
+                    <article class="ptz-sculpture-row">
+                        <div class="ptz-sculpture-visual ptz-shape-{{ $showcaseShape }}" aria-hidden="true">
+                            <div class="ptz-sculpture-grid"></div>
+                            <div class="ptz-sculpture-orbit ptz-orbit-a"></div>
+                            <div class="ptz-sculpture-orbit ptz-orbit-b"></div>
+                            <div class="ptz-sculpture-object">
+                                <svg viewBox="0 0 240 190" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
+                                    <defs>
+                                        <linearGradient id="ptz-metal-{{ $service->id }}" x1="15" y1="10" x2="200" y2="170" gradientUnits="userSpaceOnUse"><stop stop-color="#efffd0"/><stop offset=".42" stop-color="#94bf72"/><stop offset="1" stop-color="#284938"/></linearGradient>
+                                        <linearGradient id="ptz-glass-{{ $service->id }}" x1="35" y1="25" x2="205" y2="175" gradientUnits="userSpaceOnUse"><stop stop-color="#426e50"/><stop offset="1" stop-color="#102021"/></linearGradient>
+                                    </defs>
+                                    @if ($showcaseShape === 0)
+                                        <path d="M26 55 52 32 215 50 215 148 188 170 26 151Z" fill="#182e28" stroke="#80ae75"/>
+                                        <path d="m26 55 162 18 27-23M188 73v97" stroke="#b4d891"/>
+                                        <path d="m26 55 162 18v78L26 133Z" fill="url(#ptz-glass-{{ $service->id }})" stroke="url(#ptz-metal-{{ $service->id }})" stroke-width="2"/>
+                                        <path d="m26 55 162 18v15L26 70Z" fill="#85aa72"/><circle cx="37" cy="64" r="2" fill="#102021"/><circle cx="44" cy="65" r="2" fill="#102021"/>
+                                        <path d="m76 92-13 11 13 14m55-18 13 14-13 11m-16-34-14 36" stroke="#d9f99d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                                    @elseif ($showcaseShape === 1)
+                                        <path d="M77 18 145 30Q160 33 160 48V153Q160 165 148 172L136 179 67 164Q57 162 57 148V38Q57 24 77 18Z" fill="#284938" stroke="#8fbf79"/>
+                                        <path d="M69 25 133 36Q145 39 145 51V164Q145 177 133 174L69 161Q58 159 58 146V38Q58 22 69 25Z" fill="url(#ptz-metal-{{ $service->id }})"/>
+                                        <path d="M69 33 133 44Q137 45 137 51V162Q137 167 132 166L71 154Q65 153 65 146V40Q65 32 69 33Z" fill="url(#ptz-glass-{{ $service->id }})"/>
+                                        <path d="m91 42 21 4" stroke="#d9f99d" stroke-width="3" stroke-linecap="round"/><rect x="78" y="65" width="46" height="39" rx="8" transform="rotate(9 78 65)" fill="#b4d891" fill-opacity=".75"/><path d="m87 82 8 9 15-14M78 118l47 9m-47 4 31 6" stroke="#d9f99d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                                        <path d="M166 68 202 58 218 81 181 93Z" fill="#b4d891" stroke="#d9f99d"/><path d="m181 93 37-12v31l-37 13-15-24V68" fill="#315b43" stroke="#8fbf79"/>
+                                    @elseif ($showcaseShape === 2)
+                                        <path d="m31 69 90-36 88 34-89 39Z" fill="url(#ptz-metal-{{ $service->id }})"/><path d="m31 69 89 37v68l-89-36Z" fill="url(#ptz-glass-{{ $service->id }})" stroke="#8fbf79"/><path d="m120 106 89-39v68l-89 39Z" fill="#335e45" stroke="#8fbf79"/>
+                                        <path d="m66 55 89 36v31l-21 9V100L45 63" fill="#e4fbb8" fill-opacity=".75"/><path d="m92 45 88 34" stroke="#254332" stroke-width="2"/><path d="m49 110 36 15m-36-4 23 10" stroke="#c5e4a3" stroke-width="3" stroke-linecap="round"/>
+                                        <path d="M94 36V29a26 26 0 0 1 52 0v7" stroke="#d9f99d" stroke-width="5" stroke-linecap="round"/>
+                                    @else
+                                        <path d="m120 19 84 48-84 49-84-49Z" fill="url(#ptz-metal-{{ $service->id }})"/><path d="m36 67 84 49v24L36 91Z" fill="#284938" stroke="#9dc486"/><path d="m120 116 84-49v24l-84 49Z" fill="#416f4d" stroke="#9dc486"/>
+                                        <path d="m36 104 84 48 84-48v23l-84 49-84-49Z" fill="url(#ptz-glass-{{ $service->id }})" stroke="#8fbf79"/><path d="M120 152v24" stroke="#8fbf79"/>
+                                        <path d="m82 61 22 29 16-34 15 34 23-29" stroke="#173024" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    @endif
+                                </svg>
+                            </div>
+                            <span class="ptz-sculpture-coordinate">FIG. {{ str_pad($loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
+                        </div>
+                        <div class="ptz-sculpture-copy">
+                            <span class="ptz-sculpture-category"><span aria-hidden="true">{{ str_pad($loop->iteration, 2, '0', STR_PAD_LEFT) }} / </span>{{ $service->category?->name ?? 'Service' }}</span>
+                            <h3>{{ $service->name }}</h3>
+                            <p>{{ \Illuminate\Support\Str::limit(strip_tags($service->tagline ?: ($service->description ?? '')), 180) }}</p>
+                            <div class="ptz-sculpture-actions">
+                                <div class="ptz-sculpture-price">
+                                    @if (!is_null($showcaseStarting))
+                                        <small>Starting from</small>
+                                        <strong>{{ $formatServicePrice($showcaseStarting, $showcaseCurrency) }}</strong>
+                                    @else
+                                        <strong>Request pricing</strong>
+                                    @endif
+                                </div>
+                                <a class="ptz-sculpture-link" href="#contact" aria-label="Request a quote for {{ $service->name }}">Request a quote <span aria-hidden="true">↗</span></a>
+                            </div>
+                        </div>
+                    </article>
+                @endforeach
+            </div>
+
+            <div class="ptz-compare-intro" id="service-plan-comparison">
+                <span class="section-label">Plans &amp; pricing</span>
+                <h3>Compare services side by side.</h3>
+                <p>Explore the current plans, inclusions and delivery timelines.</p>
+            </div>
 
             <!-- Main Comparison Table -->
             <p class="ptz-table-scroll-note">Swipe or scroll horizontally to compare all services.</p>
@@ -8237,7 +8312,7 @@ iframe{width:100%}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 
-<link rel="stylesheet" href="{{ asset('css/patrozen-theme.css') }}?v=20261216-5">
+<link rel="stylesheet" href="{{ asset('css/patrozen-theme.css') }}?v=20261216-7">
 </body>
 </html>
 
