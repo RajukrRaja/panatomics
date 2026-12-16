@@ -1,0 +1,4 @@
+@extends('public.layout')
+@section('content')
+<section class="public-hero"><div class="public-shell"><span class="public-kicker">SERVICE CATALOG</span><h1>{{ $title }}</h1><p>Explore our published service categories.</p></div></section><section class="public-section"><div class="public-shell"><div class="public-grid">@forelse($categories as $category)<article class="public-card"><span class="public-index">{{ $category->active_services_count }} active services</span><h2>{{ $category->name }}</h2><p>{{ $category->description }}</p><a class="public-card-link" href="{{ route('service-categories.show',$category->slug) }}">Explore category ↗</a></article>@empty<p class="public-notice">No active categories are currently published.</p>@endforelse</div></div></section>
+@endsection

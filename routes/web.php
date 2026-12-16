@@ -116,6 +116,14 @@ Route::controller(PublicPageController::class)->group(function () {
     Route::get('/sitemap', 'sitemap')->name('sitemap');
 });
 
+
+Route::prefix('solutions')->name('solutions.')->controller(PublicPageController::class)->group(function () {
+    Route::get('/client-relationships', 'relationships')->name('relationships');
+    Route::get('/business-operations', 'operations')->name('operations');
+    Route::get('/team-management', 'teams')->name('teams');
+    Route::get('/performance-growth', 'growth')->name('growth');
+});
+
 Route::get('/invoice/{token}', [PublicInvoiceController::class, 'show'])
     ->name('public.invoices.show');
 

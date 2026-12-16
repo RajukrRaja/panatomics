@@ -1,0 +1,4 @@
+@extends('public.layout')
+@section('content')
+<section class="public-hero"><div class="public-shell"><span class="public-kicker">GUIDES & RESOURCES</span><h1>{{ $title }}</h1><p>Practical ideas for better business workflows.</p></div></section><section class="public-section"><div class="public-shell"><div class="public-grid">@forelse($articles as $slug => $article)<article class="public-card"><span class="public-index">{{ $article['category'] }}</span><h2>{{ $article['title'] }}</h2><p>{{ $article['intro'] }}</p><a class="public-card-link" href="{{ route('blog.show', $slug) }}">Read guide ↗</a></article>@empty<p class="public-notice">No guides found.</p>@endforelse</div></div></section>
+@endsection
