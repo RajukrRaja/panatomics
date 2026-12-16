@@ -256,23 +256,45 @@ html body #panChatFab,html body #panChatFab *{color:#15220c!important}
 @media(max-width:360px){html body main .container,html body main .pan-cs-container,html body .site-footer .container{width:calc(100% - 24px)!important}html body main .hero-title{font-size:34px!important}html body main .ptz-hero-kicker{letter-spacing:.7px}html body main .hero-actions .button{flex-basis:100%!important}}
 @media(prefers-reduced-motion:reduce){html body main *,html body .site-footer *{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
-/* Always-visible catalog, independent of legacy service comparison styles. */
-html body main #services .ptz-service-catalog{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--ptz-gap,24px)!important;margin:32px 0 46px;align-items:stretch;opacity:1!important;visibility:visible!important}
-html body main #services .ptz-service-tile{display:flex!important;flex-direction:column;min-width:0;padding:clamp(22px,2.5vw,32px);gap:12px;border:1px solid #40544b;border-radius:24px;background:linear-gradient(155deg,#1b2d29,#142222 72%);color:#f5f7f2!important;box-shadow:0 10px 32px #0003;opacity:1!important;visibility:visible!important;transition:border-color .2s,background .2s}
-html body main #services .ptz-service-tile:hover{border-color:#a3c47a;background:linear-gradient(155deg,#23382f,#162525 72%)}
-html body main #services .ptz-service-tile-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
-html body main #services .ptz-service-icon{display:grid;place-items:center;width:52px;height:52px;border-radius:15px;background:#d9f99d12;color:#d9f99d;border:1px solid #d9f99d35}
-html body main #services .ptz-service-number,html body main #services .ptz-service-category{color:#d9f99d!important;font-size:12px;letter-spacing:.07em;font-weight:600}
-html body main #services .ptz-service-tile h3{font-size:clamp(21px,2vw,26px)!important;line-height:1.25!important;letter-spacing:-.03em;margin:0!important;color:#f5f7f2!important}
-html body main #services .ptz-service-tile p{margin:0!important;font-size:15px!important;line-height:1.7!important;color:#c0cdc4!important}
-html body main #services .ptz-service-price{margin-top:auto;padding-top:18px;display:grid;gap:4px;border-top:1px solid #ffffff18}
-html body main #services .ptz-service-price small{font-size:12px!important;color:#c0cdc4!important}
-html body main #services .ptz-service-price strong{font-size:22px;line-height:1.3;color:#d9f99d!important;overflow-wrap:anywhere}
-html body main #services .ptz-service-link{display:flex!important;justify-content:space-between;align-items:center;gap:10px;min-height:46px;padding:10px 15px;border:1px solid #d9f99d45;border-radius:12px;background:#d9f99d0c;color:#d9f99d!important;font-size:14px;font-weight:600;text-decoration:none}
-html body main #services .ptz-service-link:hover{background:#d9f99d;color:#15220c!important}
-html body main #services .ptz-compare-heading{margin:48px 0 22px}
-html body main #services .ptz-compare-heading h3{margin:0 0 8px;font-size:clamp(24px,3vw,34px)!important}
-html body main #services .ptz-compare-heading p{margin:0;font-size:15px!important}
-html body main #services .service-empty-state{display:block!important;color:#c0cdc4!important;background:#142222!important;border:1px solid #40544b!important;padding:20px!important;border-radius:16px!important;font-size:15px!important}
-@media(max-width:900px){html body main #services .ptz-service-catalog{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:620px){html body main #services .ptz-service-catalog{grid-template-columns:minmax(0,1fr);margin-top:24px;gap:16px!important}html body main #services .ptz-service-tile{padding:22px;border-radius:20px}html body main #services .service-compare-table-wrap:not(:has(.pan-mobile-service-card)) .service-compare-table{display:table!important;min-width:850px!important}html body main #services .service-compare-table-wrap:not(:has(.pan-mobile-service-card)) .service-compare-table thead{display:table-header-group!important}html body main #services .service-compare-table-wrap:not(:has(.pan-mobile-service-card)) .service-compare-table tbody{display:table-row-group!important}html body main #services .service-compare-table-wrap:not(:has(.pan-mobile-service-card)) .service-compare-table tr{display:table-row!important}html body main #services .service-compare-table-wrap:not(:has(.pan-mobile-service-card)) .service-compare-table :is(th,td){display:table-cell!important}html body main #services .service-compare-table-wrap:not(:has(.pan-mobile-service-card)) .service-compare-table td::before{display:none!important}}
+
+/* Original database-driven comparison table. Keep one consistent table on every viewport. */
+html body main section.service-suite#services{display:block!important;visibility:visible!important;opacity:1!important;overflow:visible!important}
+html body main section.service-suite#services .service-compare-table-wrap{display:block!important;width:100%!important;max-width:100%!important;min-width:0!important;overflow-x:auto!important;overflow-y:hidden!important;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;margin:28px 0 22px!important;border:1px solid #40544b!important;border-radius:20px!important;background:#142222!important;box-shadow:0 14px 40px #0003!important;scrollbar-color:#a9cf76 #142222;scrollbar-width:thin}
+html body main section.service-suite#services .service-compare-table-wrap>.pan-mobile-service-cards{display:none!important}
+html body main section.service-suite#services .service-compare-table-wrap>.service-compare-table{display:table!important;width:100%!important;min-width:calc(150px + var(--ptz-service-count,4) * 235px)!important;max-width:none!important;table-layout:fixed!important;border-collapse:separate!important;border-spacing:0!important;background:#142222!important;color:#f5f7f2!important;opacity:1!important;visibility:visible!important}
+html body main section.service-suite#services .service-compare-table thead{display:table-header-group!important;width:auto!important;visibility:visible!important}
+html body main section.service-suite#services .service-compare-table tbody{display:table-row-group!important;width:auto!important}
+html body main section.service-suite#services .service-compare-table tr{display:table-row!important;width:auto!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;overflow:visible!important;background:transparent!important}
+html body main section.service-suite#services .service-compare-table :is(th,td){display:table-cell!important;width:auto!important;min-width:0!important;padding:22px 19px!important;vertical-align:top!important;text-align:left!important;border:0!important;border-right:1px solid #40544b!important;border-bottom:1px solid #40544b!important;border-radius:0!important;color:#e0e9df!important;font-size:14px!important;line-height:1.65!important;white-space:normal!important;overflow-wrap:anywhere!important}
+html body main section.service-suite#services .service-compare-table tr>*:last-child{border-right:0!important}
+html body main section.service-suite#services .service-compare-table tbody tr:last-child>*{border-bottom:0!important}
+html body main section.service-suite#services .service-compare-table :is(th,td)::before{content:none!important;display:none!important}
+html body main section.service-suite#services .service-compare-table thead th{background:#263b30!important;color:#f5f7f2!important}
+html body main section.service-suite#services .service-compare-table thead th:first-child{width:150px!important;background:#20352c!important}
+html body main section.service-suite#services .service-compare-table tbody tr:nth-child(odd) td{background:#142222!important}
+html body main section.service-suite#services .service-compare-table tbody tr:nth-child(even) td{background:#1b2d29!important}
+html body main section.service-suite#services .service-compare-table tbody tr:hover td{background:#23382f!important}
+html body main section.service-suite#services .service-compare-table .compare-row-label{background:#20352c!important;color:#d9f99d!important;vertical-align:middle!important;font-weight:650!important}
+html body main section.service-suite#services .table-heading-eyebrow{color:#d9f99d!important;font-size:11px!important;letter-spacing:.08em}
+html body main section.service-suite#services .compare-service-name{font-size:19px!important;font-weight:700!important;line-height:1.35!important;color:#f5f7f2!important;margin-bottom:10px!important}
+html body main section.service-suite#services .compare-service-description{font-size:14px!important;line-height:1.65!important;color:#c0cdc4!important}
+html body main section.service-suite#services .compare-plan-name{display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:8px!important;font-size:16px!important;line-height:1.4!important;color:#f5f7f2!important}
+html body main section.service-suite#services :is(.compare-starting-price,.compare-plan-price){font-size:24px!important;font-weight:700!important;color:#d9f99d!important;white-space:normal!important}
+html body main section.service-suite#services .compare-plan-meta{display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;justify-content:space-between!important;gap:6px!important;padding-block:9px!important;border-color:#40544b!important;color:#c0cdc4!important}
+html body main section.service-suite#services .compare-plan-meta strong{color:#f5f7f2!important;text-align:right!important}
+html body main section.service-suite#services .compare-features{display:grid!important;gap:10px!important;padding:0!important;margin:14px 0 0!important;list-style:none!important}
+html body main section.service-suite#services .compare-features li{display:flex!important;align-items:flex-start!important;gap:8px!important;font-size:14px!important;line-height:1.65!important;color:#e0e9df!important}
+html body main section.service-suite#services .compare-features li svg{flex:0 0 16px!important;width:16px!important;height:16px!important;margin-top:4px!important;color:#d9f99d!important}
+html body main section.service-suite#services .compare-choose{display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;min-height:46px!important;background:#d9f99d!important;color:#15220c!important;border-radius:10px!important}
+html body main section.service-suite#services .compare-choose :is(span,svg){color:#15220c!important}
+html body main section.service-suite#services .service-empty-state{display:block!important;color:#c0cdc4!important;background:#142222!important;border:1px solid #40544b!important;padding:20px!important;border-radius:16px!important}
+html body main section.service-suite#services .section-footnote{font-size:13px!important;line-height:1.7!important;color:#c0cdc4!important}
+html body main section.service-suite#services .ptz-table-scroll-note{display:none;margin:16px 0 0!important;font-size:13px!important;color:#c0cdc4!important}
+@media(max-width:1150px){html body main section.service-suite#services .ptz-table-scroll-note{display:block}}
+@media(max-width:620px){
+ html body main section.service-suite#services .service-compare-table-wrap{border-radius:14px!important;margin-top:12px!important}
+ html body main section.service-suite#services .service-compare-table-wrap>.service-compare-table{min-width:calc(112px + var(--ptz-service-count,4) * 230px)!important}
+ html body main section.service-suite#services .service-compare-table thead th:first-child{width:112px!important}
+ html body main section.service-suite#services .service-compare-table :is(th,td){padding:16px 14px!important}
+ html body main section.service-suite#services .service-compare-table .compare-row-label{font-size:13px!important}
+}

@@ -1914,13 +1914,13 @@ html{scroll-padding-top:112px}
             <div>
                 <span class="section-label">Services &amp; solutions</span>
                 <h2 class="section-title">
-                    Technology services<br>
-                    <span class="text-gradient">built for your growth.</span>
+                    Compare services
+                    <span class="text-gradient">side by side.</span>
                 </h2>
             </div>
 
             <p class="section-copy">
-                Explore our development capabilities and available plans. Find the right solution for your business.
+                Compare our available development services and pricing plans in one transparent table.
             </p>
         </div>
 
@@ -1949,39 +1949,21 @@ html{scroll-padding-top:112px}
             };
         @endphp
 
-
-        {{-- Visible service catalog: independent of comparison-table JavaScript. --}}
         @if ($serviceList->isNotEmpty())
-        <div class="ptz-service-catalog" aria-label="Our services">
-            @foreach ($serviceList as $serviceIndex => $service)
-                @php
-                    $catalogPlans = $servicePlanLists->get($serviceIndex, collect());
-                    $catalogPrice = $catalogPlans->min('price') ?? $service->starting_price;
-                @endphp
-                <article class="ptz-service-tile">
-                    <div class="ptz-service-tile-top"><span class="ptz-service-icon" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 3 8l9 5 9-5-9-5ZM3 12l9 5 9-5M3 16l9 5 9-5"/></svg></span><span class="ptz-service-number">{{ str_pad($loop->iteration, 2, '0', STR_PAD_LEFT) }}</span></div>
-                    <span class="ptz-service-category">{{ $service->category?->name ?? 'Technology solutions' }}</span>
-                    <h3>{{ $service->name }}</h3>
-                    <p>{{ \Illuminate\Support\Str::limit(strip_tags($service->tagline ?: ($service->description ?? 'Professional solutions tailored to your business.')), 180) }}</p>
-                    <div class="ptz-service-price">@if (!is_null($catalogPrice))<small>Starting from</small><strong>{{ $formatServicePrice($catalogPrice, $service->currency ?? 'INR') }}</strong>@else<small>Pricing</small><strong>Request a quote</strong>@endif</div>
-                    <a class="ptz-service-link" href="#contact" aria-label="Enquire about {{ $service->name }}">Discuss your project <span aria-hidden="true">↗</span></a>
-                </article>
-            @endforeach
-        </div>
-            <div class="ptz-compare-heading"><h3>Compare available plans</h3><p>Explore current pricing, delivery and inclusions.</p></div>
 
             <!-- Main Comparison Table -->
-            <div class="service-compare-table-wrap">
-                <table class="service-compare-table">
+            <p class="ptz-table-scroll-note">Swipe or scroll horizontally to compare all services.</p>
+            <div class="service-compare-table-wrap" role="region" aria-label="Service pricing comparison" tabindex="0">
+                <table class="service-compare-table" style="--ptz-service-count: {{ $serviceList->count() }};">
                     <thead>
                         <tr>
-                            <th class="compare-row-label">
+                            <th scope="col" class="compare-row-label">
                                 <span class="table-heading-eyebrow">OVERVIEW</span>
                                 <strong>Service details</strong>
                             </th>
 
                             @foreach ($serviceList as $service)
-                                <th>
+                                <th scope="col">
                                     <span class="compare-service-category">
                                         {{ $service->category?->name ?? 'Service' }}
                                     </span>
@@ -2141,7 +2123,7 @@ html{scroll-padding-top:112px}
 
         @else
             <p class="service-empty-state">
-                No active services are currently published. Please check back or contact us.
+                Services are coming soon. Published and active services will appear here automatically.
             </p>
         @endif
 
@@ -8255,7 +8237,7 @@ iframe{width:100%}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 
-<link rel="stylesheet" href="{{ asset('css/patrozen-theme.css') }}?v=20261216-4">
+<link rel="stylesheet" href="{{ asset('css/patrozen-theme.css') }}?v=20261216-5">
 </body>
 </html>
 
