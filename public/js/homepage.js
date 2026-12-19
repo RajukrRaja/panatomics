@@ -1,34 +1,7 @@
 (() => {
   'use strict';
   document.documentElement.classList.add('js-enhanced');
-  const nav = document.getElementById('primary-navigation');
-  const toggle = document.querySelector('.nav-toggle');
-  const groups = [...document.querySelectorAll('.nav-group')];
-
-  const closeGroups = (except) => groups.forEach(group => {
-    if (group !== except) group.open = false;
-  });
-  function setMenu(open) {
-    if (!nav || !toggle) return;
-    nav.classList.toggle('is-open', open);
-    toggle.setAttribute('aria-expanded', String(open));
-    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-    if (!open) closeGroups();
-  }
-
-  toggle?.addEventListener('click', () => setMenu(toggle.getAttribute('aria-expanded') !== 'true'));
-  groups.forEach(group => {
-    group.addEventListener('toggle', () => { if (group.open) closeGroups(group); });
-  });
-  nav?.querySelectorAll('a[href]').forEach(link => link.addEventListener('click', () => {
-    // Close the navigation first; the enquiry listener will still receive the click.
-    setMenu(false);
-  }));
-  document.addEventListener('click', event => {
-    if (!event.target.closest('#patrozen-navigation')) setMenu(false);
-  });
-  window.matchMedia('(min-width: 931px)').addEventListener('change', () => setMenu(false));
-
+  const toggle = document.querySelector('[data-pz-nav-toggle]');
   const fab = document.getElementById('panChatFab');
   const panel = document.getElementById('panChatPanel');
   const close = document.getElementById('panChatClose');
@@ -52,9 +25,6 @@
     if (event.key !== 'Escape') return;
     if (document.getElementById('leadModalBackdrop')?.classList.contains('open')) return;
     if (panel?.classList.contains('open')) { setChat(false); return; }
-    if (nav?.classList.contains('is-open')) { setMenu(false); toggle?.focus(); return; }
-    const openGroup = groups.find(group => group.open);
-    if (openGroup) { openGroup.open = false; openGroup.querySelector('summary')?.focus(); }
   });
   // If an enquiry was opened from a collapsed mobile navigation, restore
   // keyboard focus to its visible toggle when the shared modal closes.
@@ -62,7 +32,7 @@
   if (modal) {
     new MutationObserver(() => {
       if (modal.getAttribute('aria-hidden') !== 'true') return;
-      if (window.matchMedia('(max-width: 930px)').matches &&
+      if (window.matchMedia('(max-width: 1179px)').matches &&
           (document.activeElement === document.body || modal.contains(document.activeElement))) toggle?.focus();
     }).observe(modal, {attributes:true, attributeFilter:['aria-hidden']});
   }

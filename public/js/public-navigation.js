@@ -1,0 +1,88 @@
+/* Shared disclosure navigation: native details remain usable without JS. */
+(() => {
+  'use strict';
+  const header = document.querySelector('[data-pz-navigation]');
+  if (!header) return;
+  const nav = header.querySelector('#primary-navigation');
+  const toggle = header.querySelector('[data-pz-nav-toggle]');
+  const groups = [...header.querySelectorAll('[data-pz-nav-group]')];
+  if (!nav || !toggle) return;
+  const desktop = window.matchMedia('(min-width: 1180px)');
+  const hover = window.matchMedia('(hover: hover) and (pointer: fine)');
+  const timers = new Map();
+  const clear = group => { clearTimeout(timers.get(group)); timers.delete(group); };
+  const update = group => group.querySelector('summary')?.setAttribute('aria-expanded', String(group.open));
+  const closeGroups = except => groups.forEach(group => { if (group !== except) { clear(group); group.open = false; update(group); } });
+  const setMobile = open => {
+    nav.classList.toggle('is-open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    if (!open) closeGroups();
+  };
+  header.classList.add('pz-nav-enhanced');
+  toggle.addEventListener('click', () => setMobile(toggle.getAttribute('aria-expanded') !== 'true'));
+  groups.forEach(group => {
+    update(group);
+    group.addEventListener('toggle', () => {
+      update(group);
+      if (group.open) closeGroups(group);
+    });
+    group.addEventListener('pointerenter', event => {
+      if (!desktop.matches || !hover.matches || event.pointerType !== 'mouse') return;
+      clear(group);
+      if (group.open) return;
+      timers.set(group, setTimeout(() => {
+        if (!desktop.matches || !group.matches(':hover')) return;
+        // Do not hide the currently keyboard-focused link just because a mouse passed over another category.
+        if (groups.some(other => other !== group && other.open && other.querySelector('.pz-mega')?.contains(document.activeElement))) return;
+        closeGroups(group);
+        group.open = true;
+        update(group);
+      }, 500));
+    });
+    group.addEventListener('pointerleave', event => {
+      clear(group);
+      if (!desktop.matches || !hover.matches || event.pointerType !== 'mouse' || !group.open) return;
+      timers.set(group, setTimeout(() => {
+        if (!group.contains(document.activeElement)) { group.open = false; update(group); }
+      }, 500));
+    });
+    group.addEventListener('focusout', event => {
+      if (event.relatedTarget && !group.contains(event.relatedTarget)) {
+        clear(group);
+        group.open = false;
+        update(group);
+      }
+    });
+    group.querySelector('summary')?.addEventListener('click', () => clear(group));
+  });
+  nav.querySelectorAll('a[href]').forEach(link => link.addEventListener('click', () => setMobile(false)));
+  document.addEventListener('pointerdown', event => {
+    if (!header.contains(event.target)) setMobile(false);
+  });
+  header.addEventListener('focusout', event => {
+    if (event.relatedTarget && !header.contains(event.relatedTarget)) setMobile(false);
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || document.getElementById('leadModalBackdrop')?.classList.contains('open') || document.getElementById('panChatPanel')?.classList.contains('open')) return;
+    const group = groups.find(item => item.open);
+    if (group) {
+      clear(group);
+      const focused = group.contains(document.activeElement);
+      group.open = false;
+      update(group);
+      if (focused) group.querySelector('summary')?.focus();
+      event.preventDefault();
+    } else if (nav.classList.contains('is-open')) {
+      setMobile(false);
+      toggle.focus();
+      event.preventDefault();
+    }
+  });
+  desktop.addEventListener('change', () => {
+    const focused = nav.contains(document.activeElement);
+    setMobile(false);
+    if (!desktop.matches && focused) toggle.focus();
+    else if (desktop.matches && document.activeElement === toggle) header.querySelector('.pz-nav-brand')?.focus();
+  });
+})();

@@ -62,54 +62,10 @@ if(adsId && adsId!==analyticsId)gtag('config',adsId);
 </script>
 @endif
 <link rel="stylesheet" href="{{ asset('vendor/aos/aos.css') }}?v=2.3.4">
-<link rel="stylesheet" href="{{ asset('css/agency-public.css') }}?v=20261219-6"></head>
+<link rel="stylesheet" href="{{ asset('css/agency-public.css') }}?v=20261219-7"></head>
 <body class="patrozen-public pz-home">
 <a class="skip-link" href="#main">Skip to content</a>
-<header class="home-header" id="patrozen-navigation">
-  <div class="pz-top"><div class="shell"><span>Technology partner for ambitious businesses</span><a href="{{ route('contact') }}">Talk to our team ↗</a></div></div><div class="shell nav-shell">
-    <a class="brand" href="{{ route('home') }}" aria-label="Patrozen home"><img src="{{ asset('images/patrozen-logo-light.svg') }}" alt="Patrozen" width="620" height="121"></a>
-    <button type="button" class="nav-toggle" aria-controls="primary-navigation" aria-expanded="false" aria-label="Open menu"><span></span><span></span></button>
-    <nav id="primary-navigation" class="primary-navigation" aria-label="Primary navigation">
-      <details class="nav-group">
-        <summary>Services <span class="chevron" aria-hidden="true"></span></summary>
-        <div class="mega-menu">
-          <div class="mega-heading"><strong>Find the right solution.</strong><a href="{{ route('services.index') }}">All services</a></div>
-          @foreach($offerings as $offering)
-          <div class="mega-column">
-            <a class="mega-title" href="{{ route('service-categories.show', $offering['image']) }}">{{ $offering['name'] }}</a>
-            @foreach($offering['links'] as $slug => $label)
-            <a href="{{ route('services.show', $slug) }}">{{ $label }}</a>
-            @endforeach
-          </div>
-          @endforeach
-        </div>
-      </details>
-      <a href="{{ route('industries.index') }}">Industries</a>
-      <a href="{{ route('pricing') }}">Pricing</a>
-      <a href="{{ route('blog.index') }}">Insights</a>
-      <details class="nav-group nav-company">
-        <summary>Company <span class="chevron" aria-hidden="true"></span></summary>
-        <div class="company-menu"><a href="{{ route('about') }}">About us</a><a href="{{ route('portfolio') }}">Portfolio</a><a href="{{ route('case-studies.index') }}">Case studies</a><a href="{{ route('how-we-work') }}">How we work</a><a href="{{ route('careers') }}">Careers</a></div>
-      </details>
-      <div class="mobile-actions">
-        @auth
-        <a href="{{ route('dashboard') }}">Dashboard</a>
-        @else
-        <a href="{{ route('login') }}">Client login</a>
-        @endauth
-        <a class="btn btn-primary" href="{{ route('contact') }}" data-open-lead>Discuss your project</a>
-      </div>
-    </nav>
-    <div class="nav-actions">
-      @auth
-      <a class="login-link" href="{{ route('dashboard') }}">Dashboard</a>
-      @else
-      <a class="login-link" href="{{ route('login') }}">Client login</a>
-      @endauth
-      <a class="btn btn-primary" href="{{ route('contact') }}" data-open-lead>Let's talk</a>
-    </div>
-  </div>
-</header>
+@include('public.partials.navigation')
 <aside class="pz-announcement" aria-label="Project announcement"><div class="shell"><span><strong>Planning a website or app?</strong> Build a project brief and explore published starting prices.</span><a href="#project-planner">Try the project planner</a></div></aside>
 <main id="main">
   <section class="pz-hero pz-motion-scene" id="top"><canvas class="pz-motion-canvas" data-pz-canvas aria-hidden="true"></canvas>
@@ -307,7 +263,8 @@ if(adsId && adsId!==analyticsId)gtag('config',adsId);
   <form id="panChatForm"><label class="sr-only" for="panChatInput">Your message</label><textarea id="panChatInput" rows="2" maxlength="4000" required placeholder="Type your message…"></textarea><button class="btn btn-primary" type="submit" id="panChatSend">Send</button></form>
   <small class="chat-disclaimer">AI may make mistakes. Please don't share sensitive information.</small>
 </section>
-<script defer src="{{ asset('js/homepage.js') }}?v=1"></script>
+<script defer src="{{ asset('js/public-navigation.js') }}?v=1"></script>
+<script defer src="{{ asset('js/homepage.js') }}?v=2"></script>
 <script defer src="{{ asset('js/lead-form.js') }}?v=2"></script>
 <script defer src="{{ asset('vendor/aos/aos.js') }}?v=2.3.4"></script>
 <script defer src="{{ asset('js/agency-public.js') }}?v=20261219-5"></script>
