@@ -74,7 +74,14 @@ class BlogController extends Controller
         if($post=BlogPost::where('slug',$slug)->first()) return redirect()->route('admin.blog.edit',$post);
         $guidePath=resource_path('seo-guides/'.$slug.'.json');
         $guide=is_file($guidePath)?json_decode(file_get_contents($guidePath),true):null;
-        $parts=[];
+        $parts=['## Practical steps'."\n\n".implode("\n\n",explode('|',$entry[2]))];
+        if(!empty($guide['flow'])) {
+            $flow=['## How the work connects',(string)($guide['scenario']??'')];
+            foreach($guide['flow'] as $step) {
+                $flow[]='### '.$step['name']."\n\n".ucfirst($step['action']).".\n\nOutput: ".$step['output'].(!empty($step['check'])?"\n\nCheck: ".$step['check']:'');
+            }
+            $parts[]=implode("\n\n",$flow);
+        }
         foreach(($guide['sections']??[]) as $section) {
             $parts[]='## '.$section['title']."\n\n".implode("\n\n",$section['paragraphs']);
         }
