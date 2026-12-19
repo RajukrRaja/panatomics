@@ -56,11 +56,13 @@ if(analyticsId)gtag('config',analyticsId);
 if(adsId && adsId!==analyticsId)gtag('config',adsId);
 </script>
 @endif
-</head>
+<style>
+.pz-top{background:#101c35;color:#e5edff;font-size:12px;padding:9px 0}.pz-top .shell{display:flex;justify-content:space-between;gap:12px}.pz-top a{color:inherit}.pz-hero{background:radial-gradient(ellipse at 85% 10%,#233f76 0,transparent 55%),#081329;color:#fff;padding:clamp(60px,8vw,115px) 0;overflow:hidden}.pz-hero-grid{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:clamp(25px,5vw,80px)}.pz-kicker{font-size:12px;letter-spacing:.16em;font-weight:800;color:#679eff;margin:0 0 18px}.pz-hero h1{font-size:clamp(52px,7vw,104px);line-height:.98;letter-spacing:-.065em;margin:0 0 24px;color:white}.pz-hero h1 em{font-style:normal;color:#8db7ff}.pz-hero p:not(.pz-kicker){color:#c5d3e9;max-width:540px;line-height:1.7}.pz-hero .pz-sub{font-size:clamp(19px,2vw,27px);font-weight:700;color:white!important}.pz-photo{position:relative;min-width:0}.pz-photo img{display:block;width:100%;height:clamp(280px,35vw,480px);object-fit:cover;border-radius:12px 70px 12px 12px}.pz-photo-label{position:absolute;bottom:20px;left:15px;right:15px;padding:18px;background:#101c35ed;border-radius:8px;color:white;font-weight:700}.pz-tags,.pz-stack{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}.pz-tags span{border:1px solid #ffffff35;padding:8px 13px;border-radius:30px;font-size:12px}.pz-discovery{display:grid;grid-template-columns:1fr 1.4fr;gap:40px;padding-block:65px}.pz-discovery h2,.pz-tech h2{font-size:clamp(28px,4vw,48px);line-height:1.12;letter-spacing:-.04em}.pz-choices{display:grid;grid-template-columns:1fr 1fr;gap:12px}.pz-choices a{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid #8799b455;padding:20px;border-radius:8px;font-weight:700;text-decoration:none;color:inherit}.pz-choices a:hover{border-color:#679eff;color:#679eff}.pz-tech{padding:65px 0;background:#101c35;color:white}.pz-stack span{padding:16px 24px;border:1px solid #ffffff30;border-radius:8px;font-weight:700}.pz-hero .btn-outline{color:white;border-color:#ffffff70}@media(max-width:800px){.pz-hero-grid,.pz-discovery{grid-template-columns:1fr}.pz-top{display:none}.pz-hero h1{font-size:clamp(48px,11vw,76px)}.pz-photo img{height:300px}.pz-choices a{padding:14px;font-size:14px}}@media(prefers-reduced-motion:no-preference){.pz-photo{animation:pz-enter .65s ease-out}@keyframes pz-enter{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:none}}}
+</style></head>
 <body class="patrozen-public">
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="home-header" id="patrozen-navigation">
-  <div class="shell nav-shell">
+  <div class="pz-top"><div class="shell"><span>Technology partner for ambitious businesses</span><a href="{{ route('contact') }}">Talk to our team ↗</a></div></div><div class="shell nav-shell">
     <a class="brand" href="{{ route('home') }}" aria-label="Patrozen home"><img src="{{ asset('images/patrozen-logo-light.svg') }}" alt="Patrozen" width="620" height="121"></a>
     <button type="button" class="nav-toggle" aria-controls="primary-navigation" aria-expanded="false" aria-label="Open menu"><span></span><span></span></button>
     <nav id="primary-navigation" class="primary-navigation" aria-label="Primary navigation">
@@ -105,19 +107,7 @@ if(adsId && adsId!==analyticsId)gtag('config',adsId);
   </div>
 </header>
 <main id="main">
-  <section class="hero shell" id="top">
-    <div class="hero-copy">
-      <p class="eyebrow"><span></span> Technology. Automation. Digital growth.</p>
-      <h1>Software &amp; App<br><em>Development Company</em></h1>
-      <p class="hero-description">We design and develop websites, apps and business systems that feel effortless to use, work reliably and help you move forward.</p>
-      <div class="hero-actions"><a class="btn btn-primary" href="{{ route('contact') }}" data-open-lead>Discuss your project <span aria-hidden="true">↗</span></a><a class="btn btn-outline" href="#services">Explore services</a></div>
-      <p class="hero-note">From the first conversation to launch and beyond.</p>
-    </div>
-    <figure class="hero-visual">
-      <img src="{{ asset('images/seo/automation.webp') }}" alt="Illustrative team collaborating on a software workflow" width="1200" height="800" fetchpriority="high" decoding="async">
-      <figcaption><span class="visual-dot"></span><div><strong>Good technology starts with people.</strong><small>Made around the way your business works.</small></div></figcaption>
-    </figure>
-  </section>
+  <section class="pz-hero" id="top"><div class="shell pz-hero-grid"><div><p class="pz-kicker">PATROZEN / DIGITAL ENGINEERING</p><h1>Build smarter.<br>Grow <em>faster.</em></h1><p class="pz-sub">Website, software &amp; app development company</p><p>From your first website to complex business automation, we build technology that moves your business forward.</p><div class="hero-actions"><a class="btn btn-primary" href="{{ route('contact') }}" data-open-lead>Start your project ↗</a><a class="btn btn-outline" href="#services">Explore solutions</a></div><div class="pz-tags"><span>Web &amp; Mobile</span><span>AI &amp; CRM</span><span>SEO &amp; Growth</span></div></div><div class="pz-photo"><img src="{{ asset('images/seo/automation.webp') }}" alt="Illustrative collaborative technology workspace" width="1200" height="800" fetchpriority="high"><div class="pz-photo-label">Strategy → Design → Engineering</div></div></div></section>
   <div class="capability-strip"><div class="shell capability-inner">
     <a href="{{ route('services.show','website-development') }}">Websites &amp; apps</a>
     <a href="{{ route('services.show','ecommerce-development') }}">Ecommerce</a>
@@ -125,7 +115,7 @@ if(adsId && adsId!==analyticsId)gtag('config',adsId);
     <a href="{{ route('services.show','seo-services') }}">SEO &amp; marketing</a>
   </div></div>
 
-  <section class="shell section" id="services">
+  <section class="shell pz-discovery"><div><p class="pz-kicker">LET'S BUILD SOMETHING</p><h2>What can we help you with?</h2><p>Choose a solution to explore, or discuss your requirements with our team.</p></div><div class="pz-choices">@foreach(['website-development'=>'Website development','mobile-app-development'=>'Mobile apps','shopify-development'=>'Shopify stores','crm-solutions'=>'CRM software','ai-integration'=>'AI integration','seo-services'=>'SEO & marketing'] as $slug=>$label)<a href="{{ route('services.show',$slug) }}">{{ $label }} <span>↗</span></a>@endforeach</div></section><section class="shell section" id="services">
     <div class="section-heading"><div><p class="eyebrow">What we do</p><h2>Our Core Development Services</h2></div><div><p>One partner for the technology you build, the processes you run and the customers you want to reach.</p><a class="text-link" href="{{ route('services.index') }}">Explore all services <span aria-hidden="true">↗</span></a></div></div>
     <div class="offering-grid">
       @foreach($offerings as $offering)
@@ -141,7 +131,7 @@ if(adsId && adsId!==analyticsId)gtag('config',adsId);
     </div>
   </section>
 
-  <section class="section approach" id="workflow-map">
+  <section class="pz-tech"><div class="shell"><p class="pz-kicker">ENGINEERED WITH THE RIGHT TOOLS</p><h2>Technology that fits your business.</h2><div class="pz-stack">@foreach(['Laravel','React','Node.js','WordPress','Shopify','PHP','MySQL','REST APIs'] as $tech)<span>{{ $tech }}</span>@endforeach</div></div></section><section class="section approach" id="workflow-map">
     <div class="shell approach-layout">
       <div><p class="eyebrow">How we work</p><h2>Clarity first.<br>Better results next.</h2><p class="section-intro">No need to arrive with a perfect brief. We turn your goals and the things slowing you down into a practical plan.</p><a class="text-link" href="{{ route('how-we-work') }}">Our delivery process <span aria-hidden="true">↗</span></a></div>
       <ol class="process-list">
