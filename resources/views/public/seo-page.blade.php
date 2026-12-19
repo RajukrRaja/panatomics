@@ -37,7 +37,7 @@ $breadcrumbItems[] = ['@type'=>'ListItem','position'=>count($breadcrumbItems)+1,
 <link rel="stylesheet" href="{{ asset('css/public-seo.css') }}">
 <link rel="stylesheet" href="{{ asset('css/site-resilience.css') }}?v=2"><script defer src="{{ asset('js/site-resilience.js') }}?v=2"></script>
 <link rel="stylesheet" href="{{ asset('css/blog.css') }}?v=1">
-<link rel="stylesheet" href="{{ asset('css/agency-public.css') }}?v=20261219-10">
+<link rel="stylesheet" href="{{ asset('css/agency-public.css') }}?v=20261219-11">
 <link rel="stylesheet" href="{{ asset('css/patrozen-navigation.css') }}?v=2">
 </head>
 <body class="patrozen-public pz-page{{ request()->routeIs('services.show') ? ' pz-service-detail' : '' }}">
