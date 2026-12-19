@@ -87,6 +87,7 @@ class PublicSeoController extends Controller
     {
         return collect($entries)->map(fn ($entry, $slug) => [
             'title' => $entry['title'] ?? $entry[0],
+            'group' => $entry['group'] ?? null,
             'description' => $entry['description'] ?? $entry[1],
             'url' => route($route, $slug),
             'price' => isset($entry['price']) ? ($entry['currency'] . ' ' . number_format((float) $entry['price'])) : null,
