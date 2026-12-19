@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Service;
+use App\Support\ProjectGuideLibrary;
 use App\Models\BlogPost;
 use Illuminate\Support\Facades\Schema;
 use App\Models\ServiceCategory;
@@ -287,10 +288,102 @@ class PublicSeoController extends Controller
         return $this->renderPage($entry[0], $entry[1], url('/' . $slug), $options);
     }
 
+
+    public function projectGuideIndex()
+    {
+        $links = [];
+        foreach (ProjectGuideLibrary::topics() as $key => $topic) {
+            $links[] = ['title' => $topic['title'], 'description' => $topic['focus'], 'url' => route('project-guides.topic', $key)];
+        }
+        return $this->renderPage('Project planning guides & checklists',
+            'Explore practical project worksheets by service, industry and delivery stage. Choose a topic to plan requirements, validation, delivery, measurement or handover.',
+            route('project-guides.index'), [
+                'sections' => ['How to use the library' => [
+                    'Choose the service closest to the work you need, then the business context and work product.',
+                    'Use the checklist to identify scope, owners, inputs and acceptance evidence. These are planning resources rather than claims of completed client projects.',
+                    'Start with a small scope, agree what is out of scope and record the criteria used to accept work.',
+                ]],
+                'links' => array_merge($links, ProjectGuideLibrary::publishedLinks()),
+                'parent' => ['title' => 'Resources', 'url' => route('blog.index')],
+            ]);
+    }
+
+    public function projectGuideTopic(string $topic)
+    {
+        $entry = ProjectGuideLibrary::topics()[$topic] ?? null;
+        abort_unless($entry, 404);
+        $links = [];
+        foreach (ProjectGuideLibrary::contexts() as $key => $context) {
+            $links[] = ['title' => $entry['title'].' for '.$context['title'], 'description' => $context['goal'], 'url' => route('project-guides.context', [$topic, $key])];
+        }
+        return $this->renderPage($entry['title'].' project guides', $entry['focus'].'. Select the business context to find the appropriate planning resources.',
+            route('project-guides.topic', $topic), [
+                'noindex' => true, 'imageGroup' => $entry['group'], 'links' => $links,
+                'parent' => ['title' => 'Project guides', 'url' => route('project-guides.index')],
+            ]);
+    }
+
+    public function projectGuideContext(string $topic, string $context)
+    {
+        $entry = ProjectGuideLibrary::topics()[$topic] ?? null;
+        $industry = ProjectGuideLibrary::contexts()[$context] ?? null;
+        abort_unless($entry && $industry, 404);
+        $links = [];
+        foreach (ProjectGuideLibrary::artifacts() as $key => $artifact) {
+            $links[] = ['title' => $artifact['title'], 'description' => $artifact['purpose'], 'url' => route('project-guides.show', [$topic, $context, $key])];
+        }
+        return $this->renderPage($entry['title'].' for '.$industry['title'],
+            $industry['goal'].'. Choose a project worksheet for requirements, design, delivery, validation, measurement or handover.',
+            route('project-guides.context', [$topic, $context]), [
+                'noindex' => true, 'links' => $links, 'imageGroup' => $entry['group'],
+                'parent' => ['title' => $entry['title'].' guides', 'url' => route('project-guides.topic', $topic)],
+            ]);
+    }
+
+    public function projectGuide(string $topic, string $context, string $artifact)
+    {
+        $page = ProjectGuideLibrary::resolve($topic, $context, $artifact);
+        abort_unless($page, 404);
+        $siblings = [];
+        foreach (ProjectGuideLibrary::artifacts() as $key => $item) {
+            if ($key !== $artifact) {
+                $siblings[] = ['title' => $item['title'], 'description' => $item['purpose'], 'url' => route('project-guides.show', [$topic, $context, $key])];
+            }
+        }
+        return $this->renderPage($page['title'], $page['description'], $page['url'], [
+            'projectWorksheet' => $page,
+            'noindex' => !$page['indexable'],
+            'imageGroup' => $page['topic']['group'],
+            'links' => $siblings,
+            'parent' => ['title' => $page['topic']['title'].' for '.$page['context']['title'], 'url' => route('project-guides.context', [$topic, $context])],
+            'schema' => ['@context' => 'https://schema.org', '@type' => 'WebPage', 'name' => $page['title'], 'description' => $page['description'], 'url' => $page['url']],
+        ]);
+    }
+
+    public function projectGuideSitemap(string $page)
+    {
+        $number = (int) $page;
+        $max = (int) ceil(ProjectGuideLibrary::count() / 100);
+        abort_unless($number >= 1 && $number <= $max && (string) $number === $page, 404);
+        $links = ProjectGuideLibrary::inventory($number);
+        if ($number > 1) {
+            $links[] = ['title' => 'Previous inventory page', 'url' => route('sitemap.project-guides', $number - 1)];
+        }
+        if ($number < $max) {
+            $links[] = ['title' => 'Next inventory page', 'url' => route('sitemap.project-guides', $number + 1)];
+        }
+        return $this->renderPage('Project guide sitemap - page '.$number,
+            'Browse project worksheets by their individual URL. Some resources remain excluded from search until editorial review.',
+            route('sitemap.project-guides', $number), [
+                'noindex' => true, 'links' => $links,
+                'parent' => ['title' => 'Website sitemap', 'url' => route('sitemap')],
+            ]);
+    }
+
     private function sitemapLinks(): array
     {
         $links = [['title' => 'Home', 'url' => route('home')]];
-        foreach (['services.index', 'service-categories.index', 'industries.index', 'blog.index'] as $name) {
+        foreach (['services.index', 'service-categories.index', 'industries.index', 'blog.index', 'project-guides.index'] as $name) {
             $links[] = ['title' => Str::headline(str_replace('.index', '', $name)), 'url' => route($name)];
         }
         foreach (config('patrozen-seo.pages') as $slug => $entry) {
@@ -318,13 +411,17 @@ class PublicSeoController extends Controller
                 $links[]=['title'=>$post->title,'url'=>route('blog.show',$post->slug),'updated'=>$post->updated_at?->toAtomString()];
             }
         }
-        return collect(array_merge($links, $this->links(config('patrozen-seo.industries'), 'industries.show'), $this->links($this->legacyBlogs(), 'blog.show')))
+        return collect(array_merge($links, $this->links(config('patrozen-seo.industries'), 'industries.show'), $this->links($this->legacyBlogs(), 'blog.show'), ProjectGuideLibrary::publishedLinks()))
             ->filter(fn ($link) => !empty($link['url']))->unique('url')->values()->all();
     }
 
     public function sitemap()
     {
-        return $this->renderPage('Website Sitemap', 'Find public pages and resources across the Patrozen website.', route('sitemap'), ['links' => $this->sitemapLinks()]);
+        $links = $this->sitemapLinks();
+        for ($page = 1; $page <= (int) ceil(ProjectGuideLibrary::count() / 100); $page++) {
+            $links[] = ['title' => 'Project guide inventory: page '.$page, 'description' => 'Browse individual project worksheet URLs.', 'url' => route('sitemap.project-guides', $page)];
+        }
+        return $this->renderPage('Website Sitemap', 'Find public pages and resources across the Patrozen website.', route('sitemap'), ['links' => $links]);
     }
 
     public function xmlSitemap()

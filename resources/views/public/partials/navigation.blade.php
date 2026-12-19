@@ -32,10 +32,10 @@
             ],
         ],
         'resources'=>[
-            'label'=>'Resources','route'=>'blog.index','active'=>['blog.*','faq'],'heading'=>'Ideas, guidance and answers','intro'=>'Practical resources for planning your next digital project.',
+            'label'=>'Resources','route'=>'blog.index','active'=>['blog.*','faq','project-guides.*'],'heading'=>'Ideas, guidance and answers','intro'=>'Practical resources for planning your next digital project.',
             'groups'=>[
                 ['title'=>'Development insights','image'=>'insight-website-launch-checklist','route'=>'blog.index','links'=>[['Website launch checklist','blog.show','website-launch-checklist'],['Map your business workflow','blog.show','map-your-workflow']]],
-                ['title'=>'Digital growth','image'=>'insight-seo-audit-priorities','route'=>'blog.index','links'=>[['SEO audit priorities','blog.show','seo-audit-priorities'],['All articles','blog.index']]],
+                ['title'=>'Digital growth','image'=>'insight-seo-audit-priorities','route'=>'blog.index','links'=>[['SEO audit priorities','blog.show','seo-audit-priorities'],['All articles','blog.index'],['Project planning guides','project-guides.index']]],
                 ['title'=>'Plan your project','image'=>'handover','route'=>'pricing','links'=>[['Pricing & plans','pricing'],['Frequently asked questions','faq'],['Contact our team','contact']]],
             ],
         ],

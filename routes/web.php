@@ -60,6 +60,11 @@ Route::controller(PublicSeoController::class)->group(function () {
     Route::get('/refund-policy', 'page')->name('refund');
     Route::get('/delivery-policy', 'page')->name('delivery');
     Route::get('/payment-policy', 'page')->name('payment');
+    Route::get('/project-guides', 'projectGuideIndex')->name('project-guides.index');
+    Route::get('/project-guides/{topic}', 'projectGuideTopic')->where('topic', '[a-z0-9-]+')->name('project-guides.topic');
+    Route::get('/project-guides/{topic}/{context}', 'projectGuideContext')->where(['topic'=>'[a-z0-9-]+','context'=>'[a-z0-9-]+'])->name('project-guides.context');
+    Route::get('/project-guides/{topic}/{context}/{artifact}', 'projectGuide')->where(['topic'=>'[a-z0-9-]+','context'=>'[a-z0-9-]+','artifact'=>'[a-z0-9-]+'])->name('project-guides.show');
+    Route::get('/sitemap/project-guides/{page}', 'projectGuideSitemap')->where('page', '[1-9][0-9]*')->name('sitemap.project-guides');
     Route::get('/sitemap', 'sitemap')->name('sitemap');
     Route::get('/sitemap.xml', 'xmlSitemap')->name('sitemap.xml');
 });

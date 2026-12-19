@@ -37,7 +37,7 @@ $breadcrumbItems[] = ['@type'=>'ListItem','position'=>count($breadcrumbItems)+1,
 <link rel="stylesheet" href="{{ asset('css/public-seo.css') }}">
 <link rel="stylesheet" href="{{ asset('css/site-resilience.css') }}?v=2"><script defer src="{{ asset('js/site-resilience.js') }}?v=2"></script>
 <link rel="stylesheet" href="{{ asset('css/blog.css') }}?v=1">
-<link rel="stylesheet" href="{{ asset('css/agency-public.css') }}?v=20261219-9">
+<link rel="stylesheet" href="{{ asset('css/agency-public.css') }}?v=20261219-10">
 <link rel="stylesheet" href="{{ asset('css/patrozen-navigation.css') }}?v=2">
 </head>
 <body class="patrozen-public pz-page{{ request()->routeIs('services.show') ? ' pz-service-detail' : '' }}">
@@ -111,6 +111,41 @@ $breadcrumbItems[] = ['@type'=>'ListItem','position'=>count($breadcrumbItems)+1,
     </section>
     @endif
   @endforeach
+
+  @isset($projectWorksheet)
+  <section class="section pz-project-worksheet">
+    <h2>Project focus</h2>
+    <div class="pz-worksheet-facts">
+      <dl><dt>Business objective</dt><dd>{{ $projectWorksheet['context']['goal'] }}</dd>
+      <dt>Technical scope</dt><dd>{{ $projectWorksheet['topic']['focus'] }}</dd>
+      <dt>People to involve</dt><dd>{{ $projectWorksheet['context']['owner'] }}</dd>
+      <dt>Inputs to prepare</dt><dd>{{ $projectWorksheet['context']['inputs'] }}</dd>
+      <dt>Possible work products</dt><dd>{{ $projectWorksheet['topic']['deliverables'] }}</dd>
+      <dt>Expected worksheet output</dt><dd>{{ $projectWorksheet['artifact']['output'] }}</dd></dl>
+    </div>
+    @if(count($projectWorksheet['editorial']))
+      <h2>Practical guidance for this project</h2>
+      @foreach($projectWorksheet['editorial'] as $paragraph)<p>{{ $paragraph }}</p>@endforeach
+    @endif
+    <h2>Risk and acceptance considerations</h2>
+    <p>{{ $projectWorksheet['context']['constraint'] }} A risk to review for this technical scope is {{ strtolower($projectWorksheet['topic']['risk']) }}.</p>
+    <p><strong>Validation:</strong> {{ $projectWorksheet['topic']['tests'] }}</p>
+    <p><strong>Business acceptance:</strong> {{ $projectWorksheet['context']['check'] }}</p>
+    <div data-project-worksheet>
+      <h2>Interactive {{ strtolower($projectWorksheet['artifact']['title']) }}</h2>
+      <p>Mark each action when the required evidence is available. Use this as a planning aid, not a certification or guarantee.</p>
+      <p data-worksheet-status aria-live="polite">0 of {{ count($projectWorksheet['checks']) }} actions checked</p>
+      <progress data-worksheet-progress value="0" max="{{ count($projectWorksheet['checks']) }}" aria-label="Checklist progress"></progress>
+      <ul class="pz-worksheet-checks">
+      @foreach($projectWorksheet['checks'] as $index=>$check)
+        <li><label><input type="checkbox" data-worksheet-check> <span>{{ $check }}</span></label></li>
+      @endforeach
+      </ul>
+      <button type="button" class="button" data-worksheet-print hidden>Print checklist</button>
+    </div>
+    <p>Need a tailored proposal? <a href="{{ route('contact') }}">Discuss the project with Patrozen</a>.</p>
+  </section>
+  @endisset
   @if(!empty($serviceDetail))
   <section class="section pz-service-overview"><h2>Service overview</h2><p>{{ $serviceDetail }}</p><a class="button" href="{{ route('contact') }}">Discuss your project</a></section>
   @endif
@@ -129,15 +164,7 @@ $breadcrumbItems[] = ['@type'=>'ListItem','position'=>count($breadcrumbItems)+1,
       @endforeach
     </ol>
   </section>
-  <div class="pz-guide-layout">
-  <nav class="guide-toc" aria-label="On this page">
-    <h2>On this page</h2>
-    <ul>
-    @foreach($guide['sections'] as $index => $chapter)
-      <li><a href="#guide-{{ $index }}">{{ $chapter['title'] }}</a></li>
-    @endforeach
-    </ul>
-  </nav>
+  <div class="pz-guide-layout pz-guide-full">
   <article class="long-guide" aria-label="{{ $title }} detailed guide">
     @foreach($guide['sections'] as $index => $chapter)
     <section class="guide-section" id="guide-{{ $index }}">
@@ -188,5 +215,6 @@ $breadcrumbItems[] = ['@type'=>'ListItem','position'=>count($breadcrumbItems)+1,
 </footer>
 <script defer src="{{ asset('js/public-navigation.js') }}?v=2"></script>
 <script defer src="{{ asset('js/agency-public.js') }}?v=20261219-4"></script>
+@isset($projectWorksheet)<script defer src="{{ asset('js/project-worksheet.js') }}?v=1"></script>@endisset
 </body>
 </html>

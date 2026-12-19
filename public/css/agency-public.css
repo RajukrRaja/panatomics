@@ -565,3 +565,22 @@ body.pz-home{background:#090910;--paper:#090910;--line:#292632}
 /* Industry links no longer reserve a trailing decorative-arrow column. */
 .patrozen-public.pz-home .pz-industries a,.patrozen-public.pz-home .pz-industries a:hover{grid-template-columns:54px minmax(0,.9fr) minmax(0,1.1fr)}
 @media(max-width:720px){.patrozen-public.pz-home .pz-industries a,.patrozen-public.pz-home .pz-industries a:hover{grid-template-columns:35px minmax(0,1fr)}}
+
+/* Full-width long-form guides, without a left table of contents. */
+.pz-page .pz-guide-layout.pz-guide-full{display:block;max-width:1080px;margin-inline:auto;padding-inline:0}
+.pz-page .pz-guide-full .long-guide{max-width:none;margin-inline:auto}
+.pz-page .pz-guide-full .guide-section p{max-width:100ch}
+.pz-project-worksheet{max-width:1080px;margin-inline:auto}
+.pz-project-worksheet h2{margin:24px 0 14px}
+.pz-project-worksheet p{max-width:90ch;color:var(--muted);line-height:1.75}
+.pz-worksheet-facts dl{display:grid;grid-template-columns:minmax(150px,.5fr) minmax(0,1.5fr);gap:0 25px;margin:0}
+.pz-worksheet-facts dt,.pz-worksheet-facts dd{padding:14px 0;margin:0;border-bottom:1px solid #3d3548}
+.pz-worksheet-facts dt{font-weight:700;color:#f2ebfa}
+.pz-worksheet-facts dd{color:#c9c1d3;overflow-wrap:anywhere}
+.pz-worksheet-checks{list-style:none;padding:0;margin:18px 0 24px}
+.pz-worksheet-checks li{padding:13px 0;border-bottom:1px solid #3d3548}
+.pz-worksheet-checks label{display:flex;gap:12px;align-items:flex-start;cursor:pointer}
+.pz-worksheet-checks input{accent-color:#a580e6;width:19px;height:19px;flex:none;margin-top:4px}
+.pz-project-worksheet progress{width:100%;height:10px;accent-color:#ac84e9}
+@media(max-width:600px){.pz-worksheet-facts dl{grid-template-columns:1fr}.pz-worksheet-facts dt{border:0;padding-bottom:0}.pz-worksheet-facts dd{padding-top:4px}}
+@media print{.pz-global-header,.footer,.final-cta,.pz-project-worksheet button{display:none!important}.pz-project-worksheet,.pz-project-worksheet p,.pz-worksheet-facts dt,.pz-worksheet-facts dd{color:#111!important;background:white!important}}
