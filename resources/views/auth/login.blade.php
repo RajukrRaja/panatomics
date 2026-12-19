@@ -13,10 +13,10 @@
             font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
         }
     </style>
-<meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="{{ asset('css/site-resilience.css') }}?v=2">
+<meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="{{ asset('css/site-resilience.css') }}?v=2"><link rel="stylesheet" href="{{ asset('css/patrozen-light.css') }}?v=1">
 </head>
 
-<body class="min-h-screen bg-white text-slate-900">
+<body class="auth-page min-h-screen bg-white text-slate-900">
 
 <div class="min-h-screen flex">
 

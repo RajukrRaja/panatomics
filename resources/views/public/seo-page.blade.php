@@ -29,6 +29,7 @@
 <link rel="stylesheet" href="{{ asset('css/public-seo.css') }}">
 <link rel="stylesheet" href="{{ asset('css/site-resilience.css') }}?v=2"><script defer src="{{ asset('js/site-resilience.js') }}?v=2"></script>
 <link rel="stylesheet" href="{{ asset('css/blog.css') }}?v=1">
+<link rel="stylesheet" href="{{ asset('css/patrozen-light.css') }}?v=1">
 </head>
 <body class="patrozen-public">
 <header class="site-header">

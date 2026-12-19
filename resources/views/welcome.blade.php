@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="csrf-token" content="{{ csrf_token() }}">
-<meta name="theme-color" content="#050810">
+<meta name="theme-color" content="#ffffff">
 <title>Patrozen | Website, App Development, Automation &amp; Digital Marketing</title>
 <meta name="description" content="Patrozen builds business websites, mobile apps, Shopify and WordPress stores, Laravel software, CRM, workflow automation, AI integrations and SEO solutions. Discuss your next project.">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -23,7 +23,7 @@
 <script type="application/ld+json">
 {!! json_encode(['@context' => 'https://schema.org', '@type' => 'Organization', 'name' => 'Patrozen', 'url' => route('home'), 'logo' => asset('images/patrozen-logo-light.svg'), 'description' => 'Website and software development, ecommerce, CRM, workflow automation, AI integrations and digital marketing services.'], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_SLASHES) !!}
 </script>
-<link rel="stylesheet" href="{{ asset('css/homepage.css') }}?v=2">
+<link rel="stylesheet" href="{{ asset('css/homepage.css') }}?v=3">
 @php
     $googleAnalyticsId = trim((string) config('services.google_analytics.measurement_id'));
     $googleAdsId = trim((string) config('services.google_ads.conversion_id'));
@@ -56,9 +56,7 @@ if(analyticsId)gtag('config',analyticsId);
 if(adsId && adsId!==analyticsId)gtag('config',adsId);
 </script>
 @endif
-<style>
-.pz-top{background:#101c35;color:#e5edff;font-size:12px;padding:9px 0}.pz-top .shell{display:flex;justify-content:space-between;gap:12px}.pz-top a{color:inherit}.pz-hero{background:radial-gradient(ellipse at 85% 10%,#233f76 0,transparent 55%),#081329;color:#fff;padding:clamp(60px,8vw,115px) 0;overflow:hidden}.pz-hero-grid{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:clamp(25px,5vw,80px)}.pz-kicker{font-size:12px;letter-spacing:.16em;font-weight:800;color:#679eff;margin:0 0 18px}.pz-hero h1{font-size:clamp(52px,7vw,104px);line-height:.98;letter-spacing:-.065em;margin:0 0 24px;color:white}.pz-hero h1 em{font-style:normal;color:#8db7ff}.pz-hero p:not(.pz-kicker){color:#c5d3e9;max-width:540px;line-height:1.7}.pz-hero .pz-sub{font-size:clamp(19px,2vw,27px);font-weight:700;color:white!important}.pz-photo{position:relative;min-width:0}.pz-photo img{display:block;width:100%;height:clamp(280px,35vw,480px);object-fit:cover;border-radius:12px 70px 12px 12px}.pz-photo-label{position:absolute;bottom:20px;left:15px;right:15px;padding:18px;background:#101c35ed;border-radius:8px;color:white;font-weight:700}.pz-tags,.pz-stack{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}.pz-tags span{border:1px solid #ffffff35;padding:8px 13px;border-radius:30px;font-size:12px}.pz-discovery{display:grid;grid-template-columns:1fr 1.4fr;gap:40px;padding-block:65px}.pz-discovery h2,.pz-tech h2{font-size:clamp(28px,4vw,48px);line-height:1.12;letter-spacing:-.04em}.pz-choices{display:grid;grid-template-columns:1fr 1fr;gap:12px}.pz-choices a{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1px solid #8799b455;padding:20px;border-radius:8px;font-weight:700;text-decoration:none;color:inherit}.pz-choices a:hover{border-color:#679eff;color:#679eff}.pz-tech{padding:65px 0;background:#101c35;color:white}.pz-stack span{padding:16px 24px;border:1px solid #ffffff30;border-radius:8px;font-weight:700}.pz-hero .btn-outline{color:white;border-color:#ffffff70}@media(max-width:800px){.pz-hero-grid,.pz-discovery{grid-template-columns:1fr}.pz-top{display:none}.pz-hero h1{font-size:clamp(48px,11vw,76px)}.pz-photo img{height:300px}.pz-choices a{padding:14px;font-size:14px}}@media(prefers-reduced-motion:no-preference){.pz-photo{animation:pz-enter .65s ease-out}@keyframes pz-enter{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:none}}}
-</style></head>
+<link rel="stylesheet" href="{{ asset('css/patrozen-light.css') }}?v=1"></head>
 <body class="patrozen-public">
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="home-header" id="patrozen-navigation">
