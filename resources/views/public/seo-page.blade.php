@@ -37,9 +37,9 @@ $breadcrumbItems[] = ['@type'=>'ListItem','position'=>count($breadcrumbItems)+1,
 <link rel="stylesheet" href="{{ asset('css/public-seo.css') }}">
 <link rel="stylesheet" href="{{ asset('css/site-resilience.css') }}?v=2"><script defer src="{{ asset('js/site-resilience.js') }}?v=2"></script>
 <link rel="stylesheet" href="{{ asset('css/blog.css') }}?v=1">
-<link rel="stylesheet" href="{{ asset('css/agency-public.css') }}?v=20261219-4">
+<link rel="stylesheet" href="{{ asset('css/agency-public.css') }}?v=20261219-6">
 </head>
-<body class="patrozen-public pz-page">
+<body class="patrozen-public pz-page{{ request()->routeIs('services.show') ? ' pz-service-detail' : '' }}">
 <header class="site-header"><div class="pz-top"><div class="wrap"><span>Patrozen · Software, commerce and growth</span><a href="{{ route('login') }}">Client login</a></div></div>
   <nav class="wrap nav" aria-label="Primary">
     <a class="brand" href="{{ route('home') }}"><img src="{{ asset('images/patrozen-logo-light.svg') }}" alt="Patrozen" width="140" height="42"></a>
@@ -63,7 +63,7 @@ $breadcrumbItems[] = ['@type'=>'ListItem','position'=>count($breadcrumbItems)+1,
   <section class="intro {{ request()->routeIs('services.index', 'contact', 'portfolio', 'testimonials') ? 'pz-banner pz-motion-scene' : ($heroImage ? 'intro-visual' : '') }}">
     @if(request()->routeIs('services.index','contact','portfolio','testimonials'))<canvas class="pz-motion-canvas" data-pz-canvas aria-hidden="true"></canvas>@endif
     <div class="intro-copy"><h1>{{ $title }}</h1>
-    <p>{{ $description }}</p>
+    <p>{{ $heroSummary ?? $description }}</p>
     @if($price)<p class="price">Starting from {{ $price }}</p>@endif
     @unless($contactForm)
       <a class="button" href="{{ route('contact') }}">Discuss your requirements</a>
@@ -76,13 +76,13 @@ $breadcrumbItems[] = ['@type'=>'ListItem','position'=>count($breadcrumbItems)+1,
   </section>
   @if($contactForm)<div class="pz-contact-options"><a href="#project-enquiry"><strong>Project quotation</strong><span>Share your requirements with our team.</span></a><a href="{{ route('services.index') }}"><strong>Explore our expertise</strong><span>Find the right solution for your business.</span></a><a href="{{ route('login') }}"><strong>Existing clients</strong><span>Access your client workspace.</span></a></div>@endif
   @if(request()->routeIs('services.index'))
-  <section class="section pz-catalog-overview"><h2>Discover the right service</h2><div class="pz-catalog-grid">
+  <section class="section pz-catalog-overview"><h2>Discover the right service</h2><div class="pz-catalog-grid pz-catalog-editorial">
     @foreach(['development'=>['Web & software engineering','Websites, mobile apps and custom software.'],'commerce'=>['Ecommerce','Shopify, online stores and product experiences.'],'automation'=>['Automation & AI','CRM, connected workflows and integrations.'],'marketing'=>['Digital growth','SEO, content and customer acquisition.']] as $key=>$category)
       <a href="{{ route('service-categories.show',$key) }}"><img src="{{ asset('images/seo/'.$key.'.webp') }}" alt="" width="1200" height="800" loading="lazy" decoding="async"><div><h3>{{ $category[0] }}</h3><p>{{ $category[1] }}</p><strong>Explore services</strong></div></a>
     @endforeach
   </div></section>
   @elseif(request()->routeIs('portfolio'))
-  <section class="section pz-catalog-overview"><h2>Project types we can help you build</h2><p>These are illustrative solution categories, not published client case studies.</p><div class="pz-catalog-grid">
+  <section class="section pz-catalog-overview"><h2>Project types we can help you build</h2><p>These are illustrative solution categories, not published client case studies.</p><div class="pz-catalog-grid pz-catalog-editorial">
     @foreach(['development'=>['Custom web applications','Planning, dashboards, portals and integrations.','custom-software-development'],'commerce'=>['Online stores','Product discovery, checkout and order workflows.','ecommerce-development'],'automation'=>['Business systems','CRM, lead management and workflow automation.','crm-solutions'],'marketing'=>['Digital growth projects','Search visibility, useful content and measurement.','seo-services']] as $key=>$project)
       <a href="{{ route('services.show',$project[2]) }}"><img src="{{ asset('images/seo/'.$key.'.webp') }}" alt="" width="1200" height="800" loading="lazy" decoding="async"><div><h3>{{ $project[0] }}</h3><p>{{ $project[1] }}</p><strong>View service details</strong></div></a>
     @endforeach
@@ -94,8 +94,8 @@ $breadcrumbItems[] = ['@type'=>'ListItem','position'=>count($breadcrumbItems)+1,
     <nav class="blog-chips" aria-label="Article categories"><a href="{{ route('blog.index') }}">All articles</a>@foreach($blogCategories as $category)<a href="{{ route('blog.category',$category->category_slug) }}">{{ $category->category }}</a>@endforeach @foreach($blogTags as $tag)<a href="{{ route('blog.tag',$tag) }}">{{ \Illuminate\Support\Str::headline($tag) }}</a>@endforeach</nav>
   </section>
   @if($blogPosts)
-  <div class="blog-grid">@foreach($blogPosts as $post)
-  <article class="blog-card">@if($post->featured_image)<a href="{{ route('blog.show',$post->slug) }}"><img src="{{ asset($post->featured_image) }}" alt="{{ $post->image_alt }}" loading="lazy" decoding="async" width="600" height="360"></a>@endif
+  <div class="blog-grid pz-publication-list">@foreach($blogPosts as $post)
+  <article class="pz-blog-entry{{ $post->featured_image ? ' has-image' : '' }}">@if($post->featured_image)<a href="{{ route('blog.show',$post->slug) }}"><img src="{{ asset($post->featured_image) }}" alt="{{ $post->image_alt }}" loading="lazy" decoding="async" width="600" height="360"></a>@endif
   <div><p class="blog-meta">{{ $post->category }} · {{ $post->published_at->format('d M Y') }}</p><h2><a href="{{ route('blog.show',$post->slug) }}">{{ $post->title }}</a></h2><p>{{ $post->excerpt }}</p></div></article>
   @endforeach</div>
   @if($blogPosts->hasPages())<nav class="blog-chips" aria-label="Pagination">@if($blogPosts->previousPageUrl())<a href="{{ $blogPosts->previousPageUrl() }}">Previous page</a>@endif <span>Page {{ $blogPosts->currentPage() }} of {{ $blogPosts->lastPage() }}</span> @if($blogPosts->nextPageUrl())<a href="{{ $blogPosts->nextPageUrl() }}">Next page</a>@endif</nav>@endif
@@ -110,19 +110,21 @@ $breadcrumbItems[] = ['@type'=>'ListItem','position'=>count($breadcrumbItems)+1,
     @if(count($items))
     <section class="section">
       @if($heading)<h2>{{ $heading }}</h2>@endif
-      <ul class="list">@foreach($items as $item)<li>{{ $item }}</li>@endforeach</ul>
+      @if(request()->routeIs('services.show') && $heading === 'Technologies')
+        @php $technologies = collect($items)->filter(fn ($item) => is_string($item) && trim($item) !== '')->map(fn ($item) => trim($item))->unique(fn ($item) => \Illuminate\Support\Str::lower($item))->values(); @endphp
+        <ul class="pz-technology-list">@foreach($technologies->take(15) as $item)<li>{{ $item }}</li>@endforeach</ul>
+        @if($technologies->count() > 15)<details class="pz-more-technology"><summary>View all {{ $technologies->count() }} technologies</summary><ul class="pz-technology-list">@foreach($technologies->slice(15) as $item)<li>{{ $item }}</li>@endforeach</ul></details>@endif
+      @else
+        <ul class="list{{ request()->routeIs('services.show') && $heading === 'What we can help with' ? ' pz-deliverable-list' : '' }}">@foreach($items as $item)<li>{{ $item }}</li>@endforeach</ul>
+      @endif
     </section>
     @endif
   @endforeach
+  @if(!empty($serviceDetail))
+  <section class="section pz-service-overview"><h2>Service overview</h2><p>{{ $serviceDetail }}</p><a class="button" href="{{ route('contact') }}">Discuss your project</a></section>
+  @endif
   @if($guide)
-  <nav class="guide-toc" aria-label="On this page">
-    <h2>On this page</h2>
-    <ul>
-    @foreach($guide['sections'] as $index => $chapter)
-      <li><a href="#guide-{{ $index }}">{{ $chapter['title'] }}</a></li>
-    @endforeach
-    </ul>
-  </nav>
+
   <section class="section guide-flow">
     <h2>How the work connects</h2>
     <p class="guide-scenario">{{ $guide['scenario'] }}</p>
@@ -136,6 +138,15 @@ $breadcrumbItems[] = ['@type'=>'ListItem','position'=>count($breadcrumbItems)+1,
       @endforeach
     </ol>
   </section>
+  <div class="pz-guide-layout">
+  <nav class="guide-toc" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul>
+    @foreach($guide['sections'] as $index => $chapter)
+      <li><a href="#guide-{{ $index }}">{{ $chapter['title'] }}</a></li>
+    @endforeach
+    </ul>
+  </nav>
   <article class="long-guide" aria-label="{{ $title }} detailed guide">
     @foreach($guide['sections'] as $index => $chapter)
     <section class="guide-section" id="guide-{{ $index }}">
@@ -152,7 +163,7 @@ $breadcrumbItems[] = ['@type'=>'ListItem','position'=>count($breadcrumbItems)+1,
       @endforeach
     </section>
     @endforeach
-  </article>
+  </article></div>
   @endif
   @if($contactForm)
   <section class="section contact-layout" id="project-enquiry">
@@ -168,7 +179,7 @@ $breadcrumbItems[] = ['@type'=>'ListItem','position'=>count($breadcrumbItems)+1,
     @foreach($links as $link)
       <article data-pz-category="{{ $link['group'] ?? 'other' }}">
         <h3><a href="{{ $link['url'] }}">{{ $link['title'] }}</a></h3>
-        @if(!empty($link['description']))<p>{{ $link['description'] }}</p>@endif
+        @if(!empty($link['description']))<p>{{ request()->routeIs('services.show','services.index') ? \Illuminate\Support\Str::limit($link['description'], 170, '…') : $link['description'] }}</p>@endif
         @if(!empty($link['price']))<p class="price">From {{ $link['price'] }}</p>@endif
       </article>
     @endforeach

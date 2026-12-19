@@ -110,7 +110,17 @@ class PublicSeoController extends Controller
         $related = array_filter($catalog, fn ($item, $key) => $key !== $slug && $item['group'] === $entry['group'], ARRAY_FILTER_USE_BOTH);
         $canonical = route('services.show', $slug);
         $group = config('patrozen-seo.groups.' . $entry['group']);
-        return $this->renderPage($entry['title'], $entry['description'], $canonical, [
+        // Keep the complete admin description for SEO and detail reading, but do not put it all in the hero.
+        $editorial = config('patrozen-seo.services', [])[$slug] ?? [];
+        $heroSummary = $editorial['description'] ?? Str::limit($entry['description'], 240, '…');
+        $photoServices = ['website-development', 'shopify-development', 'mobile-app-development', 'crm-solutions', 'ai-integration', 'seo-services'];
+        $photoOptions = in_array($slug, $photoServices, true) ? [
+            'heroImage' => asset('images/agency/core-' . $slug . '.webp'),
+            'heroAlt' => 'Illustrative workspace related to ' . $entry['title'],
+        ] : [];
+        return $this->renderPage($entry['title'], $entry['description'], $canonical, array_merge([
+            'heroSummary' => $heroSummary,
+            'serviceDetail' => $entry['description'] !== $heroSummary ? $entry['description'] : null,
             'guide' => array_key_exists($slug, config('patrozen-seo.services')) ? $this->editorialGuide($slug) : null,
             'imageGroup' => $entry['group'],
             'metaTitle' => ($entry['meta_title'] ?? null) ?: ($entry['title'] . ' | Patrozen'),
@@ -125,7 +135,7 @@ class PublicSeoController extends Controller
             'price' => isset($entry['price']) ? $entry['currency'] . ' ' . number_format((float) $entry['price']) : null,
             'schema' => ['@context' => 'https://schema.org', '@type' => 'Service', 'name' => $entry['title'], 'description' => $entry['description'], 'url' => $canonical, 'provider' => ['@type' => 'Organization', 'name' => 'Patrozen', 'url' => route('home')]],
             'parent' => ['title' => 'Services', 'url' => route('services.index')],
-        ]);
+        ], $photoOptions));
     }
 
     private function categoryCatalog(): array
