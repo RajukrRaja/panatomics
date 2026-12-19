@@ -22,20 +22,18 @@
 
     <div class="hidden lg:flex lg:w-1/2 relative overflow-hidden bg-slate-50 p-12 border-r border-slate-200">
 
-        <div class="absolute -top-32 -left-32 w-96 h-96 bg-indigo-100 rounded-full blur-3xl"></div>
+        <div class="absolute -top-32 -left-32 w-96 h-96 bg-blue-100 rounded-full blur-3xl"></div>
         <div class="absolute -bottom-32 -right-32 w-96 h-96 bg-blue-100 rounded-full blur-3xl"></div>
 
         <div class="relative z-10 flex flex-col justify-between w-full">
 
             <div>
 
-                <div class="text-2xl font-bold tracking-tight text-slate-900">
-                    Patrozen
-                </div>
+                <a href="{{ route('home') }}"><img src="{{ asset('images/patrozen-logo-light.svg') }}" alt="Patrozen home" width="180" height="35"></a>
 
                 <div class="mt-24 max-w-xl">
 
-                    <p class="text-sm uppercase tracking-[0.3em] font-semibold text-indigo-600">
+                    <p class="text-sm uppercase tracking-[0.3em] font-semibold text-blue-600">
                         Digital Innovation
                     </p>
 
@@ -50,42 +48,8 @@
 
                 </div>
 
-                <div class="mt-12 grid grid-cols-3 gap-4 max-w-lg">
-
-                    <div class="rounded-2xl bg-white border border-slate-200 p-4 shadow-sm">
-                        <p class="text-2xl font-bold text-slate-900">
-                            50+
-                        </p>
-
-                        <p class="mt-1 text-sm text-slate-500">
-                            Projects
-                        </p>
-                    </div>
-
-                    <div class="rounded-2xl bg-white border border-slate-200 p-4 shadow-sm">
-                        <p class="text-2xl font-bold text-slate-900">
-                            30+
-                        </p>
-
-                        <p class="mt-1 text-sm text-slate-500">
-                            Clients
-                        </p>
-                    </div>
-
-                    <div class="rounded-2xl bg-white border border-slate-200 p-4 shadow-sm">
-                        <p class="text-2xl font-bold text-slate-900">
-                            5+
-                        </p>
-
-                        <p class="mt-1 text-sm text-slate-500">
-                            Years
-                        </p>
-                    </div>
-
-                </div>
-
+                <figure class="mt-10 max-w-xl"><img class="w-full rounded-xl" src="{{ asset('images/seo/development.webp') }}" alt="People collaborating on technology projects in a modern workspace" width="1200" height="800" loading="lazy" decoding="async"></figure>
             </div>
-
             <div class="text-sm text-slate-500">
                 © {{ date('Y') }} Patrozen. All rights reserved.
             </div>
@@ -156,7 +120,7 @@
                         required
                         autofocus
                         placeholder="you@example.com"
-                        class="w-full rounded-xl border border-slate-200 bg-white px-4 py-3.5 text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10"
+                        class="w-full rounded-xl border border-slate-200 bg-white px-4 py-3.5 text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10"
                     >
 
                 </div>
@@ -172,7 +136,7 @@
 
                         <a
                             href="#"
-                            class="text-sm text-indigo-600 hover:text-indigo-700"
+                            class="text-sm text-blue-600 hover:text-blue-700"
                         >
                             Forgot password?
                         </a>
@@ -184,7 +148,7 @@
                         name="password"
                         required
                         placeholder="••••••••"
-                        class="w-full rounded-xl border border-slate-200 bg-white px-4 py-3.5 text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-500/10"
+                        class="w-full rounded-xl border border-slate-200 bg-white px-4 py-3.5 text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10"
                     >
 
                 </div>
@@ -196,7 +160,7 @@
                         type="checkbox"
                         name="remember"
                         value="1"
-                        class="h-4 w-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500"
+                        class="h-4 w-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500"
                     >
 
                     <label class="text-sm text-slate-500">
@@ -208,7 +172,7 @@
 
                 <button
                     type="submit"
-                    class="w-full rounded-xl bg-indigo-600 px-4 py-3.5 font-semibold text-white shadow-sm transition hover:bg-indigo-700 focus:outline-none focus:ring-4 focus:ring-indigo-500/20"
+                    class="w-full rounded-xl bg-blue-600 px-4 py-3.5 font-semibold text-white shadow-sm transition hover:bg-blue-700 focus:outline-none focus:ring-4 focus:ring-blue-500/20"
                 >
                     Sign in
                 </button>
@@ -222,7 +186,7 @@
 
                 <a
                     href="{{ route('register') }}"
-                    class="font-semibold text-indigo-600 hover:text-indigo-700"
+                    class="font-semibold text-blue-600 hover:text-blue-700"
                 >
                     Create account
                 </a>
@@ -235,5 +199,5 @@
 
 </div>
 
-<footer class="auth-policy-links"><a href="{{ route('privacy') }}">Privacy policy</a> · <a href="{{ route('terms') }}">Terms and conditions</a></footer></body>
+<footer class="auth-policy-links"><a href="{{ route('contact') }}">Contact support</a> · <a href="{{ route('privacy') }}">Privacy policy</a> · <a href="{{ route('terms') }}">Terms and conditions</a></footer></body>
 </html>

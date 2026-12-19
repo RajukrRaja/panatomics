@@ -5,11 +5,11 @@
 <script src="https://cdn.tailwindcss.com"></script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
 @stack('styles')
-<link rel="stylesheet" href="{{ asset('css/site-resilience.css') }}?v=2"><link rel="stylesheet" href="{{ asset('css/workspace.css') }}?v=2">
+<link rel="stylesheet" href="{{ asset('css/site-resilience.css') }}?v=2"><link rel="stylesheet" href="{{ asset('css/workspace.css') }}?v=3">
 </head><body class="ws-body">
 <a class="ws-skip" href="#workspace-content">Skip to content</a>
 <div class="ws-shell">
-<aside class="ws-sidebar"><a class="ws-brand" href="{{ route('dashboard') }}">Patrozen <small>{{ ucfirst(auth()->user()->role) }} workspace</small></a><div class="ws-desktop">@include('partials.workspace-nav')</div><details class="ws-mobile"><summary>Workspace menu</summary>@include('partials.workspace-nav')</details></aside>
+<aside class="ws-sidebar"><a class="ws-brand" href="{{ route('dashboard') }}"><img src="{{ asset('images/patrozen-logo-light.svg') }}" alt="Patrozen" width="160" height="32"><small>{{ ucfirst(auth()->user()->role) }} workspace</small></a><div class="ws-desktop">@include('partials.workspace-nav')</div><details class="ws-mobile"><summary>Workspace menu</summary>@include('partials.workspace-nav')</details></aside>
 <div class="ws-main"><header class="ws-top"><span>@yield('page-subtitle','Workspace')</span><a href="{{ route('account') }}">{{ auth()->user()->name }}</a></header>
 <main id="workspace-content" class="ws-content"><h1 class="ws-heading">@yield('page-title','Workspace')</h1>
 @if(session('success'))<div class="ws-alert" role="status">{{ session('success') }}</div>@endif

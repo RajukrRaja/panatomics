@@ -33,13 +33,13 @@
 <body class="patrozen-public">
 <header class="site-header">
   <nav class="wrap nav" aria-label="Primary">
-    <a class="brand" href="{{ route('home') }}"><img src="{{ asset('images/patrozen-logo.svg') }}" alt="Patrozen" width="140" height="42"></a>
+    <a class="brand" href="{{ route('home') }}"><img src="{{ asset('images/patrozen-logo-light.svg') }}" alt="Patrozen" width="140" height="42"></a>
     <div class="nav-links">
       <a href="{{ route('services.index') }}">Services</a>
       <a href="{{ route('industries.index') }}">Industries</a>
       <a href="{{ route('blog.index') }}">Resources</a>
       <a href="{{ route('about') }}">About</a>
-      <a href="{{ route('contact') }}" class="button">Let's talk</a>
+      <a href="{{ route('contact') }}" class="button">Contact us</a>
     </div>
   </nav>
 </header>
@@ -141,7 +141,7 @@
       @error('email')<p role="alert">{{ $message }}</p>@enderror
       <label for="service">Service or requirement</label><input id="service" name="service" maxlength="180" value="{{ old('service') }}" required>
       @error('service')<p role="alert">{{ $message }}</p>@enderror
-      <button type="submit" class="button">Request a callback</button>
+      <p class="contact-privacy">We use your details to respond to your request. See our <a href="{{ route('privacy') }}">privacy policy</a>.</p><button type="submit" class="button">Request a callback</button>
     </form>
   </section>
   @endif
@@ -166,7 +166,7 @@
 </main>
 <footer class="wrap footer">
   <span>© {{ now()->year }} Patrozen</span>
-  <nav aria-label="Footer"><a href="{{ route('services.index') }}">Services</a><a href="{{ route('pricing') }}">Pricing</a><a href="{{ route('faq') }}">FAQs</a><a href="{{ route('sitemap') }}">Sitemap</a><a href="{{ route('privacy') }}">Privacy</a><a href="{{ route('terms') }}">Terms</a><a href="{{ route('cookies') }}">Cookies</a><a href="{{ route('refund') }}">Refunds</a><a href="{{ route('delivery') }}">Delivery</a><a href="{{ route('payment') }}">Payments</a></nav>
+  <nav aria-label="Footer"><a href="{{ route('services.index') }}">Services</a><a href="{{ route('pricing') }}">Pricing</a><a href="{{ route('faq') }}">FAQs</a><a href="{{ route('contact') }}">Contact</a><a href="{{ route('sitemap') }}">Sitemap</a><a href="{{ route('privacy') }}">Privacy</a><a href="{{ route('terms') }}">Terms</a><a href="{{ route('cookies') }}">Cookies</a><a href="{{ route('refund') }}">Refunds</a><a href="{{ route('delivery') }}">Delivery</a><a href="{{ route('payment') }}">Payments</a></nav>
 </footer>
 </body>
 </html>

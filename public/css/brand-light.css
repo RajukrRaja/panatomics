@@ -1,0 +1,54 @@
+/* Final accessible light-first visual system for the public landing page. */
+:root,html[data-theme="light"],html[data-theme="dark"]{color-scheme:light!important;--bg:#fff;--surface:#fff;--surface-soft:#f1f6fc;--text:#172c46;--muted:#526477;--line:#d1ddea;--primary:#1755b5;--primary-deep:#123f8a;--primary-soft:#e5efff;--mint:#1755b5;--mint-strong:#123f8a;--blue:#1755b5;--pan-blue:#1755b5;--pan-white:#172c46;--pan-muted:#526477;--ptz-accent:#1755b5;--pan-dark-bg:#fff;--pan-dark-surface:#f1f6fc;--pan-dark-text:#172c46;--pan-dark-muted:#526477;--pan-dark-line:#d1ddea;--font-display:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+html,html body.patrozen-public{background:#fff!important;color:#172c46!important;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;color-scheme:light!important}
+html body.patrozen-public :is(h1,h2,h3,h4,.brand-word,.section-title,.pt-title,.pan-cs-heading h2){font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;text-shadow:none!important;letter-spacing:-.025em}
+html body.patrozen-public main>section:not(.hero):not(.cta-section){background:#fff!important;border-color:#e2e9f2!important}
+html body.patrozen-public main>section:is(.pan-route-directory,.operations-section,.questions-section,.resource-section,.roles-section){background:#f5f8fc!important}
+html body.patrozen-public main>section.hero{background:linear-gradient(110deg,#fff 18%,#edf4fc 100%)!important;padding-top:clamp(118px,11vw,150px)!important;padding-bottom:clamp(40px,7vw,90px)!important}
+html body.patrozen-public main #top .hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,.9fr)!important;align-items:center;gap:clamp(20px,5vw,58px)!important}
+html body.patrozen-public main #top .hero-title{font-size:clamp(36px,5.6vw,72px)!important;line-height:1.1!important;letter-spacing:-.045em!important;color:#172c46!important}
+html body.patrozen-public main :is(.text-gradient,.pt-title span,.pan-cs-heading h2 span),html body.patrozen-public main #top .hero-title .text-gradient{background:none!important;color:#1755b5!important;-webkit-text-fill-color:#1755b5!important;text-shadow:none!important}
+html body.patrozen-public main #top .hero-description{color:#526477!important;font-size:clamp(16px,1.5vw,19px)!important;max-width:60ch}
+.ptz-hero-photo{margin:0;min-width:0;position:relative;border-radius:20px;overflow:hidden;background:#edf4fc;box-shadow:0 15px 38px #172c461a;border:1px solid #d1ddea}
+.ptz-hero-photo img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.ptz-hero-photo figcaption{padding:12px 16px;color:#526477;background:#fff;font-size:14px}
+html body.patrozen-public #patrozen-navigation{--ptz-ink:#172c46;--ptz-muted:#526477;--ptz-accent:#1755b5;--ptz-edge:#d1ddea;font-family:system-ui,sans-serif!important}
+html body.patrozen-public #patrozen-navigation :is(.ptz-bar,.ptz-dropdown-panel){background:#fff!important;color:#172c46!important;border-color:#d1ddea!important;box-shadow:0 8px 25px #172c4615!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html body.patrozen-public #patrozen-navigation .ptz-links{background:#f5f8fc!important;border-color:#e2e9f2!important}
+html body.patrozen-public #patrozen-navigation :is(.ptz-mega-intro,.ptz-mega-icon){background:#edf4fc!important;color:#1755b5!important;border-color:#d1ddea!important}
+html body.patrozen-public #patrozen-navigation :is(.ptz-mega-title,.ptz-wordmark,.ptz-mega-card strong){color:#172c46!important}
+html body.patrozen-public #patrozen-navigation .ptz-mega-card small{color:#526477!important}
+html body.patrozen-public #patrozen-navigation .ptz-toggle{background:#fff!important;color:#172c46!important;border-color:#d1ddea!important}
+.ptz-mobile-contact{display:none!important}
+html body.patrozen-public #patrozen-navigation .ptz-cta,html body.patrozen-public main :is(.button-primary,.compare-choose,.pan-cs-cta,.pan-cs-bottom-cta a),html body.patrozen-public .lead-form-actions .button-primary,html body.patrozen-public #panChatFab,html body.patrozen-public .ptz-mobile-contact{background:#1755b5!important;color:#fff!important;border-color:#1755b5!important;border-radius:9px!important;box-shadow:0 3px 10px #1755b51c!important}
+html body.patrozen-public #patrozen-navigation .ptz-cta:hover,html body.patrozen-public main :is(.button-primary,.compare-choose,.pan-cs-cta):hover,html body.patrozen-public .lead-form-actions .button-primary:hover,html body.patrozen-public #panChatFab:hover,html body.patrozen-public .ptz-mobile-contact:hover{background:#123f8a!important;color:white!important}
+html body.patrozen-public main :is(.button-primary,.compare-choose,.pan-cs-cta) :is(span,svg),html body.patrozen-public #patrozen-navigation .ptz-cta :is(span,svg),html body.patrozen-public .lead-form-actions .button-primary span{color:#fff!important}
+html body.patrozen-public main .button:not(.button-primary),html body.patrozen-public .site-footer .social-link{background:#fff!important;color:#1755b5!important;border:1px solid #a8bdd6!important;border-radius:9px!important}
+html body.patrozen-public main #contact .cta-card{background:#edf4fc!important;color:#172c46!important;border:1px solid #d1ddea!important;border-radius:18px!important;padding:clamp(20px,4vw,48px)!important;box-shadow:none!important}
+html body.patrozen-public main #contact .cta-card :is(.cta-title,.cta-description,.cta-footnote){color:#172c46!important}
+html body.patrozen-public #services :is(.service-compare-table-wrap,.service-plan-table-wrap,.service-cost-note,.pan-mobile-service-card){background:#fff!important;border-color:#d1ddea!important}
+html body.patrozen-public #services table thead th{background:#edf4fc!important;color:#172c46!important}
+html body.patrozen-public #services table tbody tr:nth-child(odd) td{background:#fff!important;color:#172c46!important}
+html body.patrozen-public #services table tbody tr:nth-child(even) td{background:#f5f8fc!important;color:#172c46!important}
+html body.patrozen-public #services table tbody tr:hover td{background:#edf4fc!important}
+html body.patrozen-public #services table .compare-row-label{background:#edf4fc!important;color:#1755b5!important}
+html body.patrozen-public .site-footer{background:#f5f8fc!important;color:#172c46!important;border-color:#d1ddea!important}
+html body.patrozen-public .site-footer :is(.footer-column-title,.brand-word){color:#172c46!important}
+html body.patrozen-public .site-footer :is(.footer-links a,.footer-bottom a,.footer-brand-copy,.footer-bottom){color:#526477!important}
+html body.patrozen-public #leadModalBackdrop{background:rgba(23,44,70,.57)!important}
+html body.patrozen-public #leadModalBackdrop .lead-modal,html body.patrozen-public #panChatPanel{background:#fff!important;color:#172c46!important;border:1px solid #d1ddea!important;box-shadow:0 15px 45px #172c4635!important}
+html body.patrozen-public #leadModalBackdrop :is(h2,label,p),html body.patrozen-public #panChatPanel :is(input,textarea){color:#172c46!important}
+html body.patrozen-public :is(.lead-field input,.lead-field select,.form-control,#panChatPanel textarea){background:#fff!important;color:#172c46!important;border:1px solid #a8bdd6!important}
+html body.patrozen-public .lead-modal-close{background:#edf4fc!important;color:#172c46!important;border-color:#d1ddea!important}
+html body.patrozen-public :is(.lead-form-success,.lead-form-success.show){color:#177345!important}
+html body.patrozen-public .lead-form-success.error{color:#ad2529!important}
+html body.patrozen-public .ptz-hero-kicker{color:#1755b5!important;background:#e5efff!important;border-color:#d1ddea!important}
+html body.patrozen-public .ptz-hero-kicker span{background:#177345!important}
+html body.patrozen-public :focus-visible{outline:3px solid #1755b5!important;outline-offset:3px!important}
+html body.patrozen-public :is(.hero,.section,.pan-core-services) :is(.reveal,.reveal-left,.reveal-right,.pan-sequence-item){opacity:1!important;visibility:visible!important}
+@media(max-width:1100px){html body.patrozen-public #patrozen-navigation .ptz-mobile-contact{display:inline-flex!important;align-items:center;justify-content:center;min-height:44px;padding:0 12px;font-size:13px;font-weight:700;margin-inline-start:auto;flex-shrink:0;text-decoration:none}html body.patrozen-public #patrozen-navigation .ptz-links{background:#fff!important}}
+@media(max-width:860px){html body.patrozen-public main #top .hero-grid{grid-template-columns:minmax(0,1fr)!important}html body.patrozen-public main #top .hero-copy{padding:0!important}.ptz-hero-photo{max-width:650px;width:100%;margin-inline:auto}html body.patrozen-public main>section.hero{padding-top:112px!important}}
+@media(max-width:420px){html body.patrozen-public #patrozen-navigation .ptz-logo{width:clamp(105px,35vw,155px)!important}html body.patrozen-public #patrozen-navigation .ptz-bar{gap:6px!important;padding-inline:9px!important}html body.patrozen-public #patrozen-navigation .ptz-mobile-contact{padding-inline:8px!important}html body.patrozen-public #patrozen-navigation .ptz-toggle{width:40px!important;height:40px!important}html body.patrozen-public #top .hero-actions{grid-template-columns:1fr!important}html body.patrozen-public main #top .hero-title{font-size:clamp(31px,9vw,39px)!important}.ptz-hero-photo{border-radius:13px}}
+@media(prefers-reduced-motion:reduce){html body.patrozen-public *,html body.patrozen-public *::before,html body.patrozen-public *::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+html body.patrozen-public main #contact .cta-card .cta-actions .button-primary{background:#1755b5!important;color:#fff!important;border-color:#1755b5!important}html body.patrozen-public main #contact .cta-card .cta-actions .button.secondary{background:#fff!important;color:#1755b5!important;border-color:#a8bdd6!important}html body.patrozen-public #panChatPanel :is(.pan-chat-header,.pan-chat-footer,.pan-chat-welcome){background:#edf4fc!important;color:#172c46!important}html body.patrozen-public #panChatPanel button[type=submit]{background:#1755b5!important;color:#fff!important}html body.patrozen-public :is(.back-to-top){bottom:84px!important} @media(max-width:420px){html body.patrozen-public #panChatFab{max-width:calc(100vw - 32px);font-size:12px;padding:10px 12px}}

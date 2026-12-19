@@ -1,0 +1,6 @@
+# Patrozen light-first design
+The public website, editorial pages/blog, authentication screens and shared workspace now use a consistent blue (#1755b5), ink (#172c46), white and pale-neutral palette; green/red remain semantic status colors. Original logo geometry is preserved in a light-background variant. The landing hero uses the existing optimized local development WebP; heavy decorative hero canvas and the Three.js CDN are removed. System font fallback avoids external font requests on the landing page. The actual contact page is directly linked from header, mobile header, hero and footer; the old nonfunctional demo enquiry modal was removed, and the real lead form remains available by deliberate click. No new contact number or claim was invented.
+
+References used for inspiration (not copied): USWDS typography and form guidance, GOV.UK accessible colour guidance, Nielsen Norman Group contact-us usability guidance, and Netguru service-page patterns.
+
+Verification: automated public smoke tests; real browser viewport and performance checks still required after deployment. No ranking, speed score or universal accessibility claim without measurement.
