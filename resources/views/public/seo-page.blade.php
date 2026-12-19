@@ -29,7 +29,7 @@
 <link rel="stylesheet" href="{{ asset('css/public-seo.css') }}">
 <link rel="stylesheet" href="{{ asset('css/site-resilience.css') }}?v=2"><script defer src="{{ asset('js/site-resilience.js') }}?v=2"></script>
 <link rel="stylesheet" href="{{ asset('css/blog.css') }}?v=1">
-<link rel="stylesheet" href="{{ asset('css/agency-public.css') }}?v=20261219-2">
+<link rel="stylesheet" href="{{ asset('css/agency-public.css') }}?v=20261219-3">
 </head>
 <body class="patrozen-public pz-page">
 <header class="site-header"><div class="pz-top"><div class="wrap"><span>Patrozen · Software, commerce and growth</span><a href="{{ route('login') }}">Client login</a></div></div>
@@ -52,7 +52,8 @@
     @endisset
     <span aria-hidden="true">/</span><span aria-current="page">{{ $title }}</span>
   </nav>
-  <section class="intro {{ request()->routeIs('services.index', 'contact', 'portfolio', 'testimonials') ? 'pz-banner' : ($heroImage ? 'intro-visual' : '') }}">
+  <section class="intro {{ request()->routeIs('services.index', 'contact', 'portfolio', 'testimonials') ? 'pz-banner pz-motion-scene' : ($heroImage ? 'intro-visual' : '') }}">
+    @if(request()->routeIs('services.index','contact','portfolio','testimonials'))<canvas class="pz-motion-canvas" data-pz-canvas aria-hidden="true"></canvas>@endif
     <div class="intro-copy"><h1>{{ $title }}</h1>
     <p>{{ $description }}</p>
     @if($price)<p class="price">Starting from {{ $price }}</p>@endif
@@ -62,6 +63,7 @@
       <a class="button" href="#project-enquiry">Send an enquiry</a>
     @endunless
     </div>
+    @if(request()->routeIs('services.index','contact','portfolio','testimonials'))<div class="pz-page-motion-control"><button type="button" data-pz-motion-toggle hidden aria-pressed="false">Pause animations</button></div>@endif
     @if($heroImage)<figure class="hero-figure"><img src="{{ $heroImage }}" alt="{{ $heroAlt }}" width="1200" height="800" fetchpriority="high" decoding="async"></figure>@endif
   </section>
   @if($contactForm)<div class="pz-contact-options"><a href="#project-enquiry"><strong>Project quotation</strong><span>Share your requirements with our team.</span></a><a href="{{ route('services.index') }}"><strong>Explore our expertise</strong><span>Find the right solution for your business.</span></a><a href="{{ route('login') }}"><strong>Existing clients</strong><span>Access your client workspace.</span></a></div>@endif
@@ -174,6 +176,6 @@
   <div><a class="brand" href="{{ route('home') }}"><img src="{{ asset('images/patrozen-logo-light.svg') }}" alt="Patrozen" width="140" height="42"></a><p>Technology for ambitious businesses.</p><span>© {{ now()->year }} Patrozen</span></div>
   <nav aria-label="Footer"><a href="{{ route('portfolio') }}">Portfolio</a><a href="{{ route('blog.index') }}">Blog</a><a href="{{ route('about') }}">About</a><a href="{{ route('services.index') }}">Services</a><a href="{{ route('pricing') }}">Pricing</a><a href="{{ route('faq') }}">FAQs</a><a href="{{ route('contact') }}">Contact</a><a href="{{ route('sitemap') }}">Sitemap</a><a href="{{ route('privacy') }}">Privacy</a><a href="{{ route('terms') }}">Terms</a><a href="{{ route('cookies') }}">Cookies</a><a href="{{ route('refund') }}">Refunds</a><a href="{{ route('delivery') }}">Delivery</a><a href="{{ route('payment') }}">Payments</a></nav>
 </footer>
-<script defer src="{{ asset('js/agency-public.js') }}?v=20261219-2"></script>
+<script defer src="{{ asset('js/agency-public.js') }}?v=20261219-3"></script>
 </body>
 </html>
