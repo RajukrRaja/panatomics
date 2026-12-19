@@ -27,8 +27,9 @@
 <script type="application/ld+json">{!! json_encode($schema, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_SLASHES) !!}</script>
 @endif
 <link rel="stylesheet" href="{{ asset('css/public-seo.css') }}">
+<link rel="stylesheet" href="{{ asset('css/site-resilience.css') }}?v=2"><script defer src="{{ asset('js/site-resilience.js') }}?v=2"></script>
 </head>
-<body>
+<body class="patrozen-public">
 <header class="site-header">
   <nav class="wrap nav" aria-label="Primary">
     <a class="brand" href="{{ route('home') }}"><img src="{{ asset('images/patrozen-logo.svg') }}" alt="Patrozen" width="140" height="42"></a>
@@ -146,7 +147,7 @@
 </main>
 <footer class="wrap footer">
   <span>© {{ now()->year }} Patrozen</span>
-  <nav aria-label="Footer"><a href="{{ route('services.index') }}">Services</a><a href="{{ route('pricing') }}">Pricing</a><a href="{{ route('faq') }}">FAQs</a><a href="{{ route('sitemap') }}">Sitemap</a><a href="{{ route('privacy') }}">Privacy</a><a href="{{ route('terms') }}">Terms</a></nav>
+  <nav aria-label="Footer"><a href="{{ route('services.index') }}">Services</a><a href="{{ route('pricing') }}">Pricing</a><a href="{{ route('faq') }}">FAQs</a><a href="{{ route('sitemap') }}">Sitemap</a><a href="{{ route('privacy') }}">Privacy</a><a href="{{ route('terms') }}">Terms</a><a href="{{ route('cookies') }}">Cookies</a><a href="{{ route('refund') }}">Refunds</a><a href="{{ route('delivery') }}">Delivery</a><a href="{{ route('payment') }}">Payments</a></nav>
 </footer>
 </body>
 </html>

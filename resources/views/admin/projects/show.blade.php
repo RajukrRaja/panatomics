@@ -7,6 +7,12 @@
 
 @section('content')
 <div class="pm-page">
+<section class="ws-card"><h2>Client portal access</h2><form method="POST" action="{{ route('admin.projects.clients.store',$project) }}" class="ws-actions">@csrf<label for="client-user">Client account</label><select id="client-user" name="user_id" required><option value="">Select client</option>@foreach($clientUsers as $client)<option value="{{ $client->id }}">{{ $client->name }} ({{ $client->email }})</option>@endforeach</select><button class="ws-btn">Grant access</button></form>
+@foreach($project->members as $member)
+@if(!$member->left_at && $member->user && in_array($member->user->role,['client','user']))
+<form class="ws-actions" method="POST" action="{{ route('admin.projects.clients.destroy',[$project,$member->user]) }}">@csrf @method('DELETE')<span>{{ $member->user->name }}</span><button class="ws-btn secondary" type="submit">Revoke membership</button></form>
+@endif
+@endforeach</section>
     <div class="pm-heading">
         <div>
             <a href="{{ route('admin.projects.index') }}" class="pm-back">← All Projects</a>

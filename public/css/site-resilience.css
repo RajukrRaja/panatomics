@@ -1,0 +1,17 @@
+/* Shared baseline: let content wrap instead of masking layout overflow. */
+html{box-sizing:border-box;min-width:0}*,*::before,*::after{box-sizing:inherit}
+body{min-width:0!important}img,video,canvas{max-width:100%}iframe{max-width:100%}
+input,select,textarea,button{max-width:100%;min-width:0}textarea{resize:vertical}
+:where(main,section,article,aside,header,footer,nav,form,div){min-inline-size:0}
+:where(p,li,td,th,a,h1,h2,h3,h4,label){overflow-wrap:anywhere}
+:focus-visible{outline:2px solid #d97706;outline-offset:3px}
+.ws-table,.resilience-table{max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain}
+.resilience-table:focus-visible{outline-offset:-3px}
+.patrozen-public [data-aos]:not(.aos-animate){opacity:1!important;transform:none!important;visibility:visible!important}
+.patrozen-public .footer-bottom-links,.patrozen-public .footer nav{flex-wrap:wrap;gap:12px}
+.patrozen-public .lead-modal-backdrop{padding:12px;overflow-y:auto;overscroll-behavior:contain}
+.patrozen-public .lead-modal{width:min(100%,520px);max-width:100%;min-width:0}
+.patrozen-public .lead-field input,.patrozen-public .lead-field select{width:100%}
+.auth-policy-links{text-align:center;padding:15px;max-width:100%;overflow-wrap:anywhere}
+@media(max-width:600px){.patrozen-public .footer-bottom{flex-wrap:wrap;gap:12px}.patrozen-public .lead-modal{max-height:calc(100dvh - 24px)}.patrozen-public .lead-form-actions{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}

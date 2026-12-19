@@ -8,7 +8,7 @@ use Illuminate\Support\Str;
 
 class PublicSeoController extends Controller
 {
-    private const NOINDEX = ['careers', 'portfolio', 'testimonials', 'privacy-policy', 'terms-and-conditions', 'cookie-policy', 'refund-policy', 'case-studies', 'team'];
+    private const NOINDEX = ['careers', 'portfolio', 'testimonials', 'privacy-policy', 'terms-and-conditions', 'cookie-policy', 'refund-policy', 'delivery-policy', 'payment-policy', 'case-studies', 'team'];
 
     private function catalog(): array
     {

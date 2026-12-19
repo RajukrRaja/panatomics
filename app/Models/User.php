@@ -8,7 +8,7 @@ use Illuminate\Notifications\Notifiable;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
-class User extends Authenticatable
+class User extends Authenticatable implements \Illuminate\Contracts\Auth\MustVerifyEmail
 {
     use HasFactory, Notifiable;
 
@@ -18,7 +18,6 @@ class User extends Authenticatable
     |--------------------------------------------------------------------------
     */
 
-    protected $connection = 'mysql';
 
     protected $table = 'users';
 

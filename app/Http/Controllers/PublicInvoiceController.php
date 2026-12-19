@@ -16,6 +16,6 @@ class PublicInvoiceController extends Controller
             abort(404);
         }
 
-        return view('public-invoices.show', compact('invoice'));
+        return response()->view('public-invoices.show', compact('invoice'))->header('Cache-Control','private, no-store')->header('X-Robots-Tag','noindex, nofollow');
     }
 }

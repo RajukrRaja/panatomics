@@ -22,10 +22,10 @@ Route::post('/instant-contact', [InstantContactController::class, 'store'])
     ->middleware('throttle:5,1')
     ->name('instant-contact.store');
 
-Route::post('/ai/chat', [AiCallController::class, 'chat'])
-    ->name('ai.chat');
+Route::post('/ai/chat', [AiCallCOntroller::class, 'chat'])
+    ->middleware('throttle:20,1')->name('ai.chat');
 
-Route::post('/chat', [ChatProxyController::class, 'chat']);
+Route::post('/chat', [ChatProxyController::class, 'chat'])->middleware('throttle:20,1');
 
 Route::get('/', [ServiceController::class, 'welcome'])->name('home');
 
@@ -58,6 +58,8 @@ Route::controller(PublicSeoController::class)->group(function () {
     Route::get('/terms-and-conditions', 'page')->name('terms');
     Route::get('/cookie-policy', 'page')->name('cookies');
     Route::get('/refund-policy', 'page')->name('refund');
+    Route::get('/delivery-policy', 'page')->name('delivery');
+    Route::get('/payment-policy', 'page')->name('payment');
     Route::get('/sitemap', 'sitemap')->name('sitemap');
     Route::get('/sitemap.xml', 'xmlSitemap')->name('sitemap.xml');
 });
@@ -68,16 +70,28 @@ Route::get('/invoice/{token}', [PublicInvoiceController::class, 'show'])
 Route::get('/register', [AuthController::class, 'showRegister'])
     ->name('register');
 
-Route::post('/register', [AuthController::class, 'register']);
+Route::post('/register', [AuthController::class, 'register'])->middleware('throttle:5,1');
 
 Route::get('/login', [AuthController::class, 'showLogin'])
     ->name('login');
 
-Route::post('/login', [AuthController::class, 'login']);
+Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:10,1');
 
 Route::get('/dashboard', [DashboardController::class, 'index'])
     ->middleware('auth')
     ->name('dashboard');
+
+Route::middleware(['auth', 'role:admin,staff,client,user'])->group(function () {
+    Route::get('/account', [DashboardController::class, 'account'])->name('account');
+    Route::patch('/account', [DashboardController::class, 'updateAccount'])->name('account.update');
+    Route::patch('/account/password', [DashboardController::class, 'password'])->name('account.password');
+    Route::post('/account/verify-email', [DashboardController::class, 'sendVerification'])->middleware('throttle:3,1')->name('verification.send');
+    Route::get('/email/verify/{id}/{hash}', [DashboardController::class, 'verifyEmail'])->middleware(['signed','throttle:6,1'])->name('verification.verify');
+    Route::get('/portal/projects/{project}', [DashboardController::class, 'project'])->name('portal.projects.show');
+    Route::get('/portal/invoices/{invoice}', [DashboardController::class, 'invoice'])->name('portal.invoices.show');
+});
+Route::post('/admin/projects/{project}/clients', [DashboardController::class, 'assignClient'])->middleware(['auth','role:admin'])->name('admin.projects.clients.store');
+Route::delete('/admin/projects/{project}/clients/{user}', [DashboardController::class, 'removeClient'])->middleware(['auth','role:admin'])->name('admin.projects.clients.destroy');
 
 Route::post('/logout', [AuthController::class, 'logout'])
     ->middleware('auth')

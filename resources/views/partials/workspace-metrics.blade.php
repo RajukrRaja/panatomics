@@ -1,0 +1,1 @@
+<div class="ws-metrics">@foreach($metrics as $label=>$value)<section class="ws-card ws-metric"><span>{{ $label }}</span><strong>{{ number_format($value) }}</strong></section>@endforeach</div>

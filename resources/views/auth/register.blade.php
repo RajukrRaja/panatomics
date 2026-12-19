@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Create Account | Panatomics</title>
+    <title>Create Account | Patrozen</title>
 
     <script src="https://cdn.tailwindcss.com"></script>
 
@@ -13,6 +13,7 @@
             font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
         }
     </style>
+<meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="{{ asset('css/site-resilience.css') }}?v=2">
 </head>
 
 <body class="min-h-screen bg-white text-slate-900">
@@ -29,7 +30,7 @@
             <div>
 
                 <div class="text-2xl font-bold tracking-tight text-slate-900">
-                    Panatomics
+                    Patrozen
                 </div>
 
                 <div class="mt-24 max-w-xl">
@@ -71,7 +72,7 @@
             </div>
 
             <div class="text-sm text-slate-500">
-                © {{ date('Y') }} Panatomics. All rights reserved.
+                © {{ date('Y') }} Patrozen. All rights reserved.
             </div>
 
         </div>
@@ -85,7 +86,7 @@
 
             <div class="mb-10 lg:hidden">
                 <div class="text-2xl font-bold text-slate-900">
-                    Panatomics
+                    Patrozen
                 </div>
             </div>
 
@@ -277,5 +278,5 @@
 
 </div>
 
-</body>
+<footer class="auth-policy-links"><a href="{{ route('privacy') }}">Privacy policy</a> · <a href="{{ route('terms') }}">Terms and conditions</a></footer></body>
 </html>

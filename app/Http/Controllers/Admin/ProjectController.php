@@ -169,7 +169,7 @@ $project->memberUsers()->syncWithoutDetaching([
     {
         $project->load([
             'owner',
-            'members',
+            'members.user',
             'scopes.creator',
             'scopes.approver',
             'milestones',
@@ -194,10 +194,8 @@ $project->memberUsers()->syncWithoutDetaching([
             ->latest()
             ->paginate(10);
 
-        return view('admin.projects.show', compact(
-            'project',
-            'tasks'
-        ));
+        $clientUsers = User::whereIn('role',['client','user'])->where('status','active')->orderBy('name')->get(['id','name','email']);
+        return view('admin.projects.show', compact('project','tasks','clientUsers'));
     }
 
     /**

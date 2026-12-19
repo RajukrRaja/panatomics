@@ -1611,7 +1611,7 @@ main{background:var(--bg)}
 </style>
 
 </head>
-<body>
+<body class="patrozen-public">
 
 @php
     $landingAuthenticated = auth()->check();
@@ -5499,7 +5499,7 @@ html[data-theme="dark"] .pan-cs-bottom-cta,
             <div class="pan-route-plain-group"><span>01 / Services</span><h3>Services &amp; solutions</h3><a href="{{ route('services.index') }}">All services</a><a href="{{ route('service-categories.index') }}">Service categories</a><a href="{{ route('industries.index') }}">Industries we serve</a><a href="{{ route('pricing') }}">Pricing &amp; plans</a><a href="{{ route('how-we-work') }}">Our delivery process</a><a href="{{ route('contact') }}">Request a consultation</a></div>
             <div class="pan-route-plain-group"><span>02 / Work</span><h3>Projects &amp; collaboration</h3><a href="{{ route('case-studies.index') }}">Case studies</a><a href="{{ route('portfolio') }}">Portfolio</a><a href="{{ route('testimonials') }}">Client testimonials</a><a href="{{ route('team.index') }}">Meet the team</a><a href="{{ route('careers') }}">Careers</a><a href="{{ route('contact') }}">Business collaboration</a></div>
             <div class="pan-route-plain-group"><span>03 / Knowledge</span><h3>Blogs &amp; resources</h3><a href="{{ route('blog.index') }}">Latest articles</a><a href="{{ route('faq') }}">Frequently asked questions</a><a href="{{ route('sitemap') }}">Website sitemap</a><a href="{{ route('about') }}">About Patrozen</a><a href="{{ route('how-we-work') }}">How we work</a><a href="{{ route('contact') }}">Ask a question</a></div>
-            <div class="pan-route-plain-group"><span>04 / Policies</span><h3>Policies &amp; information</h3><a href="{{ route('privacy') }}">Privacy policy</a><a href="{{ route('terms') }}">Terms &amp; conditions</a><a href="{{ route('cookies') }}">Cookie policy</a><a href="{{ route('refund') }}">Refund policy</a><a href="{{ route('faq') }}">Customer FAQs</a><a href="{{ route('contact') }}">Policy questions</a></div>
+            <div class="pan-route-plain-group"><span>04 / Policies</span><h3>Policies &amp; information</h3><a href="{{ route('privacy') }}">Privacy policy</a><a href="{{ route('terms') }}">Terms &amp; conditions</a><a href="{{ route('cookies') }}">Cookie policy</a><a href="{{ route('refund') }}">Refund policy</a><a href="{{ route('delivery') }}">Delivery policy</a><a href="{{ route('payment') }}">Payment policy</a><a href="{{ route('faq') }}">Customer FAQs</a><a href="{{ route('contact') }}">Policy questions</a></div>
             <div class="pan-route-plain-group"><span>05 / Account</span><h3>Your workspace</h3><a href="{{ route('register') }}">Create an account</a><a href="{{ route('login') }}">Sign in</a><a href="{{ route('dashboard') }}">Open dashboard</a><a href="{{ route('contact') }}">Get support</a></div>
         </div>
     </div>
@@ -5639,148 +5639,18 @@ document.addEventListener('DOMContentLoaded', function () {
 <section aria-labelledby="leadModalTitle" aria-modal="true" class="lead-modal" role="dialog">
 <button aria-label="Close enquiry form" class="lead-modal-close" data-aos="zoom-out-down" data-aos-duration="650" data-aos-easing="ease-out-cubic" id="leadModalClose" type="button">×</button>
 <div class="lead-modal-head"><span class="lead-modal-eyebrow">Let's talk about your workflow</span><h2 data-aos="zoom-out-left" data-aos-duration="650" data-aos-easing="ease-out-cubic" id="leadModalTitle">Let’s talk about your project.</h2><p data-aos="zoom-out-right" data-aos-duration="650" data-aos-easing="ease-out-cubic">Share a few details and our team will get back to you to understand your requirements and discuss the next steps.</p></div>
-<form class="lead-form" id="leadCaptureForm" action="{{ route('instant-contact.store') }}" method="POST">
+<form class="lead-form" id="leadCaptureForm" data-google-ads="{{ $googleAdsId }}" data-google-ads-label="{{ $googleAdsConversionLabel }}" data-google-analytics="{{ $googleAnalyticsId }}" action="{{ route('instant-contact.store') }}" method="POST">
 @csrf
 <div class="lead-field"><label for="leadName">Your name *</label><input autocomplete="name" id="leadName" name="name" maxlength="100" placeholder="Full name" required></div>
 <div class="lead-field"><label for="leadPhone">Phone number *</label><input autocomplete="tel" id="leadPhone" name="phone" type="tel" inputmode="tel" maxlength="20" placeholder="+91 98765 43210" required></div>
 <div class="lead-field"><label for="leadEmail">Email address</label><input autocomplete="email" id="leadEmail" name="email" type="email" maxlength="150" placeholder="you@example.com"></div>
 <div class="lead-field"><label for="leadPurpose">What do you need help with? *</label><select id="leadPurpose" name="service" required><option value="">Choose a service</option><option value="Business Operations">Business Operations</option><option value="Website Development">Website Development</option><option value="Mobile App Development">Mobile App Development</option><option value="Shopify Development">Shopify Development</option><option value="Workflow Automation">Workflow Automation</option><option value="Other">Other</option></select></div>
 <div class="lead-form-success" id="leadFormSuccess" role="status" aria-live="polite"></div>
-<div class="lead-form-actions"><button class="button button-primary" id="leadSubmitButton" type="submit">Request a callback <span aria-hidden="true">↗</span></button><span class="lead-form-note">We’ll only use these details to respond to your enquiry.</span></div>
+<div class="lead-form-actions"><button class="button button-primary" id="leadSubmitButton" type="submit">Request a callback <span aria-hidden="true">↗</span></button><span class="lead-form-note">We’ll use these details to respond to your enquiry. <a href="{{ route('privacy') }}">Privacy policy</a>.</span></div>
 </form>
 </section>
 </div>
-<script>
-(() => {
- const backdrop = document.getElementById('leadModalBackdrop');
- if (!backdrop) return;
 
- const closeButton = document.getElementById('leadModalClose');
- const form = document.getElementById('leadCaptureForm');
- const success = document.getElementById('leadFormSuccess');
- const submitButton = document.getElementById('leadSubmitButton');
- const purposeField = document.getElementById('leadPurpose');
- const nameField = document.getElementById('leadName');
-
- let previousFocus = null;
- let autoTimer = null;
- let autoOpenCount = Number(sessionStorage.getItem('panLeadAutoOpenCount') || 0);
- let submitted = sessionStorage.getItem('panLeadSubmitted') === '1';
- let manuallyOpened = false;
-
- function openLeadModal(purpose, isAutomatic = false) {
-  if (submitted || backdrop.classList.contains('open')) return;
-  if (isAutomatic && autoOpenCount >= 2) return;
-
-  previousFocus = document.activeElement;
-  if (purpose && purposeField) purposeField.value = purpose;
-  backdrop.classList.add('open');
-  backdrop.setAttribute('aria-hidden', 'false');
-  document.body.classList.add('lead-modal-open');
-
-  if (isAutomatic) {
-   autoOpenCount += 1;
-   sessionStorage.setItem('panLeadAutoOpenCount', String(autoOpenCount));
-  } else {
-   manuallyOpened = true;
-   window.clearTimeout(autoTimer);
-  }
-
-  window.setTimeout(() => nameField && nameField.focus({ preventScroll: true }), 350);
- }
-
- function scheduleAutomaticOpen(delay) {
-  if (submitted || autoOpenCount >= 2 || manuallyOpened) return;
-  window.clearTimeout(autoTimer);
-  autoTimer = window.setTimeout(() => {
-   if (!document.hidden && !backdrop.classList.contains('open')) {
-    openLeadModal('', true);
-   } else if (!submitted && autoOpenCount < 2 && !manuallyOpened) {
-    scheduleAutomaticOpen(15000);
-   }
-  }, delay);
- }
-
- function closeLeadModal() {
-  if (!backdrop.classList.contains('open')) return;
-  backdrop.classList.remove('open');
-  backdrop.setAttribute('aria-hidden', 'true');
-  document.body.classList.remove('lead-modal-open');
-  if (previousFocus && previousFocus.focus) previousFocus.focus();
-
-  // After the first automatic popup is dismissed, show one gentle reminder
-  // two minutes later. Never interrupt a visitor while the tab is hidden.
-  if (!submitted && autoOpenCount === 1 && !manuallyOpened) {
-   scheduleAutomaticOpen(120000);
-  }
- }
-
- document.querySelectorAll('a[href="#contact"], a[href="#contact-prep"], [data-open-lead]').forEach(el => {
-  el.addEventListener('click', event => {
-   event.preventDefault();
-   openLeadModal(el.getAttribute('data-lead-purpose') || '', false);
-  });
- });
-
- if (closeButton) closeButton.addEventListener('click', closeLeadModal);
- backdrop.addEventListener('click', event => {
-  if (event.target === backdrop) closeLeadModal();
- });
- document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && backdrop.classList.contains('open')) closeLeadModal();
- });
-
- form.addEventListener('submit', async event => {
-  event.preventDefault();
-  if (!form.reportValidity()) return;
-
-  const originalText = submitButton.innerHTML;
-  submitButton.disabled = true;
-  submitButton.innerHTML = '<span class="lead-submit-spinner" aria-hidden="true"></span> Sending request…';
-  success.classList.remove('show', 'error');
-  success.textContent = '';
-
-  try {
-   const response = await fetch(form.action, {
-    method: 'POST',
-    headers: {
-     'Accept': 'application/json',
-     'X-Requested-With': 'XMLHttpRequest',
-     'X-CSRF-TOKEN': form.querySelector('input[name="_token"]').value
-    },
-    credentials: 'same-origin',
-    body: new FormData(form)
-   });
-   const data = await response.json().catch(() => ({}));
-   if (!response.ok) {
-    let message = data.message || 'Please check your details and try again.';
-    if (data.errors) message = Object.values(data.errors).flat().join(' ');
-    throw new Error(message);
-   }
-
-   submitted = true;
-   sessionStorage.setItem('panLeadSubmitted', '1');
-   window.clearTimeout(autoTimer);
-   success.textContent = data.message || 'Thank you. Your enquiry has been received. Our team will contact you shortly.';
-   success.classList.add('show');
-   form.reset();
-   window.setTimeout(closeLeadModal, 2600);
-  } catch (error) {
-   success.textContent = error.message || 'We could not send your request. Please try again.';
-   success.classList.add('show', 'error');
-  } finally {
-   submitButton.disabled = false;
-   submitButton.innerHTML = originalText;
-  }
- });
-
- // First visit: random delay between 15 and 60 seconds.
- // Returning visits in the same tab session won't be repeatedly interrupted.
- if (!submitted && autoOpenCount === 0) {
-  scheduleAutomaticOpen(15000 + Math.floor(Math.random() * 45001));
- }
-})();
-</script>
 <script>
 (() => {
  const canvas = document.getElementById('panatomics-particles');
@@ -8269,10 +8139,6 @@ iframe{width:100%}
 
 <link rel="stylesheet" href="{{ asset('css/patrozen-theme.css') }}?v=20261216-9">
 <script defer src="{{ asset('js/patrozen-workflow.js') }}?v=20261216-9"></script>
-</body>
-</html>
-
-
 <style id="panatomics-lead-modal-visibility-fix">
 html body #leadModalBackdrop{
   position:fixed!important;inset:0!important;z-index:2147483000!important;
@@ -8292,125 +8158,8 @@ html body #leadModalBackdrop .lead-modal{
   overflow-y:auto!important;margin:auto!important;
 }
 </style>
-<script id="panatomics-lead-modal-runtime-fix">
-(function () {
-  function bootLeadModal() {
-    const backdrop = document.getElementById('leadModalBackdrop');
-    if (!backdrop || backdrop.dataset.runtimeReady === '1') return;
-    backdrop.dataset.runtimeReady = '1';
-
-    const close = document.getElementById('leadModalClose');
-    const form = document.getElementById('leadCaptureForm');
-    const name = document.getElementById('leadName');
-    if (!form) return;
-
-    const safeGet = key => { try { return sessionStorage.getItem(key); } catch (_) { return null; } };
-    const safeSet = (key, value) => { try { sessionStorage.setItem(key, value); } catch (_) {} };
-    let count = parseInt(safeGet('panLeadAutoOpenCount') || '0', 10);
-    if (!Number.isFinite(count) || count < 0) count = 0;
-    let submitted = safeGet('panLeadSubmitted') === '1';
-    let manual = false;
-    let timer = null;
-
-    function show(manualOpen) {
-      if (submitted || backdrop.classList.contains('open')) return;
-      if (!manualOpen && count >= 2) return;
-      backdrop.classList.add('open');
-      backdrop.setAttribute('aria-hidden', 'false');
-      document.body.classList.add('lead-modal-open');
-      if (manualOpen) {
-        manual = true;
-        clearTimeout(timer);
-      } else {
-        count++;
-        safeSet('panLeadAutoOpenCount', String(count));
-      }
-      setTimeout(() => { try { name && name.focus({preventScroll:true}); } catch (_) {} }, 250);
-    }
-
-    function hide() {
-      backdrop.classList.remove('open');
-      backdrop.setAttribute('aria-hidden', 'true');
-      document.body.classList.remove('lead-modal-open');
-      if (!submitted && count === 1 && !manual) {
-        clearTimeout(timer);
-        timer = setTimeout(() => { if (!document.hidden) show(false); }, 120000);
-      }
-    }
-
-    if (close) close.addEventListener('click', hide);
-    backdrop.addEventListener('click', e => { if (e.target === backdrop) hide(); });
-    document.addEventListener('keydown', e => {
-      if (e.key === 'Escape' && backdrop.classList.contains('open')) hide();
-    });
-    document.querySelectorAll('a[href="#contact"],a[href="#contact-prep"],[data-open-lead]').forEach(el => {
-      el.addEventListener('click', e => {
-        e.preventDefault();
-        const purpose = el.getAttribute('data-lead-purpose');
-        const select = document.getElementById('leadPurpose');
-        if (purpose && select) select.value = purpose;
-        show(true);
-      });
-    });
-
-    // Ensure old broken/closed states do not leave the backdrop inaccessible.
-    backdrop.classList.remove('open');
-    backdrop.setAttribute('aria-hidden', 'true');
-
-    if (!submitted && count === 0) {
-      const delay = 5000 + Math.floor(Math.random() * 5001);
-      timer = setTimeout(() => {
-        if (!document.hidden) show(false);
-        else timer = setTimeout(() => show(false), 10000);
-      }, delay);
-    }
-
-    form.addEventListener('submit', async function (e) {
-      e.preventDefault();
-      if (!form.reportValidity()) return;
-      const btn = document.getElementById('leadSubmitButton');
-      const success = document.getElementById('leadFormSuccess');
-      const original = btn ? btn.innerHTML : '';
-      if (btn) { btn.disabled = true; btn.textContent = 'Sending request…'; }
-      if (success) { success.className = 'lead-form-success'; success.textContent = ''; }
-      try {
-        const token = form.querySelector('input[name="_token"]');
-        const response = await fetch(form.action, {
-          method:'POST', credentials:'same-origin',
-          headers:{'Accept':'application/json','X-Requested-With':'XMLHttpRequest','X-CSRF-TOKEN':token ? token.value : ''},
-          body:new FormData(form)
-        });
-        const data = await response.json().catch(() => ({}));
-        if (!response.ok) {
-          let msg = data.message || 'Please check your details and try again.';
-          if (data.errors) msg = Object.values(data.errors).flat().join(' ');
-          throw new Error(msg);
-        }
-        submitted = true;
-        safeSet('panLeadSubmitted','1');
-        clearTimeout(timer);
-        const googleAdsId = @json($googleAdsId);
-        const googleAdsConversionLabel = @json($googleAdsConversionLabel);
-        const googleAnalyticsId = @json($googleAnalyticsId);
-        if (typeof window.gtag === 'function') {
-          if (googleAdsId && googleAdsConversionLabel) {
-            window.gtag('event', 'conversion', {send_to: `${googleAdsId}/${googleAdsConversionLabel}`});
-          }
-          if (googleAnalyticsId) {
-            window.gtag('event', 'generate_lead', {event_category: 'engagement', event_label: 'website_lead_form'});
-          }
-        }
-        if (success) { success.textContent = data.message || 'Thank you! Your enquiry has been received.'; success.classList.add('show'); }
-        form.reset();
-        setTimeout(hide, 2500);
-      } catch (err) {
-        if (success) { success.textContent = err.message || 'Unable to send. Please try again.'; success.classList.add('show','error'); }
-      } finally {
-        if (btn) { btn.disabled = false; btn.innerHTML = original; }
-      }
-    });
-  }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', bootLeadModal, {once:true});
-  else bootLeadModal();
-})();
-</script>
+<link rel="stylesheet" href="{{ asset('css/site-resilience.css') }}?v=2">
+<script defer src="{{ asset('js/site-resilience.js') }}?v=2"></script>
+<script defer src="{{ asset('js/lead-form.js') }}?v=2"></script>
+</body>
+</html>
