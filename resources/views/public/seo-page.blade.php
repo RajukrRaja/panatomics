@@ -62,6 +62,19 @@
     </div>
     @if($heroImage)<figure class="hero-figure"><img src="{{ $heroImage }}" alt="{{ $heroAlt }}" width="1200" height="800" fetchpriority="high" decoding="async"></figure>@endif
   </section>
+  @if(request()->routeIs('services.index'))
+  <section class="section pz-catalog-overview"><h2>Discover the right service</h2><div class="pz-catalog-grid">
+    @foreach(['development'=>['Web & software engineering','Websites, mobile apps and custom software.'],'commerce'=>['Ecommerce','Shopify, online stores and product experiences.'],'automation'=>['Automation & AI','CRM, connected workflows and integrations.'],'marketing'=>['Digital growth','SEO, content and customer acquisition.']] as $key=>$category)
+      <a href="{{ route('service-categories.show',$key) }}"><img src="{{ asset('images/seo/'.$key.'.webp') }}" alt="" width="1200" height="800" loading="lazy" decoding="async"><div><h3>{{ $category[0] }}</h3><p>{{ $category[1] }}</p><strong>Explore services</strong></div></a>
+    @endforeach
+  </div></section>
+  @elseif(request()->routeIs('portfolio'))
+  <section class="section pz-catalog-overview"><h2>Project types we can help you build</h2><p>These are illustrative solution categories, not published client case studies.</p><div class="pz-catalog-grid">
+    @foreach(['development'=>['Custom web applications','Planning, dashboards, portals and integrations.','custom-software-development'],'commerce'=>['Online stores','Product discovery, checkout and order workflows.','ecommerce-development'],'automation'=>['Business systems','CRM, lead management and workflow automation.','crm-solutions'],'marketing'=>['Digital growth projects','Search visibility, useful content and measurement.','seo-services']] as $key=>$project)
+      <a href="{{ route('services.show',$project[2]) }}"><img src="{{ asset('images/seo/'.$key.'.webp') }}" alt="" width="1200" height="800" loading="lazy" decoding="async"><div><h3>{{ $project[0] }}</h3><p>{{ $project[1] }}</p><strong>View service details</strong></div></a>
+    @endforeach
+  </div></section>
+  @endif
   @isset($blogListing)
   <section class="section blog-tools">
     <form method="GET" action="{{ url()->current() }}" class="blog-search"><label for="blog-query">Search articles</label><input id="blog-query" name="q" value="{{ $blogQuery }}" maxlength="150" placeholder="Search resources"><button class="button">Search</button></form>
