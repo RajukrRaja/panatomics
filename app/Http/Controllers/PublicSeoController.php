@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Models\Service;
+use App\Models\BlogPost;
+use Illuminate\Support\Facades\Schema;
 use App\Models\ServiceCategory;
 use Illuminate\Support\Str;
 
@@ -179,41 +181,77 @@ class PublicSeoController extends Controller
         ]);
     }
 
-    public function blog()
+    private function blogTableReady(): bool
     {
-        return $this->renderPage('Blog & Resources', 'Practical guides for better workflows, website launches and organic search visibility.', route('blog.index'), [
-            'imageGroup' => 'marketing',
-            'links' => $this->links(config('patrozen-seo.blogs'), 'blog.show'),
+        return Schema::hasTable('blog_posts');
+    }
+
+    private function legacyBlogs(): array
+    {
+        $legacy=config('patrozen-seo.blogs',[]);
+        if (!$this->blogTableReady()) return $legacy;
+        return array_diff_key($legacy,array_flip(BlogPost::whereIn('slug',array_keys($legacy))->pluck('slug')->all()));
+    }
+
+    private function blogListing(?string $category=null, ?string $tag=null)
+    {
+        $q=trim(substr((string)request()->query('q',''),0,150));
+        $legacy=$this->legacyBlogs();
+        if($category) $legacy=array_filter($legacy,fn($entry)=>$entry[3]===$category);
+        if($tag) $legacy=[];
+        if($q!=='') $legacy=array_filter($legacy,fn($entry)=>Str::contains(Str::lower($entry[0].' '.$entry[1]),Str::lower($q)));
+        $posts=null; $categories=[]; $tags=[];
+        if($this->blogTableReady()) {
+            $query=BlogPost::published()->select('id','slug','title','excerpt','category','category_slug','tags','featured_image','image_alt','published_at');
+            if($category) $query->where('category_slug',$category);
+            if($tag) $query->whereJsonContains('tags',$tag);
+            if($q!=='') $query->where(fn($p)=>$p->where('title','like','%'.$q.'%')->orWhere('excerpt','like','%'.$q.'%'));
+            $posts=$query->latest('published_at')->latest('id')->paginate(12)->withQueryString();
+            $categories=BlogPost::published()->select('category_slug','category')->distinct()->orderBy('category')->get();
+            $tags=collect($posts->items())->flatMap(fn($post)=>$post->tags??[])->unique()->sort()->values()->all();
+        }
+        if(($category||$tag)&&!$legacy&&(!$posts||$posts->total()===0)&&$q==='') abort(404);
+        $title=$category?Str::headline($category).' Resources':($tag?Str::headline($tag).' Articles':'Blog & Resources');
+        $canonical=$category?route('blog.category',$category):($tag?route('blog.tag',$tag):route('blog.index'));
+        if($posts&&$posts->currentPage()>1) $canonical.='?page='.$posts->currentPage();
+        return $this->renderPage($title,'Practical guides for business technology, websites, automation and organic search visibility.',$canonical,[
+            'imageGroup'=>'marketing','noindex'=>$q!==''||$category!==null||$tag!==null,
+            'links'=>(!$posts||$posts->currentPage()===1)?$this->links($legacy,'blog.show'):[],
+            'blogListing'=>true,'blogPosts'=>$posts,'blogCategories'=>$categories,'blogTags'=>$tags,'blogQuery'=>$q,
         ]);
     }
+
+    public function blog() { return $this->blogListing(); }
 
     public function article(string $slug)
     {
-        $entry = config('patrozen-seo.blogs')[$slug] ?? null;
-        abort_unless($entry, 404);
-        return $this->renderPage($entry[0], $entry[1], route('blog.show', $slug), [
-            'guide' => $this->editorialGuide($slug),
-            'sections' => ['Practical steps' => explode('|', $entry[2])],
-            'parent' => ['title' => 'Blog', 'url' => route('blog.index')],
+        if($this->blogTableReady() && ($post=BlogPost::where('slug',$slug)->first())) {
+            abort_unless($post->status==='published' && $post->published_at && !$post->published_at->isFuture(),404);
+            $canonical=route('blog.show',$post->slug);
+            $related=BlogPost::published()->where('category_slug',$post->category_slug)->whereKeyNot($post->id)->latest('published_at')->limit(5)->get();
+            $schema=['@context'=>'https://schema.org','@type'=>'BlogPosting','headline'=>$post->title,'description'=>$post->excerpt,'datePublished'=>$post->published_at->toAtomString(),'dateModified'=>$post->updated_at->toAtomString(),'mainEntityOfPage'=>$canonical,'publisher'=>['@type'=>'Organization','name'=>'Patrozen','url'=>route('home')]];
+            if($post->featured_image) $schema['image']=asset($post->featured_image);
+            return $this->renderPage($post->title,$post->excerpt,$canonical,[
+                'heroImage'=>$post->featured_image?asset($post->featured_image):null,'heroAlt'=>$post->image_alt??'',
+                'metaTitle'=>$post->meta_title?:$post->title.' | Patrozen','metaDescription'=>$post->meta_description?:Str::limit($post->excerpt,155,''),
+                'noindex'=>$post->noindex,'schema'=>$schema,'blogArticle'=>$post,'blogHtml'=>$post->renderedContent(),
+                'links'=>$related->map(fn($item)=>['title'=>$item->title,'description'=>$item->excerpt,'url'=>route('blog.show',$item->slug)])->all(),
+                'parent'=>['title'=>'Blog','url'=>route('blog.index')],
+            ]);
+        }
+        $entry=config('patrozen-seo.blogs')[$slug]??null;
+        abort_unless($entry,404);
+        return $this->renderPage($entry[0],$entry[1],route('blog.show',$slug),[
+            'guide'=>$this->editorialGuide($slug),'sections'=>['Practical steps'=>explode('|',$entry[2])],
+            'parent'=>['title'=>'Blog','url'=>route('blog.index')],
         ]);
     }
 
-    public function blogCategory(string $category)
-    {
-        $group = config('patrozen-seo.groups')[$category] ?? null;
-        abort_unless($group, 404);
-        $articles = array_filter(config('patrozen-seo.blogs'), fn ($entry) => $entry[3] === $category);
-        abort_if(empty($articles), 404);
-        return $this->renderPage($group[0] . ' Resources', $group[1], route('blog.category', $category), [
-            'links' => $this->links($articles, 'blog.show'), 'noindex' => true,
-        ]);
-    }
-
+    public function blogCategory(string $category) { return $this->blogListing($category); }
     public function blogTag(string $tag)
     {
-        $group = config('patrozen-seo.groups')[$tag] ?? null;
-        abort_unless($group, 404);
-        return redirect()->route('blog.category', $tag, 301);
+        if ((!$this->blogTableReady()||!BlogPost::published()->whereJsonContains('tags',$tag)->exists()) && isset(config('patrozen-seo.groups',[])[$tag])) return redirect()->route('blog.category',$tag,301);
+        return $this->blogListing(null,$tag);
     }
 
     public function unavailable(string $slug)
@@ -260,7 +298,12 @@ class PublicSeoController extends Controller
                 $links[] = ['title' => $group[0], 'url' => route('service-categories.show', $slug)];
             }
         }
-        return array_merge($links, $this->links(config('patrozen-seo.industries'), 'industries.show'), $this->links(config('patrozen-seo.blogs'), 'blog.show'));
+        if ($this->blogTableReady()) {
+            foreach(BlogPost::published()->where('noindex',false)->select('slug','title','updated_at')->cursor() as $post) {
+                $links[]=['title'=>$post->title,'url'=>route('blog.show',$post->slug),'updated'=>$post->updated_at->toAtomString()];
+            }
+        }
+        return array_merge($links, $this->links(config('patrozen-seo.industries'), 'industries.show'), $this->links($this->legacyBlogs(), 'blog.show'));
     }
 
     public function sitemap()

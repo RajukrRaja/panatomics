@@ -11,7 +11,7 @@
 <meta property="og:title" content="{{ $metaTitle }}">
 <meta property="og:description" content="{{ $metaDescription }}">
 <meta property="og:url" content="{{ $canonical }}">
-<meta property="og:type" content="website">
+<meta property="og:type" content="{{ isset($blogArticle) ? 'article' : 'website' }}">
 <meta property="og:site_name" content="Patrozen">
 @if($heroImage)
 <meta property="og:image" content="{{ $heroImage }}">
@@ -28,6 +28,7 @@
 @endif
 <link rel="stylesheet" href="{{ asset('css/public-seo.css') }}">
 <link rel="stylesheet" href="{{ asset('css/site-resilience.css') }}?v=2"><script defer src="{{ asset('js/site-resilience.js') }}?v=2"></script>
+<link rel="stylesheet" href="{{ asset('css/blog.css') }}?v=1">
 </head>
 <body class="patrozen-public">
 <header class="site-header">
@@ -60,6 +61,24 @@
     </div>
     @if($heroImage)<figure class="hero-figure"><img src="{{ $heroImage }}" alt="{{ $heroAlt }}" width="1200" height="800" fetchpriority="high" decoding="async"></figure>@endif
   </section>
+  @isset($blogListing)
+  <section class="section blog-tools">
+    <form method="GET" action="{{ url()->current() }}" class="blog-search"><label for="blog-query">Search articles</label><input id="blog-query" name="q" value="{{ $blogQuery }}" maxlength="150" placeholder="Search resources"><button class="button">Search</button></form>
+    <nav class="blog-chips" aria-label="Article categories"><a href="{{ route('blog.index') }}">All articles</a>@foreach($blogCategories as $category)<a href="{{ route('blog.category',$category->category_slug) }}">{{ $category->category }}</a>@endforeach @foreach($blogTags as $tag)<a href="{{ route('blog.tag',$tag) }}">{{ \Illuminate\Support\Str::headline($tag) }}</a>@endforeach</nav>
+  </section>
+  @if($blogPosts)
+  <div class="blog-grid">@foreach($blogPosts as $post)
+  <article class="blog-card">@if($post->featured_image)<a href="{{ route('blog.show',$post->slug) }}"><img src="{{ asset($post->featured_image) }}" alt="{{ $post->image_alt }}" loading="lazy" decoding="async" width="600" height="360"></a>@endif
+  <div><p class="blog-meta">{{ $post->category }} · {{ $post->published_at->format('d M Y') }}</p><h2><a href="{{ route('blog.show',$post->slug) }}">{{ $post->title }}</a></h2><p>{{ $post->excerpt }}</p></div></article>
+  @endforeach</div>
+  @if($blogPosts->hasPages())<nav class="blog-chips" aria-label="Pagination">@if($blogPosts->previousPageUrl())<a href="{{ $blogPosts->previousPageUrl() }}">Previous page</a>@endif <span>Page {{ $blogPosts->currentPage() }} of {{ $blogPosts->lastPage() }}</span> @if($blogPosts->nextPageUrl())<a href="{{ $blogPosts->nextPageUrl() }}">Next page</a>@endif</nav>@endif
+  @if($blogPosts->isEmpty() && empty($links))<p>No articles found.</p>@endif
+  @endif
+  @endisset
+  @isset($blogArticle)
+  <nav class="blog-chips" aria-label="Article topics"><a href="{{ route('blog.category',$blogArticle->category_slug) }}">{{ $blogArticle->category }}</a>@foreach($blogArticle->tags??[] as $tag)<a href="{{ route('blog.tag',$tag) }}">{{ \Illuminate\Support\Str::headline($tag) }}</a>@endforeach <span>{{ $blogArticle->published_at->format('d M Y') }}</span></nav>
+  <article class="long-guide blog-content">{!! $blogHtml !!}</article>
+  @endisset
   @foreach($sections as $heading => $items)
     @if(count($items))
     <section class="section">

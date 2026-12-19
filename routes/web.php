@@ -367,3 +367,14 @@ Route::middleware(['auth', 'role:admin'])
                 Route::delete('/{servicePackage}', 'destroy')->whereNumber('servicePackage')->name('destroy');
             });
     });
+
+Route::middleware(['auth','role:admin'])->prefix('admin/blog')->name('admin.blog.')->controller(\App\Http\Controllers\Admin\BlogController::class)->group(function () {
+    Route::get('/', 'index')->name('index');
+    Route::get('/create', 'create')->name('create');
+    Route::post('/', 'store')->name('store');
+    Route::post('/import/{slug}', 'import')->where('slug','[a-z0-9-]+')->name('import');
+    Route::get('/{blog}/edit', 'edit')->whereNumber('blog')->name('edit');
+    Route::get('/{blog}/preview', 'preview')->whereNumber('blog')->name('preview');
+    Route::put('/{blog}', 'update')->whereNumber('blog')->name('update');
+    Route::patch('/{blog}/archive', 'archive')->whereNumber('blog')->name('archive');
+});
