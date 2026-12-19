@@ -14,6 +14,11 @@ class ExampleTest extends TestCase
     {
         $response = $this->get('/');
 
-        $response->assertStatus(200);
+        $response->assertStatus(200)
+            ->assertSee('Client feedback is published only after verification and permission.')
+            ->assertDontSee('title="Google"', false)
+            ->assertDontSee('Business Client')
+            ->assertSee(route('how-we-work'))
+            ->assertSee(route('contact'));
     }
 }
