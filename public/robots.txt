@@ -1,5 +1,12 @@
 User-agent: *
-Disallow: /admin/
+Disallow: /admin
 Disallow: /dashboard
+Disallow: /account
+Disallow: /portal/
 Disallow: /invoice/
+Disallow: /email/verify/
+Disallow: /instant-contact
+Disallow: /ai/chat
+Disallow: /chat
+
 Sitemap: https://patrozen.com/sitemap.xml
