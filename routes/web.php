@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\AdminAuthController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\Admin\UserManagementController;
 use App\Http\Controllers\LeadController;
@@ -81,6 +82,15 @@ Route::get('/login', [AuthController::class, 'showLogin'])
     ->name('login');
 
 Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:10,1');
+
+// Administrator-only sign-in and dashboard; public registration never grants this role.
+Route::get('/admin/login', [AdminAuthController::class, 'create'])->name('admin.login');
+Route::post('/admin/login', [AdminAuthController::class, 'store'])
+    ->middleware('throttle:admin-login')->name('admin.login.store');
+Route::middleware(['auth', 'role:admin'])->group(function () {
+    Route::redirect('/admin', '/admin/dashboard');
+    Route::get('/admin/dashboard', [DashboardController::class, 'index'])->name('admin.dashboard');
+});
 
 Route::get('/dashboard', [DashboardController::class, 'index'])
     ->middleware('auth')

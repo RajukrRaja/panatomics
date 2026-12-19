@@ -190,6 +190,7 @@
                 >
                     Create account
                 </a>
+                <p class="mt-4"><a class="font-semibold text-blue-600 hover:text-blue-700" href="{{ route('admin.login') }}">Administrator sign-in</a></p>
 
             </div>
 

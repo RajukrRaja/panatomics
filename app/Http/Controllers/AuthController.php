@@ -123,6 +123,7 @@ class AuthController extends Controller
      */
     public function logout(Request $request)
     {
+        $isAdmin = $request->user()?->role === 'admin';
         Auth::guard('web')->logout();
 
         // Invalidate the current session.
@@ -131,7 +132,7 @@ class AuthController extends Controller
         // Generate a new CSRF token.
         $request->session()->regenerateToken();
 
-        return redirect()->route('login');
+        return redirect()->route($isAdmin ? 'admin.login' : 'login');
     }
 }
 
