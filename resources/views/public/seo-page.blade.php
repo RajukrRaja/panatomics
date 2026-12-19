@@ -13,7 +13,14 @@
 <meta property="og:url" content="{{ $canonical }}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Patrozen">
+@if($heroImage)
+<meta property="og:image" content="{{ $heroImage }}">
+<meta property="og:image:alt" content="{{ $heroAlt }}">
+<meta name="twitter:image" content="{{ $heroImage }}">
+<meta name="twitter:card" content="summary_large_image">
+@else
 <meta name="twitter:card" content="summary">
+@endif
 <meta name="twitter:title" content="{{ $metaTitle }}">
 <meta name="twitter:description" content="{{ $metaDescription }}">
 @if($schema)
@@ -42,13 +49,15 @@
     @endisset
     <span aria-hidden="true">/</span><span aria-current="page">{{ $title }}</span>
   </nav>
-  <section class="intro">
-    <h1>{{ $title }}</h1>
+  <section class="intro {{ $heroImage ? 'intro-visual' : '' }}">
+    <div class="intro-copy"><h1>{{ $title }}</h1>
     <p>{{ $description }}</p>
     @if($price)<p class="price">Starting from {{ $price }}</p>@endif
     @unless($contactForm)
       <a class="button" href="{{ route('contact') }}">Discuss your requirements</a>
     @endunless
+    </div>
+    @if($heroImage)<figure class="hero-figure"><img src="{{ $heroImage }}" alt="{{ $heroAlt }}" width="1200" height="800" fetchpriority="high" decoding="async"></figure>@endif
   </section>
   @foreach($sections as $heading => $items)
     @if(count($items))
@@ -58,6 +67,46 @@
     </section>
     @endif
   @endforeach
+  @if($guide)
+  <nav class="guide-toc" aria-label="On this page">
+    <h2>On this page</h2>
+    <ul>
+    @foreach($guide['sections'] as $index => $chapter)
+      <li><a href="#guide-{{ $index }}">{{ $chapter['title'] }}</a></li>
+    @endforeach
+    </ul>
+  </nav>
+  <section class="section guide-flow">
+    <h2>How the work connects</h2>
+    <p class="guide-scenario">{{ $guide['scenario'] }}</p>
+    <ol class="process-map">
+      @foreach($guide['flow'] as $step)
+      <li>
+        <h3>{{ $step['name'] }}</h3>
+        <p>{{ ucfirst($step['action']) }}.</p>
+        <span class="flow-result">Output: {{ $step['output'] }}</span>
+      </li>
+      @endforeach
+    </ol>
+  </section>
+  <article class="long-guide" aria-label="{{ $title }} detailed guide">
+    @foreach($guide['sections'] as $index => $chapter)
+    <section class="guide-section" id="guide-{{ $index }}">
+      <h2>{{ $chapter['title'] }}</h2>
+      @foreach($chapter['paragraphs'] as $paragraph)
+        @if($chapter['title'] === 'Frequently asked questions' && str_contains($paragraph, '?'))
+          @php
+            [$question, $answer] = explode('?', $paragraph, 2);
+          @endphp
+          <details class="guide-faq"><summary>{{ $question }}?</summary><p>{{ trim($answer) }}</p></details>
+        @else
+          <p>{{ $paragraph }}</p>
+        @endif
+      @endforeach
+    </section>
+    @endforeach
+  </article>
+  @endif
   @if($contactForm)
   <section class="section">
     <h2>Request a callback</h2>

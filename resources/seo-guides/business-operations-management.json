@@ -1,0 +1,122 @@
+{
+  "group": "automation",
+  "scenario": "A growing team needs a reliable way to track requests from intake through approval, completion and reporting.",
+  "sections": [
+    {
+      "title": "When this solution is worth considering",
+      "paragraphs": [
+        "Business owners and operations managers often need to make a decision when responsibilities are unclear and important requests are lost between departments. A growing team needs a reliable way to track requests from intake through approval, completion and reporting. The important question is not whether a tool is popular or whether another company uses it. It is whether a specific improvement can remove an obstacle that matters to the people actually doing the work. A practical starting point is to identify the current journey, where it fails, and the outcome that would justify a change.",
+        "Before commissioning a business process or connected workflow, write down the intended outcome in terms that someone outside your technical or marketing team can understand. Describe who will use the solution, which task they need to complete and what a successful result looks like. Gather typical examples rather than a perfect hypothetical process. Include at least one exception, such as an incomplete request or an unavailable resource, because that often reveals requirements that a simple happy-path demonstration misses."
+      ]
+    },
+    {
+      "title": "What to prepare before starting",
+      "paragraphs": [
+        "Collect recurring processes, owners, approval requirements and current reporting. These are useful even if you have not yet selected a platform or final budget. A current example is usually more helpful than an abstract feature wishlist because it allows the team to see both the actual data and the decisions that need to be made. Do not share passwords or unnecessary personal information in the initial enquiry. Arrange appropriate access separately once the scope and authorization are confirmed.",
+        "Agree which materials you can supply and which require specialist input. An internal subject matter expert can confirm factual claims, business rules and priorities. An implementation owner can arrange access to relevant systems and coordinate testing. A decision maker should be available to confirm changes to cost or scope. Clear responsibilities reduce delays even when a project is technically straightforward."
+      ]
+    },
+    {
+      "title": "Process mapping",
+      "paragraphs": [
+        "A useful process mapping workstream starts with a specific task, not a broad promise. The proposed focus is to record triggers, decisions and handovers. The principal working result: as-is and proposed workflow. This makes it easier to discuss what is being built or changed before implementation begins. The exact extent of the work depends on the existing platform, data availability and agreed priorities; a detailed proposal should establish these boundaries before charging for additional requirements.",
+        "During planning, document the current state and identify a representative example. For process mapping, the validation step is to test each handover with process owners. Use actual authorized test data where possible and record the expected result before the change. If the example fails, distinguish a problem in the implementation from a missing business rule or an external dependency. This gives the team a concrete next action rather than an unclear instruction to make the result better."
+      ]
+    },
+    {
+      "title": "Ownership",
+      "paragraphs": [
+        "A useful ownership workstream starts with a specific task, not a broad promise. The proposed focus is to establish clear roles and escalation paths. The principal working result: responsibility matrix. This makes it easier to discuss what is being built or changed before implementation begins. The exact extent of the work depends on the existing platform, data availability and agreed priorities; a detailed proposal should establish these boundaries before charging for additional requirements.",
+        "During planning, document the current state and identify a representative example. For ownership, the validation step is to check that each exception has an owner. Use actual authorized test data where possible and record the expected result before the change. If the example fails, distinguish a problem in the implementation from a missing business rule or an external dependency. This gives the team a concrete next action rather than an unclear instruction to make the result better."
+      ]
+    },
+    {
+      "title": "Operational visibility",
+      "paragraphs": [
+        "A useful operational visibility workstream starts with a specific task, not a broad promise. The proposed focus is to select status definitions and useful measures. The principal working result: reporting requirements. This makes it easier to discuss what is being built or changed before implementation begins. The exact extent of the work depends on the existing platform, data availability and agreed priorities; a detailed proposal should establish these boundaries before charging for additional requirements.",
+        "During planning, document the current state and identify a representative example. For operational visibility, the validation step is to compare dashboard values against source records. Use actual authorized test data where possible and record the expected result before the change. If the example fails, distinguish a problem in the implementation from a missing business rule or an external dependency. This gives the team a concrete next action rather than an unclear instruction to make the result better."
+      ]
+    },
+    {
+      "title": "Rollout",
+      "paragraphs": [
+        "A useful rollout workstream starts with a specific task, not a broad promise. The proposed focus is to pilot one workflow and collect feedback. The principal working result: adoption plan. This makes it easier to discuss what is being built or changed before implementation begins. The exact extent of the work depends on the existing platform, data availability and agreed priorities; a detailed proposal should establish these boundaries before charging for additional requirements.",
+        "During planning, document the current state and identify a representative example. For rollout, the validation step is to observe whether users complete work without parallel spreadsheets. Use actual authorized test data where possible and record the expected result before the change. If the example fails, distinguish a problem in the implementation from a missing business rule or an external dependency. This gives the team a concrete next action rather than an unclear instruction to make the result better."
+      ]
+    },
+    {
+      "title": "Choosing the right approach",
+      "paragraphs": [
+        "A manual step is sometimes the correct safeguard when judgment or approval is required. Automate stable, repeatable decisions first; preserve human review for uncertain cases. In an initial consultation, compare the smallest useful intervention with a more comprehensive implementation. The smaller approach can be appropriate when the main problem is well understood and the existing system can support the improvement. A broader project may be necessary if several connected parts must change together or if the current architecture creates persistent constraints. Neither approach is automatically better; each has a different cost, timing and support implication.",
+        "For the example described earlier, identify the sequence in which the workstreams create value. Process mapping and ownership establish important decisions, while operational visibility and rollout help turn those decisions into an outcome that can be reviewed. The order is a starting point, not a fixed project schedule. Dependencies may require changing the sequence. Make sure the work still has a coherent end-to-end objective rather than four disconnected activities.",
+        "Choose an approach that your team can realistically adopt. A sophisticated solution may not be worthwhile if essential content, decisions or support are unavailable. Conversely, a very lightweight approach may need replacement if it cannot accommodate foreseeable requirements. Make these trade-offs explicit while keeping the initial scope narrow enough to test and complete."
+      ]
+    },
+    {
+      "title": "Implementation, quality and risk",
+      "paragraphs": [
+        "Hidden rules, duplicated events and unclear responsibility can cause an automation to create more work instead of removing it. To reduce this risk, agree how work will be validated before changing a live environment. Use a suitable test or staging setup when the nature of the project permits it, and identify which live changes require a recovery plan. Never assume that a successful demonstration proves every real operational scenario is covered. Establish a checklist for the specific workflows that must continue to operate after the release.",
+        "A useful acceptance checklist includes normal operation, invalid input, edge cases and a practical way to investigate errors. For instance, begin with the agreed checks for process mapping and rollout, then confirm the other workstream outputs against their approved requirements. Assign owners to unresolved items and establish whether each item is a blocker, a limitation that has been accepted or a later enhancement. The aim is a reliable and transparent decision, not a perfect-looking checklist.",
+        "When outside accounts, integrations or platforms are part of the scope, review permission boundaries and ongoing dependencies. Obtain authorized access through appropriate channels, limit access to what the work requires and arrange handover when implementation ends. Document known limitations and support responsibilities rather than implying that every future issue is included in the original agreement."
+      ]
+    },
+    {
+      "title": "Measuring whether the work is helping",
+      "paragraphs": [
+        "Useful success measures for this topic include handover time, overdue work and record completeness. Decide which measure relates most directly to the original problem and establish a baseline before work begins. Start with a real sample of repeated tasks. Measure elapsed time separately from active human effort so that waiting for an approval does not look like productive work. If a metric cannot be measured reliably, record the limitation and consider a smaller or more direct observation. Do not use a prestigious-looking number merely because it is easy to put in a report.",
+        "Review results over a period that reflects the nature of the work. Check whether the solution is actually being used and whether external changes could influence the comparison. For example, the number of requests can change because the business is busier, not because a new process is more efficient. Compare like-for-like activities whenever possible, and make it clear what was observed, what is an inference and what still needs investigation.",
+        "The first review should identify practical next steps. If acceptance tests pass but the intended business outcome has not improved, revisit assumptions about the problem, user behavior and the surrounding workflow. If the results are helpful, identify a modest next improvement that builds on the implementation instead of expanding into unrelated features. An agreed baseline and periodic review make that decision easier."
+      ]
+    },
+    {
+      "title": "Cost, timeline and scope",
+      "paragraphs": [
+        "A meaningful quotation depends on the current situation. The extent of process mapping, ownership, operational visibility and rollout can vary significantly between projects. Existing content, data quality, integrations, custom requirements, approval turnaround and external platform limitations can change the amount of work. A single estimated price without assumptions can be misleading.",
+        "Ask for written deliverables and clear acceptance criteria. Where applicable, separate implementation fees from recurring items such as hosting, third-party subscriptions, platform charges and ongoing support. Confirm whether content preparation, data migration, testing, deployment or additional revisions are included. Identify which information or approvals the customer needs to provide. A quote can then be evaluated against alternatives with a comparable scope rather than comparing headline figures alone."
+      ]
+    },
+    {
+      "title": "Handover and ongoing improvements",
+      "paragraphs": [
+        "Assign a process owner, review escalation paths and preserve the ability to pause or replay an integration. Keep credentials in appropriate secure settings and review access when responsibilities change. The point of handover is to give the responsible people enough information to operate the result without guessing. Include the location of relevant documentation, the important settings or workflows, and the approved support contact. Confirm that the agreed access arrangements work for the actual account owners.",
+        "After the first delivery stage, use the acceptance checklist and success measures to prioritize follow-up work. Start with issues that prevent users from completing important tasks. Then consider improvements that reduce effort or make the experience clearer. Avoid adding features solely because they look impressive in a demonstration. A maintained solution should remain understandable and useful as requirements evolve."
+      ]
+    },
+    {
+      "title": "Frequently asked questions",
+      "paragraphs": [
+        "Can we begin with only one improvement? Yes, where the scope permits it. A focused first stage can help clarify requirements and provide a useful result before extending the work. Discuss process mapping first if it is the main uncertainty, or choose another workstream if that better addresses the immediate problem.",
+        "Can you work with our current systems? The answer depends on authorization, supported integrations, data quality and technical constraints. During discovery, share a description of the existing tools and what must remain unchanged. The proposal should explain whether an improvement can be made in place or whether a replacement or migration needs further review.",
+        "How will the result be checked? Use the acceptance criteria established for the actual workstreams and test representative normal and exceptional scenarios. Success measures such as handover time, overdue work and record completeness help assess the impact after release. The tests establish agreed behavior; they do not guarantee a future business result.",
+        "What should we include in our enquiry? A short description of your business, the issue you want to address, the current tools and the desired outcome is enough for the first conversation. If you already have relevant examples or reports, mention that they are available. Do not include confidential customer records or credentials in the initial form."
+      ]
+    }
+  ],
+  "flow": [
+    {
+      "name": "Process mapping",
+      "action": "record triggers, decisions and handovers",
+      "output": "as-is and proposed workflow",
+      "check": "test each handover with process owners"
+    },
+    {
+      "name": "Ownership",
+      "action": "establish clear roles and escalation paths",
+      "output": "responsibility matrix",
+      "check": "check that each exception has an owner"
+    },
+    {
+      "name": "Operational visibility",
+      "action": "select status definitions and useful measures",
+      "output": "reporting requirements",
+      "check": "compare dashboard values against source records"
+    },
+    {
+      "name": "Rollout",
+      "action": "pilot one workflow and collect feedback",
+      "output": "adoption plan",
+      "check": "observe whether users complete work without parallel spreadsheets"
+    }
+  ],
+  "wordCount": 2081
+}

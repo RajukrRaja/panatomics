@@ -39,9 +39,34 @@ class PublicSeoController extends Controller
         return $catalog;
     }
 
+    private function editorialGuide(string $key): ?array
+    {
+        // Detail guides are pre-authored local JSON, not generated per request.
+        if (!preg_match('/^[a-z0-9-]+$/', $key)) {
+            return null;
+        }
+        $path = resource_path('seo-guides/' . $key . '.json');
+        if (!is_file($path)) {
+            return null;
+        }
+        return json_decode(file_get_contents($path), true, 512, JSON_THROW_ON_ERROR);
+    }
+
     private function renderPage(string $title, string $description, string $canonical, array $options = [])
     {
+        $guide = $options['guide'] ?? null;
+        $group = $guide['group'] ?? ($options['imageGroup'] ?? null);
+        $imageDescriptions = [
+            'development' => 'A software development workspace with laptops and application interfaces',
+            'automation' => 'Two professionals reviewing a digital business workflow and process notes',
+            'commerce' => 'An ecommerce workspace showing an online product catalogue and packaged goods',
+            'marketing' => 'A marketing analyst reviewing search performance and campaign planning notes',
+        ];
+        $heroImage = isset($imageDescriptions[$group]) ? asset('images/seo/' . $group . '.webp') : null;
         return view('public.seo-page', array_merge([
+            'guide' => $guide,
+            'heroImage' => $heroImage,
+            'heroAlt' => $imageDescriptions[$group] ?? '',
             'title' => $title,
             'description' => $description,
             'canonical' => $canonical,
@@ -69,6 +94,7 @@ class PublicSeoController extends Controller
     public function services()
     {
         return $this->renderPage('Services & Solutions', 'Explore web development, ecommerce, business automation and digital marketing services for your business.', route('services.index'), [
+            'imageGroup' => 'development',
             'links' => $this->links($this->catalog(), 'services.show'),
         ]);
     }
@@ -82,6 +108,8 @@ class PublicSeoController extends Controller
         $canonical = route('services.show', $slug);
         $group = config('patrozen-seo.groups.' . $entry['group']);
         return $this->renderPage($entry['title'], $entry['description'], $canonical, [
+            'guide' => array_key_exists($slug, config('patrozen-seo.services')) ? $this->editorialGuide($slug) : null,
+            'imageGroup' => $entry['group'],
             'metaTitle' => ($entry['meta_title'] ?? null) ?: ($entry['title'] . ' | Patrozen'),
             'metaDescription' => ($entry['meta_description'] ?? null) ?: Str::limit($entry['description'], 155, ''),
             'noindex' => $entry['noindex'] ?? false,
@@ -113,6 +141,7 @@ class PublicSeoController extends Controller
     public function categories()
     {
         return $this->renderPage('Service Categories', 'Explore services by area of expertise and find the right fit for your project.', route('service-categories.index'), [
+            'imageGroup' => 'automation',
             'links' => $this->links($this->categoryCatalog(), 'service-categories.show'),
         ]);
     }
@@ -123,6 +152,7 @@ class PublicSeoController extends Controller
         abort_unless(isset($groups[$slug]), 404);
         $entries = array_filter($this->catalog(), fn ($item) => $item['group'] === $slug || ($item['category'] ?? null) === $slug);
         return $this->renderPage($groups[$slug][0], $groups[$slug][1], route('service-categories.show', $slug), [
+            'guide' => $this->editorialGuide($slug),
             'links' => $this->links($entries, 'services.show'),
             'noindex' => empty($entries),
             'parent' => ['title' => 'Service categories', 'url' => route('service-categories.index')],
@@ -132,6 +162,7 @@ class PublicSeoController extends Controller
     public function industries()
     {
         return $this->renderPage('Industry Solutions', 'Explore practical digital solutions for different business environments.', route('industries.index'), [
+            'imageGroup' => 'commerce',
             'links' => $this->links(config('patrozen-seo.industries'), 'industries.show'),
         ]);
     }
@@ -142,6 +173,7 @@ class PublicSeoController extends Controller
         abort_unless($entry, 404);
         $services = array_intersect_key($this->catalog(), array_flip(array_slice($entry, 2)));
         return $this->renderPage($entry[0], $entry[1], route('industries.show', $slug), [
+            'guide' => $this->editorialGuide($slug),
             'links' => $this->links($services, 'services.show'),
             'parent' => ['title' => 'Industries', 'url' => route('industries.index')],
         ]);
@@ -150,6 +182,7 @@ class PublicSeoController extends Controller
     public function blog()
     {
         return $this->renderPage('Blog & Resources', 'Practical guides for better workflows, website launches and organic search visibility.', route('blog.index'), [
+            'imageGroup' => 'marketing',
             'links' => $this->links(config('patrozen-seo.blogs'), 'blog.show'),
         ]);
     }
@@ -159,6 +192,7 @@ class PublicSeoController extends Controller
         $entry = config('patrozen-seo.blogs')[$slug] ?? null;
         abort_unless($entry, 404);
         return $this->renderPage($entry[0], $entry[1], route('blog.show', $slug), [
+            'guide' => $this->editorialGuide($slug),
             'sections' => ['Practical steps' => explode('|', $entry[2])],
             'parent' => ['title' => 'Blog', 'url' => route('blog.index')],
         ]);
@@ -196,6 +230,7 @@ class PublicSeoController extends Controller
             'sections' => ['' => explode('|', $entry[2])],
             'noindex' => in_array($slug, self::NOINDEX, true),
             'contactForm' => $slug === 'contact',
+            'imageGroup' => in_array($slug, self::NOINDEX, true) ? null : 'development',
         ];
         if ($slug === 'pricing') {
             $options['links'] = $this->links($this->catalog(), 'services.show');

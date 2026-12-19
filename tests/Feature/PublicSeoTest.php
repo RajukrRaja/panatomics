@@ -48,4 +48,24 @@ class PublicSeoTest extends TestCase
         $this->get('/service-categories/marketing')->assertOk();
         $this->get('/sitemap')->assertOk();
     }
+    public function test_long_form_guides_have_at_least_two_thousand_words_and_a_local_hero(): void
+    {
+        $sets = [
+            'services' => 'services',
+            'groups' => 'service-categories',
+            'industries' => 'industries',
+            'blogs' => 'blog',
+        ];
+
+        foreach ($sets as $configKey => $prefix) {
+            foreach (array_keys(config('patrozen-seo.' . $configKey)) as $slug) {
+                $guide = json_decode(file_get_contents(resource_path("seo-guides/{$slug}.json")), true, 512, JSON_THROW_ON_ERROR);
+                $paragraphs = collect($guide['sections'])->flatMap(fn ($section) => array_merge([$section['title']], $section['paragraphs']))->implode(' ');
+                $this->assertGreaterThanOrEqual(2000, count(preg_split('/\\s+/', trim($paragraphs))));
+                $this->assertFileExists(public_path('images/seo/' . $guide['group'] . '.webp'));
+                $this->get("/{$prefix}/{$slug}")->assertOk()->assertSee('How the work connects')->assertSee('Frequently asked questions')->assertSee('images/seo/' . $guide['group'] . '.webp');
+            }
+        }
+    }
+
 }
