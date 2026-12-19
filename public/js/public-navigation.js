@@ -11,7 +11,8 @@
   const hover = window.matchMedia('(hover: hover) and (pointer: fine)');
   const timers = new Map();
   const clear = group => { clearTimeout(timers.get(group)); timers.delete(group); };
-  const update = group => group.querySelector('summary')?.setAttribute('aria-expanded', String(group.open));
+  const warmImages = group => group.querySelectorAll('img[loading="lazy"]').forEach(img => { img.loading = 'eager'; });
+  const update = group => { group.querySelector('summary')?.setAttribute('aria-expanded', String(group.open)); if(group.open) warmImages(group); };
   const closeGroups = except => groups.forEach(group => { if (group !== except) { clear(group); group.open = false; update(group); } });
   const setMobile = open => {
     nav.classList.toggle('is-open', open);
@@ -30,6 +31,7 @@
     group.addEventListener('pointerenter', event => {
       if (!desktop.matches || !hover.matches || event.pointerType !== 'mouse') return;
       clear(group);
+      warmImages(group);
       if (group.open) return;
       timers.set(group, setTimeout(() => {
         if (!desktop.matches || !group.matches(':hover')) return;
@@ -54,7 +56,8 @@
         update(group);
       }
     });
-    group.querySelector('summary')?.addEventListener('click', () => clear(group));
+    group.querySelector('summary')?.addEventListener('focus', () => warmImages(group));
+    group.querySelector('summary')?.addEventListener('click', () => { clear(group); warmImages(group); });
   });
   nav.querySelectorAll('a[href]').forEach(link => link.addEventListener('click', () => setMobile(false)));
   document.addEventListener('pointerdown', event => {

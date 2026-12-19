@@ -62,7 +62,8 @@ if(adsId && adsId!==analyticsId)gtag('config',adsId);
 </script>
 @endif
 <link rel="stylesheet" href="{{ asset('vendor/aos/aos.css') }}?v=2.3.4">
-<link rel="stylesheet" href="{{ asset('css/agency-public.css') }}?v=20261219-7"></head>
+<link rel="stylesheet" href="{{ asset('css/agency-public.css') }}?v=20261219-8">
+<link rel="stylesheet" href="{{ asset('css/patrozen-navigation.css') }}?v=1"></head>
 <body class="patrozen-public pz-home">
 <a class="skip-link" href="#main">Skip to content</a>
 @include('public.partials.navigation')
@@ -263,7 +264,7 @@ if(adsId && adsId!==analyticsId)gtag('config',adsId);
   <form id="panChatForm"><label class="sr-only" for="panChatInput">Your message</label><textarea id="panChatInput" rows="2" maxlength="4000" required placeholder="Type your message…"></textarea><button class="btn btn-primary" type="submit" id="panChatSend">Send</button></form>
   <small class="chat-disclaimer">AI may make mistakes. Please don't share sensitive information.</small>
 </section>
-<script defer src="{{ asset('js/public-navigation.js') }}?v=1"></script>
+<script defer src="{{ asset('js/public-navigation.js') }}?v=2"></script>
 <script defer src="{{ asset('js/homepage.js') }}?v=2"></script>
 <script defer src="{{ asset('js/lead-form.js') }}?v=2"></script>
 <script defer src="{{ asset('vendor/aos/aos.js') }}?v=2.3.4"></script>

@@ -37,7 +37,8 @@ $breadcrumbItems[] = ['@type'=>'ListItem','position'=>count($breadcrumbItems)+1,
 <link rel="stylesheet" href="{{ asset('css/public-seo.css') }}">
 <link rel="stylesheet" href="{{ asset('css/site-resilience.css') }}?v=2"><script defer src="{{ asset('js/site-resilience.js') }}?v=2"></script>
 <link rel="stylesheet" href="{{ asset('css/blog.css') }}?v=1">
-<link rel="stylesheet" href="{{ asset('css/agency-public.css') }}?v=20261219-7">
+<link rel="stylesheet" href="{{ asset('css/agency-public.css') }}?v=20261219-8">
+<link rel="stylesheet" href="{{ asset('css/patrozen-navigation.css') }}?v=1">
 </head>
 <body class="patrozen-public pz-page{{ request()->routeIs('services.show') ? ' pz-service-detail' : '' }}">
 <a class="pz-nav-skip" href="#main">Skip to content</a>
@@ -185,7 +186,7 @@ $breadcrumbItems[] = ['@type'=>'ListItem','position'=>count($breadcrumbItems)+1,
   <div><a class="brand" href="{{ route('home') }}"><img src="{{ asset('images/patrozen-logo-light.svg') }}" alt="Patrozen" width="140" height="42"></a><p>Technology for ambitious businesses.</p><span>© {{ now()->year }} Patrozen</span></div>
   <nav aria-label="Footer"><a href="{{ route('portfolio') }}">Portfolio</a><a href="{{ route('blog.index') }}">Blog</a><a href="{{ route('about') }}">About</a><a href="{{ route('services.index') }}">Services</a><a href="{{ route('pricing') }}">Pricing</a><a href="{{ route('faq') }}">FAQs</a><a href="{{ route('contact') }}">Contact</a><a href="{{ route('sitemap') }}">Sitemap</a><a href="{{ route('privacy') }}">Privacy</a><a href="{{ route('terms') }}">Terms</a><a href="{{ route('cookies') }}">Cookies</a><a href="{{ route('refund') }}">Refunds</a><a href="{{ route('delivery') }}">Delivery</a><a href="{{ route('payment') }}">Payments</a></nav>
 </footer>
-<script defer src="{{ asset('js/public-navigation.js') }}?v=1"></script>
+<script defer src="{{ asset('js/public-navigation.js') }}?v=2"></script>
 <script defer src="{{ asset('js/agency-public.js') }}?v=20261219-4"></script>
 </body>
 </html>

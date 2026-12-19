@@ -63,12 +63,12 @@
                     <summary aria-controls="pz-nav-{{ $navKey }}">{{ $navEntry['label'] }} <span class="pz-nav-chevron" aria-hidden="true"></span></summary>
                     <div class="pz-mega" id="pz-nav-{{ $navKey }}">
                         <div class="pz-mega-header"><div><h2>{{ $navEntry['heading'] }}</h2><p>{{ $navEntry['intro'] }}</p></div><a class="pz-mega-all" href="{{ route($navEntry['route']) }}">Explore {{ strtolower($navEntry['label']) }} <span aria-hidden="true">↗</span></a></div>
-                        <div class="pz-mega-columns" style="--pz-nav-columns:{{ count($navEntry['groups']) }}">
+                        <div class="pz-mega-columns pz-mega-columns-{{ count($navEntry['groups']) }}">
                             @foreach($navEntry['groups'] as $navGroup)
                                 <section class="pz-mega-category">
                                     <a class="pz-mega-category-link" href="{{ route($navGroup['route'], isset($navGroup['param']) ? [$navGroup['param']] : []) }}">
-                                        <img src="{{ asset('images/agency/'.$navGroup['image'].'.webp') }}" alt="" width="900" height="600" loading="lazy" decoding="async">
-                                        <span>{{ $navGroup['title'] }} <span aria-hidden="true">↗</span></span>
+                                        <img src="{{ asset('images/agency/'.$navGroup['image'].'.webp') }}" alt="" width="900" height="600" loading="{{ $navKey === 'services' ? 'eager' : 'lazy' }}" fetchpriority="low" decoding="async">
+                                        <span class="pz-mega-category-title">{{ $navGroup['title'] }} <span aria-hidden="true">↗</span></span>
                                     </a>
                                     <ul>
                                         @foreach($navGroup['links'] as $navItem)
