@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="csrf-token" content="{{ csrf_token() }}">
 <meta name="theme-color" content="#080912">
-<title>Patrozen | Website, App Development, Automation &amp; Digital Marketing</title>
-<meta name="description" content="Patrozen builds business websites, mobile apps, Shopify and WordPress stores, Laravel software, CRM, workflow automation, AI integrations and SEO solutions. Discuss your next project.">
+<title>Patrozen | Web Development, Apps, SEO &amp; Automation</title>
+<meta name="description" content="Patrozen offers website development, mobile apps, Shopify, WordPress, Laravel software, CRM, AI automation and SEO services. Plan your project and get a quote.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="{{ route('home') }}">
 <link rel="icon" type="image/svg+xml" href="{{ asset('images/patrozen-logo-light.svg') }}">
@@ -23,6 +23,7 @@
 <script type="application/ld+json">
 {!! json_encode(['@context' => 'https://schema.org', '@type' => 'Organization', 'name' => 'Patrozen', 'url' => route('home'), 'logo' => asset('images/patrozen-logo-light.svg'), 'description' => 'Website and software development, ecommerce, CRM, workflow automation, AI integrations and digital marketing services.'], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_SLASHES) !!}
 </script>
+<script type="application/ld+json">{!! json_encode(['@context'=>'https://schema.org','@type'=>'WebSite','name'=>'Patrozen','url'=>route('home')], JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_UNESCAPED_SLASHES) !!}</script>
 <link rel="stylesheet" href="{{ asset('css/homepage.css') }}?v=3">
 @php
     $googleAnalyticsId = trim((string) config('services.google_analytics.measurement_id'));
@@ -43,6 +44,10 @@
         ['How much will my project cost?', 'Costs depend on the deliverables, integrations, content, deployment and support you need. Available published plans are shown on this page; we confirm the final scope and quote in writing before starting.'],
         ['Can you improve an existing website or system?', 'Yes. We can review your current website or business workflow, identify issues and recommend focused changes rather than replacing everything.'],
         ['How does a new project start?', 'Share what you want to achieve and any existing tools or constraints. We discuss requirements, agree a scope and delivery plan, then build, test and hand over the work.'],
+        ['Which platform should I choose for an online store?', 'Shopify can suit a managed storefront, while WordPress or a custom application may suit specialized requirements. We review your catalog, checkout and integrations before recommending a platform.'],
+        ['Do you provide custom Laravel and CRM development?', 'We can discuss Laravel applications, role-based portals, CRM workflows, API integrations and data migration requirements as part of a custom software scope.'],
+        ['What is included in technical SEO?', 'The scope can include crawl and indexing review, page titles, canonical links, XML sitemap checks, redirects and page experience. No specific search ranking is guaranteed.'],
+        ['Can you integrate AI and automation into existing systems?', 'We review the use case, authorized data, integration options and human review requirements before selecting the right approach.'],
     ];
 @endphp
 @if($googleTagId !== '')
@@ -56,7 +61,7 @@ if(analyticsId)gtag('config',analyticsId);
 if(adsId && adsId!==analyticsId)gtag('config',adsId);
 </script>
 @endif
-<link rel="stylesheet" href="{{ asset('css/agency-public.css') }}?v=20261219-3"></head>
+<link rel="stylesheet" href="{{ asset('css/agency-public.css') }}?v=20261219-4"></head>
 <body class="patrozen-public pz-home">
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="home-header" id="patrozen-navigation">
@@ -104,6 +109,7 @@ if(adsId && adsId!==analyticsId)gtag('config',adsId);
     </div>
   </div>
 </header>
+<aside class="pz-announcement" aria-label="Project announcement"><div class="shell"><span><strong>Planning a website or app?</strong> Build a project brief and explore published starting prices.</span><a href="#project-planner">Try the project planner</a></div></aside>
 <main id="main">
   <section class="pz-hero pz-motion-scene" id="top"><canvas class="pz-motion-canvas" data-pz-canvas aria-hidden="true"></canvas>
  <div class="shell pz-hero-grid">
@@ -118,12 +124,14 @@ if(adsId && adsId!==analyticsId)gtag('config',adsId);
     <a href="{{ route('services.show','workflow-automation') }}">Automation &amp; AI</a>
     <a href="{{ route('services.show','seo-services') }}">SEO &amp; marketing</a>
   </div></div>
+  <div class="pz-service-marquee pz-marquee" data-pz-marquee aria-label="Service specialties"><div class="pz-marquee-track">@for($repeat=0;$repeat<2;$repeat++)<div class="pz-marquee-group" @if($repeat) aria-hidden="true" @endif>@foreach(['Website development','Mobile application development','Shopify','WordPress','Laravel','CRM software','AI integration','Technical SEO','Digital marketing'] as $term)<span>{{ $term }}</span>@endforeach</div>@endfor</div></div>
 
   <section class="shell pz-discovery" id="solution-finder">
  <div class="pz-center"><h2>Explore <em>our development services</em></h2><p>Choose a capability to discover the right solution.</p></div>
  <div class="pz-filter" data-pz-filter="solution-panels" hidden aria-label="Development service categories">@foreach($offerings as $offering)<button type="button" data-value="{{ $offering['image'] }}" aria-pressed="false"><span aria-hidden="true">{{ ['development'=>'⌘','commerce'=>'◈','automation'=>'✦','marketing'=>'↗'][$offering['image']] }}</span>{{ ['development'=>'Web & apps','commerce'=>'Ecommerce','automation'=>'Automation & AI','marketing'=>'Digital marketing'][$offering['image']] }}</button>@endforeach</div>
  <div id="solution-panels">@foreach($offerings as $offering)<article class="pz-service-panel" data-pz-category="{{ $offering['image'] }}"><div><h3>{{ $offering['name'] }}</h3><p>{{ $offering['description'] }}</p><a class="text-link" href="{{ route('service-categories.show',$offering['image']) }}">Explore category</a></div><div class="pz-choices">@foreach($offering['links'] as $slug=>$label)<a href="{{ route('services.show',$slug) }}">{{ $label }} <span aria-hidden="true">↗</span></a>@endforeach</div></article>@endforeach</div>
  </section>
+ @include('public.partials.home-expansion',['expansionPart'=>'discover'])
  <section class="pz-quote" id="project-quote"><div class="shell pz-quote-grid">
  <div><p class="pz-kicker">Start a conversation</p><h2>Tell us what your business needs.</h2><p>Share a brief and receive a proposal based on your requirements, not a one-size-fits-all package.</p><div class="pz-quote-benefits"><div><strong>Website &amp; app projects</strong><p>New builds, redesigns and integrations.</p></div><div><strong>Automation &amp; AI</strong><p>Reduce repetitive work and connect your systems.</p></div><div><strong>Ecommerce</strong><p>Launch or improve your online store.</p></div><div><strong>Search &amp; marketing</strong><p>Improve discovery and digital engagement.</p></div></div><a class="text-link" href="{{ route('how-we-work') }}">See our delivery process</a></div>
  @include('public.partials.project-enquiry', ['quoteTitle'=>'Get your project quotation'])
@@ -157,7 +165,8 @@ if(adsId && adsId!==analyticsId)gtag('config',adsId);
     <div class="pz-section-action"><a class="btn btn-outline" href="{{ route('services.index') }}">View every service</a></div>
   </section>
 
-  <section class="pz-feature pz-motion-scene" id="solution-showcase"><canvas class="pz-motion-canvas" data-pz-canvas aria-hidden="true"></canvas><div class="shell">
+  @include('public.partials.home-expansion',['expansionPart'=>'build'])
+ <section class="pz-feature pz-motion-scene" id="solution-showcase"><canvas class="pz-motion-canvas" data-pz-canvas aria-hidden="true"></canvas><div class="shell">
  <div class="pz-center"><h2>See what <em>we can build together</em></h2><p>Explore three solution paths based on your business needs.</p></div>
  <div class="pz-showcase-nav pz-filter" data-pz-filter="showcase-panels" hidden aria-label="Explore project types">
  <button type="button" data-value="commerce" aria-pressed="false">Commerce experiences</button><button type="button" data-value="automation" aria-pressed="false">Connected workflows</button><button type="button" data-value="development" aria-pressed="false">Custom applications</button>
@@ -191,7 +200,8 @@ if(adsId && adsId!==analyticsId)gtag('config',adsId);
     </div>
   </section>
 
-  <section class="section pricing" id="pricing"><div class="shell">
+  @include('public.partials.home-expansion',['expansionPart'=>'growth'])
+ <section class="section pricing" id="pricing"><div class="shell">
     <div class="section-heading"><div><p class="eyebrow">Pricing &amp; plans</p><h2>Clear scope.<br>Transparent pricing.</h2></div><div><p>Choose an available plan or ask us to prepare a quote that fits your actual requirements.</p><a class="text-link" href="{{ route('pricing') }}">Pricing information <span aria-hidden="true">↗</span></a></div></div>
     @if($servicesWithPricing->isNotEmpty())
     <div class="pricing-list">
@@ -234,7 +244,8 @@ if(adsId && adsId!==analyticsId)gtag('config',adsId);
     @endif
   </div></section>
 
-  <section class="section shell" id="insights">
+  @include('public.partials.home-expansion',['expansionPart'=>'launch'])
+ <section class="section shell" id="insights">
     <div class="section-heading"><div><p class="eyebrow">Insights</p><h2>Ideas you can<br>put to work.</h2></div><a class="text-link" href="{{ route('blog.index') }}">Read all articles <span aria-hidden="true">↗</span></a></div>
     <div class="insights-grid">
       @foreach([['website-launch-checklist','development','Development','A practical website launch checklist'],['map-your-workflow','automation','Automation','How to map your business workflow'],['seo-audit-priorities','marketing','SEO','What to prioritize in an SEO audit']] as $article)
@@ -291,6 +302,6 @@ if(adsId && adsId!==analyticsId)gtag('config',adsId);
 </section>
 <script defer src="{{ asset('js/homepage.js') }}?v=1"></script>
 <script defer src="{{ asset('js/lead-form.js') }}?v=2"></script>
-<script defer src="{{ asset('js/agency-public.js') }}?v=20261219-3"></script>
+<script defer src="{{ asset('js/agency-public.js') }}?v=20261219-4"></script>
 </body>
 </html>
