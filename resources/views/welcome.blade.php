@@ -1633,7 +1633,7 @@ main{background:var(--bg)}
             <a href="{{ url('/') }}" aria-current="page">Home</a>
             <details class="ptz-dropdown"><summary>Services <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="ptz-dropdown-panel"><div class="ptz-mega-intro"><span class="ptz-eyebrow">BUILD. LAUNCH. SCALE.</span><strong class="ptz-mega-title">Technology that moves your business forward.</strong><p>Explore our development capabilities and compare plans.</p><a class="ptz-mega-cta" href="#services">Compare all services <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11"/></svg></a></div><div class="ptz-mega-grid"><a class="ptz-mega-card" href="#services"><span class="ptz-mega-icon"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-2-15-4 18"/></svg></span><span><strong>Website development</strong><small>Explore website development plans</small></span></a><a class="ptz-mega-card" href="#services"><span class="ptz-mega-icon"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 18h4"/></svg></span><span><strong>Mobile app development</strong><small>Explore mobile application plans</small></span></a><a class="ptz-mega-card" href="#services"><span class="ptz-mega-icon"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h18l-1 13H4L3 8Zm5 0V6a4 4 0 0 1 8 0v2"/></svg></span><span><strong>Shopify &amp; e-commerce</strong><small>Explore online store development plans</small></span></a><a class="ptz-mega-card" href="#contact"><span class="ptz-mega-icon"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11a8 8 0 0 1-8 8H6l-3 3v-8a9 9 0 1 1 18-3Z"/></svg></span><span><strong>Custom project enquiry</strong><small>Discuss your specific requirements</small></span></a></div></div></details>
 <details class="ptz-dropdown"><summary>Solutions <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="ptz-dropdown-panel"><div class="ptz-mega-intro"><span class="ptz-eyebrow">SMARTER BUSINESS</span><strong class="ptz-mega-title">Connect your work. Accelerate growth.</strong><p>Explore ways to simplify business operations and collaborate better.</p><a class="ptz-mega-cta" href="#contact">Discuss your requirements <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11"/></svg></a></div><div class="ptz-mega-grid"><a class="ptz-mega-card" href="#client-relationships"><span class="ptz-mega-icon"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="7" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2M16 4a3 3 0 0 1 0 6m5 10v-2a5 5 0 0 0-3-4"/></svg></span><span><strong>Client relationships</strong><small>Manage leads and client conversations</small></span></a><a class="ptz-mega-card" href="#operations"><span class="ptz-mega-icon"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></span><span><strong>Business operations</strong><small>Coordinate work and automate processes</small></span></a><a class="ptz-mega-card" href="#roles"><span class="ptz-mega-icon"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5m-18 5 9 5 9-5"/></svg></span><span><strong>Team management</strong><small>Clear responsibilities and collaboration</small></span></a><a class="ptz-mega-card" href="#outcomes"><span class="ptz-mega-icon"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18M7 15l5-5 4 3 5-7"/></svg></span><span><strong>Performance &amp; growth</strong><small>Track meaningful business outcomes</small></span></a></div></div></details>
-<details class="ptz-dropdown"><summary>Company <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="ptz-dropdown-panel"><div class="ptz-mega-intro"><span class="ptz-eyebrow">MEET PATROZEN</span><strong class="ptz-mega-title">Technology with a purpose.</strong><p>Discover our approach, resources and the way we work.</p><a class="ptz-mega-cta" href="#contact">Get in touch <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11"/></svg></a></div><div class="ptz-mega-grid"><a class="ptz-mega-card" href="#manifesto"><span class="ptz-mega-icon"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5m-18 5 9 5 9-5"/></svg></span><span><strong>About our approach</strong><small>What drives our work</small></span></a><a class="ptz-mega-card" href="#testimonials"><span class="ptz-mega-icon"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="7" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2M16 4a3 3 0 0 1 0 6m5 10v-2a5 5 0 0 0-3-4"/></svg></span><span><strong>Client experiences</strong><small>Trust and partnerships</small></span></a><a class="ptz-mega-card" href="#resources"><span class="ptz-mega-icon"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v16M3 4h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5v15h-5a4 4 0 0 0-4 2 4 4 0 0 0-4-2H3V4Z"/></svg></span><span><strong>Resources</strong><small>Ideas for better business workflows</small></span></a><a class="ptz-mega-card" href="#questions"><span class="ptz-mega-icon"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11a8 8 0 0 1-8 8H6l-3 3v-8a9 9 0 1 1 18-3Z"/></svg></span><span><strong>FAQs</strong><small>Answers to common questions</small></span></a></div></div></details>
+<details class="ptz-dropdown"><summary>Company <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div class="ptz-dropdown-panel"><div class="ptz-mega-intro"><span class="ptz-eyebrow">MEET PATROZEN</span><strong class="ptz-mega-title">Technology with a purpose.</strong><p>Discover our approach, resources and the way we work.</p><a class="ptz-mega-cta" href="#contact">Get in touch <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11"/></svg></a></div><div class="ptz-mega-grid"><a class="ptz-mega-card" href="#manifesto"><span class="ptz-mega-icon"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5m-18 5 9 5 9-5"/></svg></span><span><strong>About our approach</strong><small>What drives our work</small></span></a><a class="ptz-mega-card" href="#testimonials"><span class="ptz-mega-icon"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="7" r="3"/><path d="M3 20v-2a6 6 0 0 1 12 0v2M16 4a3 3 0 0 1 0 6m5 10v-2a5 5 0 0 0-3-4"/></svg></span><span><strong>Project experience</strong><small>Trust and partnerships</small></span></a><a class="ptz-mega-card" href="#resources"><span class="ptz-mega-icon"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v16M3 4h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5v15h-5a4 4 0 0 0-4 2 4 4 0 0 0-4-2H3V4Z"/></svg></span><span><strong>Resources</strong><small>Ideas for better business workflows</small></span></a><a class="ptz-mega-card" href="#questions"><span class="ptz-mega-icon"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11a8 8 0 0 1-8 8H6l-3 3v-8a9 9 0 1 1 18-3Z"/></svg></span><span><strong>FAQs</strong><small>Answers to common questions</small></span></a></div></div></details>
             <a href="#contact">Contact</a>
             <div class="ptz-mobile-actions">
                 @auth
@@ -2635,45 +2635,7 @@ html{scroll-padding-top:112px}
 </style>
 
 
-@php
-$testimonials = [
-    [
-        'initials' => 'BC',
-        'name' => 'Business Client',
-        'location' => 'New Delhi, India',
-        'service' => 'Website Design & Development',
-        'review' => 'Thank you to the Patrozen team for helping us shape a more professional digital presence. We wanted a website that communicated our services clearly, looked modern on every device and made it easier for visitors to understand our business. The team focused on the overall experience, including layout, navigation, responsive design and content structure. We especially appreciate the attention given to the small details that make a website feel consistent and easy to use. Having a digital solution planned around our business goals makes the entire experience much more valuable.'
-    ],
-    [
-        'initials' => 'ST',
-        'name' => 'Startup Client',
-        'location' => 'Gurugram, Haryana, India',
-        'service' => 'Custom Software Development',
-        'review' => 'We are thankful to Patrozen for taking a thoughtful approach to our software requirements. Our idea needed more than a basic website; it required a solution that could support our workflows and adapt as the business grows. Discussing the functionality, user journey, technical structure and future improvements helped us understand how the different pieces fit together. We appreciate the emphasis on building something practical and maintainable instead of adding unnecessary complexity. Thank you for helping us think through our digital requirements and turn a broad idea into a more structured development plan.'
-    ],
-    [
-        'initials' => 'PT',
-        'name' => 'Product Team',
-        'location' => 'Noida, Uttar Pradesh, India',
-        'service' => 'UI/UX & Product Design',
-        'review' => 'Thank you, Patrozen, for keeping the user experience at the centre of the design process. We wanted an interface that felt intuitive, with clearer navigation, consistent components and a smoother journey between important actions. The focus was not only on making screens look attractive but also on making the product easier to understand and use. This kind of structured thinking is valuable when a product has multiple features and different user needs. We appreciate the attention to usability, visual consistency and the importance of creating a design system that can support future improvements.'
-    ],
-    [
-        'initials' => 'OP',
-        'name' => 'Operations Client',
-        'location' => 'Bengaluru, Karnataka, India',
-        'service' => 'CRM & Business Automation',
-        'review' => 'We appreciate the practical approach Patrozen brings to business technology. When teams manage customer information, internal tasks and follow-ups across different tools, it can become difficult to maintain visibility and consistency. A well-planned digital workflow can help organize information, clarify responsibilities and reduce repetitive manual work. We are thankful for the attention given to understanding the business process before considering possible solutions. From dashboards and integrations to role-based access and automation, the important thing is creating systems that are useful for the people working with them every day.'
-    ],
-    [
-        'initials' => 'GT',
-        'name' => 'Growth Client',
-        'location' => 'Mumbai, Maharashtra, India',
-        'service' => 'Digital Strategy & Development',
-        'review' => 'Thank you to Patrozen for taking a long-term view of digital projects. A website or application needs to remain useful as customer expectations change and a business introduces new services, integrations and features. Thinking about performance, maintainability, future enhancements and the overall user experience from the beginning can make those changes easier to plan. We value the connection between design, technology and business objectives. A strong digital foundation is not just about launching a product; it is also about making informed decisions about what to improve next and how the solution can continue to support the business.'
-    ],
-];
-@endphp
+
 
 
 
@@ -5287,152 +5249,17 @@ html[data-theme="dark"] .pan-cs-bottom-cta,
 
 <section class="section panatomics-testimonials" id="testimonials">
     <div class="container">
-
         <div class="pt-heading">
             <div class="pt-heading-main">
-                <span class="pt-eyebrow">
-                    <span class="pt-eyebrow-line"></span>
-                    CLIENT EXPERIENCES
-                </span>
-
-                <h2 class="pt-title"
-                    data-aos="zoom-out-up"
-                    data-aos-duration="700"
-                    data-aos-easing="ease-out-cubic">
-                    Good work builds trust.<br>
-                    <span>Great partnerships build growth.</span>
-                </h2>
+                <span class="pt-eyebrow"><span class="pt-eyebrow-line"></span>PROJECT EXPERIENCE</span>
+                <h2 class="pt-title">Good work builds trust.<br><span>See how we approach your project.</span></h2>
             </div>
-
-            <p class="pt-intro"
-               data-aos="zoom-out-down"
-               data-aos-duration="700"
-               data-aos-easing="ease-out-cubic">
-                At Patrozen, we bring strategy, design and technology together
-                to help businesses create better digital experiences, improve
-                workflows and build solutions around their goals.
-            </p>
+            <p class="pt-intro">Client feedback is published only after verification and permission. During discovery, ask about relevant experience, implementation choices and references that can be shared.</p>
         </div>
-
-        <div class="pt-grid">
-            @foreach (array_slice($testimonials, 0, 2, true) as $index => $testimonial)
-                <article class="pt-card"
-                         data-aos="fade-up"
-                         data-aos-delay="{{ ($index % 3) * 100 }}"
-                         data-aos-duration="700"
-                         data-aos-once="true">
-
-                    <div class="pt-card-top">
-                        <span class="pt-quote" aria-hidden="true">“</span>
-                        <span class="pt-number">
-                            {{ str_pad($index + 1, 2, '0', STR_PAD_LEFT) }}
-                        </span>
-                    </div>
-
-                    <span class="pt-service">
-                        {{ $testimonial['service'] }}
-                    </span>
-
-                    <p class="pt-review">
-                        {{ $testimonial['review'] }}
-                    </p>
-
-                    <div class="pt-author">
-                        <div class="pt-avatar">
-                            {{ $testimonial['initials'] }}
-                        </div>
-
-                        <div class="pt-author-info">
-                            <h3>{{ $testimonial['name'] }}</h3>
-
-                            <p class="pt-location">
-                                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                                    <path d="M20 10C20 15 12 22 12 22S4 15 4 10A8 8 0 1 1 20 10Z"
-                                          stroke="currentColor"
-                                          stroke-width="1.8"/>
-                                    <circle cx="12" cy="10" r="2.5"
-                                            stroke="currentColor"
-                                            stroke-width="1.8"/>
-                                </svg>
-                                {{ $testimonial['location'] }}
-                            </p>
-                        </div>
-
-                        <span class="pt-google-icon" title="Google">
-                            <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                                <path fill="#4285F4" d="M43.6 24.5c0-1.4-.1-2.8-.4-4.1H24v7.8h11a9.4 9.4 0 0 1-4.1 6.2l6.6 5.1c3.9-3.6 6.1-8.8 6.1-15Z"/>
-                                <path fill="#34A853" d="M24 44c5.5 0 10.1-1.8 13.5-4.9l-6.6-5.1c-1.8 1.2-4.1 1.9-6.9 1.9-5.3 0-9.8-3.6-11.4-8.4l-6.8 5.2A20.4 20.4 0 0 0 24 44Z"/>
-                                <path fill="#FBBC05" d="M12.6 27.5a12 12 0 0 1 0-7.1l-6.8-5.2a20.1 20.1 0 0 0 0 17.5l6.8-5.2Z"/>
-                                <path fill="#EA4335" d="M24 12c3 0 5.7 1 7.8 3.1l5.8-5.8C34.1 6 29.5 4 24 4A20.4 20.4 0 0 0 5.8 15.2l6.8 5.2C14.2 15.6 18.7 12 24 12Z"/>
-                            </svg>
-                        </span>
-                    </div>
-                </article>
-            @endforeach
+        <div class="hero-actions">
+            <a class="button button-primary" href="{{ route('how-we-work') }}">Explore our delivery process</a>
+            <a class="button button-secondary" href="{{ route('contact') }}">Discuss your project</a>
         </div>
-        @if (count($testimonials) > 2)
-        <details class="ptz-fold"><summary><span><strong>More client experiences</strong></span><span class="ptz-fold-count">{{ count($testimonials) - 2 }} more</span><span class="ptz-fold-icon" aria-hidden="true"></span></summary><div class="ptz-fold-body"><div class="pt-grid">
-        @foreach (array_slice($testimonials, 2, null, true) as $index => $testimonial)
-                <article class="pt-card"
-                         data-aos="fade-up"
-                         data-aos-delay="{{ ($index % 3) * 100 }}"
-                         data-aos-duration="700"
-                         data-aos-once="true">
-
-                    <div class="pt-card-top">
-                        <span class="pt-quote" aria-hidden="true">“</span>
-                        <span class="pt-number">
-                            {{ str_pad($index + 1, 2, '0', STR_PAD_LEFT) }}
-                        </span>
-                    </div>
-
-                    <span class="pt-service">
-                        {{ $testimonial['service'] }}
-                    </span>
-
-                    <p class="pt-review">
-                        {{ $testimonial['review'] }}
-                    </p>
-
-                    <div class="pt-author">
-                        <div class="pt-avatar">
-                            {{ $testimonial['initials'] }}
-                        </div>
-
-                        <div class="pt-author-info">
-                            <h3>{{ $testimonial['name'] }}</h3>
-
-                            <p class="pt-location">
-                                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                                    <path d="M20 10C20 15 12 22 12 22S4 15 4 10A8 8 0 1 1 20 10Z"
-                                          stroke="currentColor"
-                                          stroke-width="1.8"/>
-                                    <circle cx="12" cy="10" r="2.5"
-                                            stroke="currentColor"
-                                            stroke-width="1.8"/>
-                                </svg>
-                                {{ $testimonial['location'] }}
-                            </p>
-                        </div>
-
-                        <span class="pt-google-icon" title="Google">
-                            <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                                <path fill="#4285F4" d="M43.6 24.5c0-1.4-.1-2.8-.4-4.1H24v7.8h11a9.4 9.4 0 0 1-4.1 6.2l6.6 5.1c3.9-3.6 6.1-8.8 6.1-15Z"/>
-                                <path fill="#34A853" d="M24 44c5.5 0 10.1-1.8 13.5-4.9l-6.6-5.1c-1.8 1.2-4.1 1.9-6.9 1.9-5.3 0-9.8-3.6-11.4-8.4l-6.8 5.2A20.4 20.4 0 0 0 24 44Z"/>
-                                <path fill="#FBBC05" d="M12.6 27.5a12 12 0 0 1 0-7.1l-6.8-5.2a20.1 20.1 0 0 0 0 17.5l6.8-5.2Z"/>
-                                <path fill="#EA4335" d="M24 12c3 0 5.7 1 7.8 3.1l5.8-5.8C34.1 6 29.5 4 24 4A20.4 20.4 0 0 0 5.8 15.2l6.8 5.2C14.2 15.6 18.7 12 24 12Z"/>
-                            </svg>
-                        </span>
-                    </div>
-                </article>
-            @endforeach
-        </div></div></details>
-        @endif
-        <div hidden>
-        </div>
-
-
-
     </div>
 </section>
 
