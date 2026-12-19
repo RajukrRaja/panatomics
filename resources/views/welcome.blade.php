@@ -62,8 +62,8 @@ if(adsId && adsId!==analyticsId)gtag('config',adsId);
 </script>
 @endif
 <link rel="stylesheet" href="{{ asset('vendor/aos/aos.css') }}?v=2.3.4">
-<link rel="stylesheet" href="{{ asset('css/agency-public.css') }}?v=20261219-8">
-<link rel="stylesheet" href="{{ asset('css/patrozen-navigation.css') }}?v=1"></head>
+<link rel="stylesheet" href="{{ asset('css/agency-public.css') }}?v=20261219-9">
+<link rel="stylesheet" href="{{ asset('css/patrozen-navigation.css') }}?v=2"></head>
 <body class="patrozen-public pz-home">
 <a class="skip-link" href="#main">Skip to content</a>
 @include('public.partials.navigation')
@@ -72,7 +72,7 @@ if(adsId && adsId!==analyticsId)gtag('config',adsId);
   <section class="pz-hero pz-motion-scene" id="top"><canvas class="pz-motion-canvas" data-pz-canvas aria-hidden="true"></canvas>
  <div class="shell pz-hero-grid">
   <div><p class="pz-kicker">Software · Commerce · Growth</p><h1>Digital products.<br><em>Remarkable growth.</em></h1><p class="pz-sub">Website · App · Software · Digital Marketing</p><p>Build digital products, simplify business operations and make it easier for your customers to find you.</p><div class="hero-actions"><a class="btn btn-primary" href="#project-quote">Get a project quote</a><a class="btn btn-outline" href="#solution-finder">Explore development services</a></div><div class="pz-tags"><span>Custom engineering</span><span>Business automation</span><span>Digital growth</span></div></div>
-  <div class="pz-hero-art pz-hero-editorial"><figure class="pz-photo"><img src="{{ asset('images/agency/hero.webp') }}" alt="Illustrative modern software development office" width="1200" height="800" fetchpriority="high"></figure><div class="pz-hero-image-links"><a href="{{ route('services.show','website-development') }}">Build digital products <span aria-hidden="true">↗</span></a><a href="{{ route('services.show','workflow-automation') }}">Connect workflows <span aria-hidden="true">↗</span></a><a href="{{ route('services.show','seo-services') }}">Grow online <span aria-hidden="true">↗</span></a></div></div>
+  <div class="pz-hero-art pz-hero-editorial"><figure class="pz-photo"><img src="{{ asset('images/agency/hero.webp') }}" alt="Illustrative modern software development office" width="1200" height="800" fetchpriority="high"></figure><div class="pz-hero-image-links"><a href="{{ route('services.show','website-development') }}">Build digital products</a><a href="{{ route('services.show','workflow-automation') }}">Connect workflows</a><a href="{{ route('services.show','seo-services') }}">Grow online</a></div></div>
  </div>
  <div class="shell pz-motion-controls"><button type="button" data-pz-motion-toggle hidden aria-pressed="false">Pause animations</button></div>
  </section>
@@ -86,8 +86,8 @@ if(adsId && adsId!==analyticsId)gtag('config',adsId);
 
   <section class="shell pz-discovery" id="solution-finder">
  <div class="pz-center"><h2>Explore <em>our development services</em></h2><p>Choose a capability to discover the right solution.</p></div>
- <div class="pz-filter" data-pz-filter="solution-panels" hidden aria-label="Development service categories">@foreach($offerings as $offering)<button type="button" data-value="{{ $offering['image'] }}" aria-pressed="false"><span aria-hidden="true">{{ ['development'=>'⌘','commerce'=>'◈','automation'=>'✦','marketing'=>'↗'][$offering['image']] }}</span>{{ ['development'=>'Web & apps','commerce'=>'Ecommerce','automation'=>'Automation & AI','marketing'=>'Digital marketing'][$offering['image']] }}</button>@endforeach</div>
- <div id="solution-panels">@foreach($offerings as $offering)<article class="pz-service-panel" data-pz-category="{{ $offering['image'] }}"><div><h3>{{ $offering['name'] }}</h3><p>{{ $offering['description'] }}</p><a class="text-link" href="{{ route('service-categories.show',$offering['image']) }}">Explore category</a></div><div class="pz-choices">@foreach($offering['links'] as $slug=>$label)<a href="{{ route('services.show',$slug) }}">{{ $label }} <span aria-hidden="true">↗</span></a>@endforeach</div></article>@endforeach</div>
+ <div class="pz-filter" data-pz-filter="solution-panels" hidden aria-label="Development service categories">@foreach($offerings as $offering)<button type="button" data-value="{{ $offering['image'] }}" aria-pressed="false"><span aria-hidden="true">{{ ['development'=>'⌘','commerce'=>'◈','automation'=>'✦','marketing'=>'◎'][$offering['image']] }}</span>{{ ['development'=>'Web & apps','commerce'=>'Ecommerce','automation'=>'Automation & AI','marketing'=>'Digital marketing'][$offering['image']] }}</button>@endforeach</div>
+ <div id="solution-panels">@foreach($offerings as $offering)<article class="pz-service-panel" data-pz-category="{{ $offering['image'] }}"><div><h3>{{ $offering['name'] }}</h3><p>{{ $offering['description'] }}</p><a class="text-link" href="{{ route('service-categories.show',$offering['image']) }}">Explore category</a></div><div class="pz-choices">@foreach($offering['links'] as $slug=>$label)<a href="{{ route('services.show',$slug) }}">{{ $label }}</a>@endforeach</div></article>@endforeach</div>
  </section>
  @include('public.partials.home-expansion',['expansionPart'=>'discover'])
  <section class="pz-quote" id="project-quote"><div class="shell pz-quote-grid">
@@ -117,7 +117,7 @@ if(adsId && adsId!==analyticsId)gtag('config',adsId);
       <article class="pz-service-row" data-aos="fade-up">
         <figure class="pz-service-row-image"><img src="{{ asset('images/agency/core-'.$serviceEntry[0].'.webp') }}" alt="" width="1200" height="800" loading="lazy" decoding="async"></figure>
         <div class="pz-service-row-copy"><p class="pz-kicker">{{ $serviceEntry[4] }}</p><h3><a href="{{ route('services.show',$serviceEntry[0]) }}">{{ $serviceEntry[1] }}</a></h3><p>{{ $serviceEntry[3] }}</p></div>
-        <a class="pz-service-row-link" href="{{ route('services.show',$serviceEntry[0]) }}">Explore service <span aria-hidden="true">↗</span></a>
+        <a class="pz-service-row-link" href="{{ route('services.show',$serviceEntry[0]) }}">Explore service</a>
       </article>
       @endforeach
     </div>
@@ -140,7 +140,7 @@ if(adsId && adsId!==analyticsId)gtag('config',adsId);
  @endforeach
  </div><a class="text-link pz-showcase-link" href="{{ route('portfolio') }}">Explore our project types</a></div></section><section class="section approach" id="workflow-map">
     <div class="shell approach-layout">
-      <div><p class="eyebrow">How we work</p><h2>Clarity first.<br>Better results next.</h2><p class="section-intro">No need to arrive with a perfect brief. We turn your goals and the things slowing you down into a practical plan.</p><a class="text-link" href="{{ route('how-we-work') }}">Our delivery process <span aria-hidden="true">↗</span></a></div>
+      <div><p class="eyebrow">How we work</p><h2>Clarity first.<br>Better results next.</h2><p class="section-intro">No need to arrive with a perfect brief. We turn your goals and the things slowing you down into a practical plan.</p><a class="text-link" href="{{ route('how-we-work') }}">Our delivery process</a></div>
       <ol class="process-list">
         <li><span class="step">01</span><div><h3>Understand</h3><p>Define the problem, audience, existing tools and the result that matters.</p></div></li>
         <li><span class="step">02</span><div><h3>Plan &amp; design</h3><p>Agree on scope, user journeys, delivery stages and a written proposal.</p></div></li>
@@ -154,7 +154,7 @@ if(adsId && adsId!==analyticsId)gtag('config',adsId);
     <div class="section-heading"><div><p class="eyebrow">Industries</p><h2>Designed for real<br>business needs.</h2></div><p>Whether you're selling products, delivering services or training people, we shape the solution around your team.</p></div>
     <div class="industry-list pz-industries">
       @foreach(['retail-ecommerce'=>['Retail & ecommerce','Product discovery, checkout and order workflows.'],'professional-services'=>['Professional services','Enquiries, clients, projects and delivery.'],'education'=>['Education & training','Learning experiences and administrative systems.'],'small-business'=>['Small businesses','Connected tools, customer acquisition and everyday operations.']] as $slug => $industry)
-      <a href="{{ route('industries.show',$slug) }}"><span class="pz-industry-icon" aria-hidden="true">{{ ['retail-ecommerce'=>'◈','professional-services'=>'✦','education'=>'▤','small-business'=>'⌘'][$slug] }}</span><strong>{{ $industry[0] }}</strong><span>{{ $industry[1] }}</span><span class="industry-arrow" aria-hidden="true">↗</span></a>
+      <a href="{{ route('industries.show',$slug) }}"><span class="pz-industry-icon" aria-hidden="true">{{ ['retail-ecommerce'=>'◈','professional-services'=>'✦','education'=>'▤','small-business'=>'⌘'][$slug] }}</span><strong>{{ $industry[0] }}</strong><span>{{ $industry[1] }}</span></a>
       @endforeach
     </div>
   </section>
@@ -166,7 +166,7 @@ if(adsId && adsId!==analyticsId)gtag('config',adsId);
  </div><p class="pz-image-disclosure">Illustrative workplace photography; not photographs of Patrozen personnel or premises.</p></div></section>
   @include('public.partials.home-expansion',['expansionPart'=>'growth'])
  <section class="section pricing" id="pricing"><div class="shell">
-    <div class="section-heading"><div><p class="eyebrow">Pricing &amp; plans</p><h2>Clear scope.<br>Transparent pricing.</h2></div><div><p>Choose an available plan or ask us to prepare a quote that fits your actual requirements.</p><a class="text-link" href="{{ route('pricing') }}">Pricing information <span aria-hidden="true">↗</span></a></div></div>
+    <div class="section-heading"><div><p class="eyebrow">Pricing &amp; plans</p><h2>Clear scope.<br>Transparent pricing.</h2></div><div><p>Choose an available plan or ask us to prepare a quote that fits your actual requirements.</p><a class="text-link" href="{{ route('pricing') }}">Pricing information</a></div></div>
     @if($servicesWithPricing->isNotEmpty())
     <div class="pricing-list">
     @foreach($servicesWithPricing as $service)
@@ -194,7 +194,7 @@ if(adsId && adsId!==analyticsId)gtag('config',adsId);
           @else
           <p>Contact us to confirm the deliverables and final quote for {{ $service->name }}.</p>
           @endif
-          <a class="text-link" href="{{ route('services.show',$service->slug) }}">View service details <span aria-hidden="true">↗</span></a>
+          <a class="text-link" href="{{ route('services.show',$service->slug) }}">View service details</a>
         </div>
       </details>
     @endforeach
@@ -204,32 +204,32 @@ if(adsId && adsId!==analyticsId)gtag('config',adsId);
     @endif
     @php $otherServices = $serviceList->reject(fn ($s) => $servicesWithPricing->contains('id', $s->id)); @endphp
     @if($otherServices->isNotEmpty())
-    <div class="other-services"><h3>More services</h3><div>@foreach($otherServices as $service)<a href="{{ route('services.show',$service->slug) }}">{{ $service->name }} <span aria-hidden="true">↗</span></a>@endforeach</div></div>
+    <div class="other-services"><h3>More services</h3><div>@foreach($otherServices as $service)<a href="{{ route('services.show',$service->slug) }}">{{ $service->name }}</a>@endforeach</div></div>
     @endif
   </div></section>
 
   @include('public.partials.home-expansion',['expansionPart'=>'launch'])
  <section class="section shell" id="insights">
-    <div class="section-heading"><div><p class="eyebrow">Insights</p><h2>Ideas you can<br>put to work.</h2></div><a class="text-link" href="{{ route('blog.index') }}">Read all articles <span aria-hidden="true">↗</span></a></div>
+    <div class="section-heading"><div><p class="eyebrow">Insights</p><h2>Ideas you can<br>put to work.</h2></div><a class="text-link" href="{{ route('blog.index') }}">Read all articles</a></div>
     <div class="pz-editorial-publications">
       @foreach([['website-launch-checklist','development','Development','A practical website launch checklist'],['map-your-workflow','automation','Automation','How to map your business workflow'],['seo-audit-priorities','marketing','SEO','What to prioritize in an SEO audit']] as $article)
-      <article class="pz-publication" data-aos="fade-up" data-aos-delay="{{ ($loop->index % 3) * 75 }}"><a href="{{ route('blog.show',$article[0]) }}"><img src="{{ asset('images/agency/insight-'.$article[0].'.webp') }}" alt="" width="1200" height="800" loading="lazy" decoding="async"><div><span>{{ $article[2] }}</span><h3>{{ $article[3] }}</h3><strong>Read article <span aria-hidden="true">↗</span></strong></div></a></article>
+      <article class="pz-publication" data-aos="fade-up" data-aos-delay="{{ ($loop->index % 3) * 75 }}"><a href="{{ route('blog.show',$article[0]) }}"><img src="{{ asset('images/agency/insight-'.$article[0].'.webp') }}" alt="" width="1200" height="800" loading="lazy" decoding="async"><div><span>{{ $article[2] }}</span><h3>{{ $article[3] }}</h3><strong>Read article</strong></div></a></article>
       @endforeach
     </div>
   </section>
 
   <section class="section faq-section" id="questions"><div class="shell faq-layout">
-    <div><p class="eyebrow">Have questions?</p><h2>Let's clear things up.</h2><p class="section-intro">Not sure where to start? Find answers to common questions, or get in touch for a conversation.</p><a class="text-link" href="{{ route('faq') }}">More FAQs <span aria-hidden="true">↗</span></a></div>
+    <div><p class="eyebrow">Have questions?</p><h2>Let's clear things up.</h2><p class="section-intro">Not sure where to start? Find answers to common questions, or get in touch for a conversation.</p><a class="text-link" href="{{ route('faq') }}">More FAQs</a></div>
     <div class="faq-list">@foreach($faqs as $faq)<details><summary>{{ $faq[0] }}<span class="plus" aria-hidden="true"></span></summary><p>{{ $faq[1] }}</p></details>@endforeach</div>
   </div></section>
 
   <section class="contact-section shell" id="contact">
-    <div class="contact-inner"><div><p class="eyebrow">Your next step</p><h2>Let's make<br>something work.</h2><p>Tell us what you're trying to accomplish. We'll help you decide where to begin.</p></div><div class="contact-actions"><a class="btn btn-primary" href="{{ route('contact') }}" data-open-lead>Discuss your project <span aria-hidden="true">↗</span></a><a class="btn btn-ghost" href="{{ route('contact') }}">Visit contact page</a></div></div>
+    <div class="contact-inner"><div><p class="eyebrow">Your next step</p><h2>Let's make<br>something work.</h2><p>Tell us what you're trying to accomplish. We'll help you decide where to begin.</p></div><div class="contact-actions"><a class="btn btn-primary" href="{{ route('contact') }}" data-open-lead>Discuss your project</a><a class="btn btn-ghost" href="{{ route('contact') }}">Visit contact page</a></div></div>
   </section>
 </main>
 <footer class="home-footer"><div class="shell">
   <div class="footer-grid">
-    <div class="footer-brand"><a class="brand" href="{{ route('home') }}"><img src="{{ asset('images/patrozen-logo-light.svg') }}" alt="Patrozen" width="620" height="121" loading="lazy"></a><p>Technology, automation and digital growth for ambitious businesses.</p><a class="text-link" href="{{ route('contact') }}">Get in touch <span aria-hidden="true">↗</span></a></div>
+    <div class="footer-brand"><a class="brand" href="{{ route('home') }}"><img src="{{ asset('images/patrozen-logo-light.svg') }}" alt="Patrozen" width="620" height="121" loading="lazy"></a><p>Technology, automation and digital growth for ambitious businesses.</p><a class="text-link" href="{{ route('contact') }}">Get in touch</a></div>
     @foreach([
       'Services'=>['services.index'=>'All services','service-categories.index'=>'Service categories','industries.index'=>'Industries','pricing'=>'Pricing & plans','how-we-work'=>'How we work'],
       'Company'=>['about'=>'About us','portfolio'=>'Portfolio','case-studies.index'=>'Case studies','team.index'=>'Our team','testimonials'=>'Testimonials','careers'=>'Careers'],

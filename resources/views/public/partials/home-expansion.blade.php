@@ -43,7 +43,7 @@ $expansionContent = [
  <figure class="pz-story-photo" data-aos="fade-up" data-aos-duration="750"><img src="{{ asset('images/agency/'.$block[1].'.webp') }}" alt="" width="900" height="600" loading="lazy" decoding="async"></figure>
  <div class="pz-story-copy" data-aos="fade-up" data-aos-delay="100"><p class="pz-kicker">{{ $block[2] }}</p><h2>{{ $block[3] }}</h2><p>{{ $block[4] }}</p>
  <div class="pz-story-items">@foreach($block[7] as $item) @php [$label,$description]=explode('|',$item,2); @endphp <article><span aria-hidden="true" class="pz-story-dot"></span><div><h3>{{ $label }}</h3><p>{{ $description }}</p></div></article>@endforeach</div>
- <a class="text-link pz-story-action" href="{{ $block[5] === 'how-we-work' ? route('how-we-work') : route('services.show',$block[5]) }}">Explore {{ $block[2] }} <span aria-hidden="true">↗</span></a>
+ <a class="text-link pz-story-action" href="{{ $block[5] === 'how-we-work' ? route('how-we-work') : route('services.show',$block[5]) }}">Explore {{ $block[2] }}</a>
  </div></div>
 </section>
 @endif

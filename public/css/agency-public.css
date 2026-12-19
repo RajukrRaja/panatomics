@@ -561,3 +561,7 @@ body.pz-home{background:#090910;--paper:#090910;--line:#292632}
 .pz-home .pz-service-index a[hidden]{display:none!important}
 
 
+
+/* Industry links no longer reserve a trailing decorative-arrow column. */
+.patrozen-public.pz-home .pz-industries a,.patrozen-public.pz-home .pz-industries a:hover{grid-template-columns:54px minmax(0,.9fr) minmax(0,1.1fr)}
+@media(max-width:720px){.patrozen-public.pz-home .pz-industries a,.patrozen-public.pz-home .pz-industries a:hover{grid-template-columns:35px minmax(0,1fr)}}
