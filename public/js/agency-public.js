@@ -25,3 +25,9 @@ document.querySelectorAll('form[data-pz-enquiry]').forEach(form=>{
   finally{busy=false;button.disabled=false;button.textContent=original;}
  });
 });
+
+/* Animate on entry only; content stays visible without JavaScript or with reduced motion. */
+if('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+ const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('pz-reveal');observer.unobserve(entry.target);}});},{threshold:.12});
+ document.querySelectorAll('.pz-core-card,.pz-feature-grid>a,.pz-industries>a,.pz-catalog-grid>a,.pz-quote-grid>div:first-child,.pz-tech-item,.pz-contact-options>a').forEach(el=>observer.observe(el));
+}
