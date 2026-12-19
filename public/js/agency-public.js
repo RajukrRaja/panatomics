@@ -60,3 +60,22 @@ document.querySelectorAll('form[data-pz-enquiry]').forEach(form=>{
  document.querySelectorAll('.pz-core-card,.pz-industries>a,.pz-catalog-grid>a,.pz-quote-grid>div:first-child,.pz-contact-options>a,.process-list>li,.insights-grid>.insight').forEach((el,index)=>{el.style.setProperty('--pz-delay',(index%3)*75+'ms');observer.observe(el);});}
  document.querySelectorAll('[data-pz-tilt]').forEach(el=>{let rect=null;el.addEventListener('pointerenter',()=>{if(active()&&fine.matches)rect=el.getBoundingClientRect();});el.addEventListener('pointermove',e=>{if(!active()||!fine.matches||!rect)return;const x=(e.clientX-rect.left)/rect.width-.5,y=(e.clientY-rect.top)/rect.height-.5;el.style.setProperty('--pz-rx',(-y*8)+'deg');el.style.setProperty('--pz-ry',(x*8)+'deg');el.classList.add('pz-tilting');},{passive:true});el.addEventListener('pointerleave',()=>{rect=null;el.classList.remove('pz-tilting');});});
 })();
+
+/* Client-side discovery and project planning. Nothing is submitted until the visitor sends the form. */
+document.querySelectorAll('[data-pz-planner]').forEach(planner=>{
+ const service=planner.querySelector('[data-pz-plan-service]'),scope=planner.querySelector('[data-pz-plan-scope]'),features=[...planner.querySelectorAll('[data-pz-plan-feature]')],title=planner.querySelector('[data-pz-plan-title]'),price=planner.querySelector('[data-pz-plan-price]'),summary=planner.querySelector('[data-pz-plan-summary]'),apply=planner.querySelector('[data-pz-plan-apply]');
+ if(!service||!scope||!title||!price||!summary||!apply)return;
+ const describe=()=>{const selected=features.filter(f=>f.checked).map(f=>f.value);return scope.value+(selected.length?' · '+selected.join(', '):' · Features to be discussed');};
+ const update=()=>{const option=service.selectedOptions[0];title.textContent=service.value||'Choose a service';price.textContent=option?.dataset.price?'From '+option.dataset.price:'Request a quote';summary.textContent=service.value?describe():'Choose your requirements to prepare an enquiry.';apply.disabled=!service.value;};
+ [service,scope,...features].forEach(el=>el.addEventListener('change',update));update();
+ apply.addEventListener('click',()=>{const form=document.querySelector('#project-quote form[data-pz-enquiry]');if(!form)return;const target=form.querySelector('[name="service"]'),message=form.querySelector('[name="message"]');if(target&&[...target.options].some(o=>o.value===service.value)){target.value=service.value;target.dispatchEvent(new Event('change',{bubbles:true}));}if(message){const brief='Project planner: '+service.value+' — '+describe();if(!message.value.includes(brief)){const next=(message.value.trim()?message.value.trim()+'\n\n':'')+brief;if(next.length<=message.maxLength)message.value=next;}}document.getElementById('project-quote')?.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});target?.focus({preventScroll:true});});
+});
+document.querySelectorAll('[data-pz-directory]').forEach(directory=>{
+ const input=directory.querySelector('[data-pz-search]'),status=directory.querySelector('[data-pz-search-status]'),entries=[...directory.querySelectorAll('[data-pz-service-entry]')];if(!input||!status)return;
+ const filter=()=>{const query=input.value.trim().toLowerCase().split(/\s+/).filter(Boolean);let count=0;entries.forEach(entry=>{const text=entry.textContent.toLowerCase();entry.hidden=!query.every(word=>text.includes(word));if(!entry.hidden)count++;});status.textContent=count+' of '+entries.length+' services'+(count===0?' — try another search.':'');};
+ input.addEventListener('input',filter);filter();
+});
+document.querySelectorAll('[data-pz-checklist]').forEach(checklist=>{
+ const items=[...checklist.querySelectorAll('[data-pz-checklist-item]')],label=checklist.querySelector('[data-pz-checklist-label]'),progress=checklist.querySelector('[data-pz-checklist-progress]');if(!label||!progress)return;
+ const update=()=>{const count=items.filter(item=>item.checked).length;progress.max=items.length;progress.value=count;label.textContent=count+' of '+items.length+' complete';};items.forEach(item=>item.addEventListener('change',update));update();
+});
