@@ -42,6 +42,8 @@ jobs:
           php artisan migrate --force
       - name: Run tests
         run: php artisan test
+      - name: Validate CloudPanel deployment script
+        run: bash -n scripts/deploy-cloudpanel.sh
       - name: Package tested source and compiled assets
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         run: |
@@ -56,6 +58,10 @@ jobs:
           name: release
           path: /tmp/patrozen-release.tar.gz
           retention-days: 3
+
+      - name: Explain production deployment status
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && vars.DEPLOY_ENABLED != 'true'
+        run: echo 'CI passed. Production deployment is disabled until SSH credentials and DEPLOY_ENABLED=true are configured.' >> "$GITHUB_STEP_SUMMARY"
 
   deploy:
     needs: ci
@@ -74,66 +80,27 @@ jobs:
       DEPLOY_PATH: ${{ vars.DEPLOY_PATH }}
       HEALTH_URL: ${{ vars.HEALTH_URL }}
     steps:
+      - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with:
           name: release
           path: /tmp
-      - name: Deploy release over SSH
+      - name: Deploy tested revision to CloudPanel
         shell: bash
         run: |
           set -euo pipefail
           : "${SSH_HOST:?Missing SSH_HOST}" "${SSH_USER:?Missing SSH_USER}" "${SSH_PRIVATE_KEY:?Missing SSH_PRIVATE_KEY}" "${SSH_KNOWN_HOSTS:?Missing SSH_KNOWN_HOSTS}" "${DEPLOY_PATH:?Missing DEPLOY_PATH}" "${HEALTH_URL:?Missing HEALTH_URL}"
           [[ "$SSH_HOST" =~ ^[a-zA-Z0-9.-]+$ ]]
-          [[ "$SSH_USER" =~ ^[a-zA-Z_][a-zA-Z0-9_-]*$ ]]
-          [[ "$DEPLOY_PATH" =~ ^/var/www/[a-zA-Z0-9_-]+$ ]]
-          [[ "$HEALTH_URL" =~ ^https://patrozen\.com/[a-zA-Z0-9/_-]*$ ]]
+          [[ "$SSH_USER" == "patrozen" ]]
+          [[ "$DEPLOY_PATH" == "/home/patrozen/htdocs/patrozen.com" ]]
+          [[ "$HEALTH_URL" == "https://patrozen.com/services/technical-seo" ]]
           install -d -m 700 ~/.ssh
           printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/patrozen_key
           printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
           chmod 600 ~/.ssh/patrozen_key ~/.ssh/known_hosts
-          trap 'rm -f ~/.ssh/patrozen_key' EXIT
-          ssh_opts=(-i ~/.ssh/patrozen_key -o BatchMode=yes -o StrictHostKeyChecking=yes -o IdentitiesOnly=yes)
+          trap 'rm -f ~/.ssh/patrozen_key ~/.ssh/known_hosts' EXIT
+          ssh_opts=(-i ~/.ssh/patrozen_key -o BatchMode=yes -o StrictHostKeyChecking=yes -o IdentitiesOnly=yes -o ConnectTimeout=15)
           target="$SSH_USER@$SSH_HOST"
-          archive="patrozen-${GITHUB_SHA}-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}.tar.gz"
-          scp "${ssh_opts[@]}" /tmp/patrozen-release.tar.gz "$target:$DEPLOY_PATH/$archive"
-          ssh "${ssh_opts[@]}" "$target" bash -s -- "$DEPLOY_PATH" "$archive" "${GITHUB_SHA}-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" "$HEALTH_URL" <<'REMOTE'
-          set -euo pipefail
-          base="$1"; archive="$base/$2"; release="$base/releases/$3"; health="$4"
-          cd "$base"
-          exec 9>"$base/.deploy.lock"
-          flock -w 120 9
-          trap 'rm -f "$archive"' EXIT
-          test -f "$base/shared/.env"
-          test -d "$base/shared/storage"
-          if [ -e "$base/current" ] && [ ! -L "$base/current" ]; then
-            echo "current must be a symlink"; exit 1
-          fi
-          previous="$(readlink "$base/current" || true)"
-          mkdir -p "$release"
-          tar -xzf "$archive" -C "$release"
-          cd "$release"
-          rm -rf storage
-          ln -s "$base/shared/storage" storage
-          ln -s "$base/shared/.env" .env
-          mkdir -p storage/app/public storage/framework/{cache/data,sessions,views} storage/logs bootstrap/cache
-          composer install --no-dev --prefer-dist --no-interaction --no-progress --optimize-autoloader
-          php artisan storage:link
-          php artisan config:cache
-          php artisan view:cache
-          # Database migrations must be backward compatible; code rollback does not reverse them.
-          php artisan migrate --force
-          ln -s "$release" "$base/current-next"
-          mv -Tf "$base/current-next" "$base/current"
-          if ! curl --fail --silent --show-error --retry 3 --retry-delay 2 --max-time 15 "$health" > /dev/null; then
-            if [ -n "$previous" ]; then
-              ln -s "$previous" "$base/current-next"
-              mv -Tf "$base/current-next" "$base/current"
-            else
-              rm "$base/current"
-            fi
-            echo "Health check failed; switched back where possible."
-            exit 1
-          fi
-          php artisan queue:restart
-          echo "PATROZEN deployment successful: $release"
-          REMOTE
+          archive="/home/patrozen/patrozen-${GITHUB_SHA}-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}.tar.gz"
+          scp "${ssh_opts[@]}" /tmp/patrozen-release.tar.gz "$target:$archive"
+          ssh "${ssh_opts[@]}" "$target" bash -s -- "$DEPLOY_PATH" "$archive" "$GITHUB_SHA" "$HEALTH_URL" < scripts/deploy-cloudpanel.sh
