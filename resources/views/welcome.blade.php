@@ -62,7 +62,7 @@ if(adsId && adsId!==analyticsId)gtag('config',adsId);
 </script>
 @endif
 <link rel="stylesheet" href="{{ asset('vendor/aos/aos.css') }}?v=2.3.4">
-<link rel="stylesheet" href="{{ asset('css/agency-public.css') }}?v=20261219-11">
+<link rel="stylesheet" href="{{ asset('css/agency-public.css') }}?v=20261219-12">
 <link rel="stylesheet" href="{{ asset('css/patrozen-navigation.css') }}?v=2"></head>
 <body class="patrozen-public pz-home">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -268,6 +268,7 @@ if(adsId && adsId!==analyticsId)gtag('config',adsId);
 <script defer src="{{ asset('js/homepage.js') }}?v=2"></script>
 <script defer src="{{ asset('js/lead-form.js') }}?v=2"></script>
 <script defer src="{{ asset('vendor/aos/aos.js') }}?v=2.3.4"></script>
-<script defer src="{{ asset('js/agency-public.js') }}?v=20261219-5"></script>
+<script defer src="{{ asset('js/agency-public.js') }}?v=20261219-6"></script>
+<script defer src="{{ asset('js/agency-motion.js') }}?v=1"></script>
 </body>
 </html>
