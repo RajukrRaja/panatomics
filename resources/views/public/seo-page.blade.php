@@ -29,14 +29,14 @@
 <link rel="stylesheet" href="{{ asset('css/public-seo.css') }}">
 <link rel="stylesheet" href="{{ asset('css/site-resilience.css') }}?v=2"><script defer src="{{ asset('js/site-resilience.js') }}?v=2"></script>
 <link rel="stylesheet" href="{{ asset('css/blog.css') }}?v=1">
-<link rel="stylesheet" href="{{ asset('css/patrozen-light.css') }}?v=1">
+<link rel="stylesheet" href="{{ asset('css/agency-public.css') }}?v=20261219">
 </head>
-<body class="patrozen-public">
-<header class="site-header">
+<body class="patrozen-public pz-page">
+<header class="site-header"><div class="pz-top"><div class="wrap"><span>Patrozen · Software, commerce and growth</span><a href="{{ route('login') }}">Client login</a></div></div>
   <nav class="wrap nav" aria-label="Primary">
     <a class="brand" href="{{ route('home') }}"><img src="{{ asset('images/patrozen-logo-light.svg') }}" alt="Patrozen" width="140" height="42"></a>
     <div class="nav-links">
-      <a href="{{ route('services.index') }}">Services</a>
+      <a href="{{ route('home') }}">Home</a><a href="{{ route('services.index') }}">Services</a><a href="{{ route('portfolio') }}">Our work</a>
       <a href="{{ route('industries.index') }}">Industries</a>
       <a href="{{ route('blog.index') }}">Resources</a>
       <a href="{{ route('about') }}">About</a>
@@ -129,29 +129,18 @@
   </article>
   @endif
   @if($contactForm)
-  <section class="section">
-    <h2>Request a callback</h2>
-    @if(session('success'))<p role="status">{{ session('success') }}</p>@endif
-    <form method="POST" action="{{ route('instant-contact.store') }}" class="contact-form">
-      @csrf
-      <label for="name">Name</label><input id="name" name="name" autocomplete="name" maxlength="100" value="{{ old('name') }}" required>
-      @error('name')<p role="alert">{{ $message }}</p>@enderror
-      <label for="phone">Phone number</label><input id="phone" type="tel" name="phone" autocomplete="tel" maxlength="20" value="{{ old('phone') }}" required>
-      @error('phone')<p role="alert">{{ $message }}</p>@enderror
-      <label for="email">Email (optional)</label><input id="email" type="email" name="email" autocomplete="email" maxlength="150" value="{{ old('email') }}">
-      @error('email')<p role="alert">{{ $message }}</p>@enderror
-      <label for="service">Service or requirement</label><input id="service" name="service" maxlength="180" value="{{ old('service') }}" required>
-      @error('service')<p role="alert">{{ $message }}</p>@enderror
-      <p class="contact-privacy">We use your details to respond to your request. See our <a href="{{ route('privacy') }}">privacy policy</a>.</p><button type="submit" class="button">Request a callback</button>
-    </form>
+  <section class="section contact-layout" id="project-enquiry">
+    <aside class="contact-aside"><p class="pz-kicker">Start here</p><h2>Let's discuss your idea.</h2><p>Whether you need a new digital product, improvements to an existing website or help connecting your tools, tell us what matters to your business.</p><h3>What happens next?</h3><ul class="list"><li>We review your requirements.</li><li>We discuss scope, priorities and timeline.</li><li>We prepare a proposal for your review.</li></ul><p><a href="{{ route('services.index') }}">Explore our services</a> · <a href="{{ route('faq') }}">Read FAQs</a></p></aside>
+    @include('public.partials.project-enquiry', ['quoteTitle'=>'Send us your requirements'])
   </section>
   @endif
   @if(count($links))
   <section class="section">
-    <h2>Explore further</h2>
-    <div class="link-list">
+    <h2>{{ request()->routeIs('services.index') ? 'Explore our services' : 'Explore further' }}</h2>
+    @if(request()->routeIs('services.index'))<div class="pz-filter" data-pz-filter="service-directory" hidden aria-label="Filter services"><button type="button" data-value="all" aria-pressed="true">All</button>@foreach(['development'=>'Development','commerce'=>'Ecommerce','automation'=>'Automation & AI','marketing'=>'Marketing'] as $group=>$label)<button type="button" data-value="{{ $group }}" aria-pressed="false">{{ $label }}</button>@endforeach</div>@endif
+    <div class="link-list pz-directory" id="service-directory">
     @foreach($links as $link)
-      <article>
+      <article data-pz-category="{{ $link['group'] ?? 'other' }}">
         <h3><a href="{{ $link['url'] }}">{{ $link['title'] }}</a></h3>
         @if(!empty($link['description']))<p>{{ $link['description'] }}</p>@endif
         @if(!empty($link['price']))<p class="price">From {{ $link['price'] }}</p>@endif
@@ -166,8 +155,9 @@
   </section>
 </main>
 <footer class="wrap footer">
-  <span>© {{ now()->year }} Patrozen</span>
-  <nav aria-label="Footer"><a href="{{ route('services.index') }}">Services</a><a href="{{ route('pricing') }}">Pricing</a><a href="{{ route('faq') }}">FAQs</a><a href="{{ route('contact') }}">Contact</a><a href="{{ route('sitemap') }}">Sitemap</a><a href="{{ route('privacy') }}">Privacy</a><a href="{{ route('terms') }}">Terms</a><a href="{{ route('cookies') }}">Cookies</a><a href="{{ route('refund') }}">Refunds</a><a href="{{ route('delivery') }}">Delivery</a><a href="{{ route('payment') }}">Payments</a></nav>
+  <div><a class="brand" href="{{ route('home') }}"><img src="{{ asset('images/patrozen-logo-light.svg') }}" alt="Patrozen" width="140" height="42"></a><p>Technology for ambitious businesses.</p><span>© {{ now()->year }} Patrozen</span></div>
+  <nav aria-label="Footer"><a href="{{ route('portfolio') }}">Portfolio</a><a href="{{ route('blog.index') }}">Blog</a><a href="{{ route('about') }}">About</a><a href="{{ route('services.index') }}">Services</a><a href="{{ route('pricing') }}">Pricing</a><a href="{{ route('faq') }}">FAQs</a><a href="{{ route('contact') }}">Contact</a><a href="{{ route('sitemap') }}">Sitemap</a><a href="{{ route('privacy') }}">Privacy</a><a href="{{ route('terms') }}">Terms</a><a href="{{ route('cookies') }}">Cookies</a><a href="{{ route('refund') }}">Refunds</a><a href="{{ route('delivery') }}">Delivery</a><a href="{{ route('payment') }}">Payments</a></nav>
 </footer>
+<script defer src="{{ asset('js/agency-public.js') }}?v=20261219"></script>
 </body>
 </html>
