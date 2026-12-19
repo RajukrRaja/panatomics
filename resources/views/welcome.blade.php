@@ -61,7 +61,8 @@ if(analyticsId)gtag('config',analyticsId);
 if(adsId && adsId!==analyticsId)gtag('config',adsId);
 </script>
 @endif
-<link rel="stylesheet" href="{{ asset('css/agency-public.css') }}?v=20261219-4"></head>
+<link rel="stylesheet" href="{{ asset('vendor/aos/aos.css') }}?v=2.3.4">
+<link rel="stylesheet" href="{{ asset('css/agency-public.css') }}?v=20261219-5"></head>
 <body class="patrozen-public pz-home">
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="home-header" id="patrozen-navigation">
@@ -114,7 +115,7 @@ if(adsId && adsId!==analyticsId)gtag('config',adsId);
   <section class="pz-hero pz-motion-scene" id="top"><canvas class="pz-motion-canvas" data-pz-canvas aria-hidden="true"></canvas>
  <div class="shell pz-hero-grid">
   <div><p class="pz-kicker">Software · Commerce · Growth</p><h1>Digital products.<br><em>Remarkable growth.</em></h1><p class="pz-sub">Website · App · Software · Digital Marketing</p><p>Build digital products, simplify business operations and make it easier for your customers to find you.</p><div class="hero-actions"><a class="btn btn-primary" href="#project-quote">Get a project quote</a><a class="btn btn-outline" href="#solution-finder">Explore development services</a></div><div class="pz-tags"><span>Custom engineering</span><span>Business automation</span><span>Digital growth</span></div></div>
-  <div class="pz-hero-art" data-pz-tilt><div class="pz-orbital-field" aria-hidden="true"><i></i><i></i><i></i></div><figure class="pz-photo"><img src="{{ asset('images/seo/development.webp') }}" alt="Illustrative technology workspace with software development tools" width="1200" height="800" fetchpriority="high"><figcaption class="pz-photo-label"><span>Websites &amp; apps</span><strong>Designed to perform.</strong></figcaption></figure><a class="pz-hero-float" href="{{ route('services.show','workflow-automation') }}"><span aria-hidden="true">✦</span><div><strong>Connected workflows</strong><small>Explore business automation</small></div></a><div class="pz-hero-orbit" aria-hidden="true"></div><a class="pz-hero-satellite" href="{{ route('services.show','website-development') }}"><span aria-hidden="true">&lt;/&gt;</span><strong>Build</strong><small>Web engineering</small></a><a class="pz-hero-satellite pz-satellite-alt" href="{{ route('services.show','seo-services') }}"><span aria-hidden="true">↗</span><strong>Grow</strong><small>Digital visibility</small></a></div>
+  <div class="pz-hero-art" data-pz-tilt><div class="pz-orbital-field" aria-hidden="true"><i></i><i></i><i></i></div><figure class="pz-photo"><img src="{{ asset('images/agency/hero.webp') }}" alt="Illustrative modern software development office" width="1200" height="800" fetchpriority="high"><figcaption class="pz-photo-label"><span>Websites &amp; apps</span><strong>Designed to perform.</strong></figcaption></figure><a class="pz-hero-float" href="{{ route('services.show','workflow-automation') }}"><span aria-hidden="true">✦</span><div><strong>Connected workflows</strong><small>Explore business automation</small></div></a><div class="pz-hero-orbit" aria-hidden="true"></div><a class="pz-hero-satellite" href="{{ route('services.show','website-development') }}"><span aria-hidden="true">&lt;/&gt;</span><strong>Build</strong><small>Web engineering</small></a><a class="pz-hero-satellite pz-satellite-alt" href="{{ route('services.show','seo-services') }}"><span aria-hidden="true">↗</span><strong>Grow</strong><small>Digital visibility</small></a></div>
  </div>
  <div class="shell pz-motion-controls"><button type="button" data-pz-motion-toggle hidden aria-pressed="false">Pause animations</button></div>
  </section>
@@ -156,8 +157,8 @@ if(adsId && adsId!==analyticsId)gtag('config',adsId);
         ['ai-integration','AI & automation','automation','Connect tools and automate repetitive processes.','AI'],
         ['seo-services','SEO & digital marketing','marketing','Improve search visibility and reach relevant customers.','Growth']
       ] as $card)
-      <article class="offering pz-core-card" data-pz-tilt>
-        <a class="offering-image" href="{{ route('services.show',$card[0]) }}" tabindex="-1" aria-hidden="true"><img src="{{ asset('images/seo/'.$card[2].'.webp') }}" alt="" width="1200" height="800" loading="lazy" decoding="async"><span>{{ $card[4] }}</span></a>
+      <article class="offering pz-core-card" data-aos="fade-up" data-aos-delay="{{ ($loop->index % 3) * 75 }}">
+        <a class="offering-image" href="{{ route('services.show',$card[0]) }}" tabindex="-1" aria-hidden="true"><img src="{{ asset('images/agency/core-'.$card[0].'.webp') }}" alt="" width="1200" height="800" loading="lazy" decoding="async"><span>{{ $card[4] }}</span></a>
         <div class="offering-copy"><h3><a href="{{ route('services.show',$card[0]) }}">{{ $card[1] }}</a></h3><p>{{ $card[3] }}</p><a class="pz-card-action" href="{{ route('services.show',$card[0]) }}">Explore service <span aria-hidden="true">↗</span></a></div>
       </article>
       @endforeach
@@ -177,7 +178,7 @@ if(adsId && adsId!==analyticsId)gtag('config',adsId);
  ['automation','crm-solutions','Your business, connected.','Lead capture, customer records and reporting in one connected workflow.',['Enquiry','CRM','Reporting']],
  ['development','custom-software-development','Software built for your exact process.','Purpose-built workflows, portals and integrations.',['Plan','Build','Launch']]
  ] as $demo)
- <article class="pz-showcase-panel" data-pz-category="{{ $demo[0] }}"><div class="pz-showcase-copy"><h3>{{ $demo[2] }}</h3><p>{{ $demo[3] }}</p><div class="pz-workflow" aria-label="Example workflow">@foreach($demo[4] as $step)<span>{{ $step }}</span>@endforeach</div><a class="btn btn-primary" href="{{ route('services.show',$demo[1]) }}">Explore this solution</a></div><figure class="pz-showcase-picture" data-pz-tilt><img src="{{ asset('images/seo/'.$demo[0].'.webp') }}" alt="Illustrative workspace for {{ $demo[0] }} projects" width="1200" height="800" loading="lazy" decoding="async"><figcaption>Illustrative project concept</figcaption></figure></article>
+ <article class="pz-showcase-panel" data-pz-category="{{ $demo[0] }}"><div class="pz-showcase-copy"><h3>{{ $demo[2] }}</h3><p>{{ $demo[3] }}</p><div class="pz-workflow" aria-label="Example workflow">@foreach($demo[4] as $step)<span>{{ $step }}</span>@endforeach</div><a class="btn btn-primary" href="{{ route('services.show',$demo[1]) }}">Explore this solution</a></div><figure class="pz-showcase-picture" data-pz-tilt><img src="{{ asset('images/agency/showcase-'.$demo[0].'.webp') }}" alt="Illustrative workspace for {{ $demo[0] }} projects" width="1200" height="800" loading="lazy" decoding="async"><figcaption>Illustrative project concept</figcaption></figure></article>
  @endforeach
  </div><a class="text-link pz-showcase-link" href="{{ route('portfolio') }}">Explore our project types</a></div></section><section class="section approach" id="workflow-map">
     <div class="shell approach-layout">
@@ -200,6 +201,11 @@ if(adsId && adsId!==analyticsId)gtag('config',adsId);
     </div>
   </section>
 
+  <section class="pz-workplace pz-expanded-section" id="our-approach"><div class="shell">
+ <div class="pz-workplace-grid">
+ <div class="pz-workplace-copy" data-aos="fade-up"><p class="pz-kicker">How we collaborate</p><h2>Good software begins with people.</h2><p>We approach each engagement as a collaboration: discuss requirements, define a practical scope, then build, test and review the solution together.</p><ul><li>Clear project milestones and deliverables</li><li>Purposeful design and engineering</li><li>Communication throughout delivery</li></ul><a class="btn btn-primary" href="{{ route('contact') }}">Discuss your project</a></div>
+ <div class="pz-workplace-photos" data-aos="fade-up" data-aos-delay="90"><figure><img src="{{ asset('images/agency/team.webp') }}" alt="Stock photograph of people collaborating around a desk" width="900" height="600" loading="lazy" decoding="async"></figure><figure><img src="{{ asset('images/agency/office.webp') }}" alt="Stock photograph of a modern office meeting space" width="900" height="675" loading="lazy" decoding="async"></figure></div>
+ </div><p class="pz-image-disclosure">Illustrative workplace photography; not photographs of Patrozen personnel or premises.</p></div></section>
   @include('public.partials.home-expansion',['expansionPart'=>'growth'])
  <section class="section pricing" id="pricing"><div class="shell">
     <div class="section-heading"><div><p class="eyebrow">Pricing &amp; plans</p><h2>Clear scope.<br>Transparent pricing.</h2></div><div><p>Choose an available plan or ask us to prepare a quote that fits your actual requirements.</p><a class="text-link" href="{{ route('pricing') }}">Pricing information <span aria-hidden="true">↗</span></a></div></div>
@@ -249,7 +255,7 @@ if(adsId && adsId!==analyticsId)gtag('config',adsId);
     <div class="section-heading"><div><p class="eyebrow">Insights</p><h2>Ideas you can<br>put to work.</h2></div><a class="text-link" href="{{ route('blog.index') }}">Read all articles <span aria-hidden="true">↗</span></a></div>
     <div class="insights-grid">
       @foreach([['website-launch-checklist','development','Development','A practical website launch checklist'],['map-your-workflow','automation','Automation','How to map your business workflow'],['seo-audit-priorities','marketing','SEO','What to prioritize in an SEO audit']] as $article)
-      <article class="insight"><a href="{{ route('blog.show',$article[0]) }}"><img src="{{ asset('images/seo/'.$article[1].'.webp') }}" alt="" width="1200" height="800" loading="lazy" decoding="async"><div><span>{{ $article[2] }}</span><h3>{{ $article[3] }}</h3><strong>Read article <span aria-hidden="true">↗</span></strong></div></a></article>
+      <article class="insight" data-aos="fade-up" data-aos-delay="{{ ($loop->index % 3) * 75 }}"><a href="{{ route('blog.show',$article[0]) }}"><img src="{{ asset('images/agency/insight-'.$article[0].'.webp') }}" alt="" width="1200" height="800" loading="lazy" decoding="async"><div><span>{{ $article[2] }}</span><h3>{{ $article[3] }}</h3><strong>Read article <span aria-hidden="true">↗</span></strong></div></a></article>
       @endforeach
     </div>
   </section>
@@ -302,6 +308,7 @@ if(adsId && adsId!==analyticsId)gtag('config',adsId);
 </section>
 <script defer src="{{ asset('js/homepage.js') }}?v=1"></script>
 <script defer src="{{ asset('js/lead-form.js') }}?v=2"></script>
-<script defer src="{{ asset('js/agency-public.js') }}?v=20261219-4"></script>
+<script defer src="{{ asset('vendor/aos/aos.js') }}?v=2.3.4"></script>
+<script defer src="{{ asset('js/agency-public.js') }}?v=20261219-5"></script>
 </body>
 </html>

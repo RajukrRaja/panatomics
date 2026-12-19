@@ -38,12 +38,12 @@ $expansionContent = [
 
 @foreach($expansionContent as $idx=>$block)
 @if($block[0] === $expansionPart)
-<section id="{{ $block[1] }}" class="pz-expanded-section pz-story pz-story-{{ $idx%3 === 0 ? 'visual' : ($idx%3 === 1 ? 'panel' : 'list') }}">
+<section id="{{ $block[1] }}" class="pz-expanded-section pz-story pz-story-editorial {{ $idx%2 ? 'pz-story-reverse' : '' }}">
  <div class="shell pz-story-inner">
- <div class="pz-story-copy"><p class="pz-kicker">{{ $block[2] }}</p><h2>{{ $block[3] }}</h2><p>{{ $block[4] }}</p><a class="text-link" href="{{ $block[5] === 'how-we-work' ? route('how-we-work') : route('services.show',$block[5]) }}">Explore {{ $block[2] }} <span aria-hidden="true">↗</span></a></div>
- <div class="pz-story-detail">
- @if($idx%3 === 0)<figure class="pz-story-photo"><img src="{{ asset('images/seo/'.$block[6].'.webp') }}" alt="" width="1200" height="800" loading="lazy" decoding="async"></figure>@endif
+ <figure class="pz-story-photo" data-aos="fade-up" data-aos-duration="750"><img src="{{ asset('images/agency/'.$block[1].'.webp') }}" alt="" width="900" height="600" loading="lazy" decoding="async"></figure>
+ <div class="pz-story-copy" data-aos="fade-up" data-aos-delay="100"><p class="pz-kicker">{{ $block[2] }}</p><h2>{{ $block[3] }}</h2><p>{{ $block[4] }}</p>
  <div class="pz-story-items">@foreach($block[7] as $item) @php [$label,$description]=explode('|',$item,2); @endphp <article><span aria-hidden="true" class="pz-story-dot"></span><div><h3>{{ $label }}</h3><p>{{ $description }}</p></div></article>@endforeach</div>
+ <a class="text-link pz-story-action" href="{{ $block[5] === 'how-we-work' ? route('how-we-work') : route('services.show',$block[5]) }}">Explore {{ $block[2] }} <span aria-hidden="true">↗</span></a>
  </div></div>
 </section>
 @endif

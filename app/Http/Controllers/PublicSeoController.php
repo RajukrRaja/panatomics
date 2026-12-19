@@ -321,7 +321,8 @@ class PublicSeoController extends Controller
     {
         // Build XML directly: no Blade compilation or HTML view middleware is needed.
         $escape = static fn ($value) => htmlspecialchars((string) $value, ENT_XML1 | ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
-        $xml = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'];
+        // XML declaration is optional for UTF-8. Omitting it also prevents a parser error if the hosting stack emits leading whitespace.
+        $xml = ['<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'];
         foreach ($this->sitemapLinks() as $link) {
             $xml[] = '<url><loc>' . $escape($link['url']) . '</loc>'
                 . (!empty($link['updated']) ? '<lastmod>' . $escape($link['updated']) . '</lastmod>' : '')
