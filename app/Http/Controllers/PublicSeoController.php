@@ -300,11 +300,16 @@ class PublicSeoController extends Controller
             }
         }
         if ($this->blogTableReady()) {
-            foreach(BlogPost::published()->where('noindex',false)->select('slug','title','updated_at')->cursor() as $post) {
-                $links[]=['title'=>$post->title,'url'=>route('blog.show',$post->slug),'updated'=>$post->updated_at->toAtomString()];
+            $posts = BlogPost::published();
+            if (Schema::hasColumn('blog_posts', 'noindex')) {
+                $posts->where(fn ($query) => $query->where('noindex', false)->orWhereNull('noindex'));
+            }
+            foreach($posts->select('slug','title','updated_at')->cursor() as $post) {
+                $links[]=['title'=>$post->title,'url'=>route('blog.show',$post->slug),'updated'=>$post->updated_at?->toAtomString()];
             }
         }
-        return array_merge($links, $this->links(config('patrozen-seo.industries'), 'industries.show'), $this->links($this->legacyBlogs(), 'blog.show'));
+        return collect(array_merge($links, $this->links(config('patrozen-seo.industries'), 'industries.show'), $this->links($this->legacyBlogs(), 'blog.show')))
+            ->filter(fn ($link) => !empty($link['url']))->unique('url')->values()->all();
     }
 
     public function sitemap()
@@ -314,6 +319,15 @@ class PublicSeoController extends Controller
 
     public function xmlSitemap()
     {
-        return response()->view('public.sitemap-xml', ['links' => $this->sitemapLinks()])->header('Content-Type', 'application/xml; charset=UTF-8');
+        // Build XML directly: no Blade compilation or HTML view middleware is needed.
+        $escape = static fn ($value) => htmlspecialchars((string) $value, ENT_XML1 | ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+        $xml = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'];
+        foreach ($this->sitemapLinks() as $link) {
+            $xml[] = '<url><loc>' . $escape($link['url']) . '</loc>'
+                . (!empty($link['updated']) ? '<lastmod>' . $escape($link['updated']) . '</lastmod>' : '')
+                . '</url>';
+        }
+        $xml[] = '</urlset>';
+        return response(implode("\n", $xml), 200)->header('Content-Type', 'application/xml; charset=UTF-8');
     }
 }
