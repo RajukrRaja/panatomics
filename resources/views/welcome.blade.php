@@ -8,10 +8,6 @@
 <title>Patrozen | Technology, Automation &amp; Digital Growth</title>
 <meta name="description" content="Patrozen helps businesses streamline operations with business management and project management solutions, CRM, workflow automation, custom software, website and app development, Shopify development, and digital marketing services."/>
 <meta name="keywords" content="business management solutions, business operations management, project management solutions, project management software, CRM solutions, customer relationship management, workflow automation, business process automation, custom software development, website development, mobile app development, Shopify development, digital marketing services, SEO services, social media marketing, content strategy, website maintenance"/>
-<meta property="og:title" content="Business Management, Software &amp; Digital Marketing Services | Patrozen"/>
-<meta property="og:description" content="Streamline business operations, manage projects and client relationships, automate workflows, build digital products, and grow online with Patrozen."/>
-<meta name="twitter:title" content="Business Management, Software &amp; Digital Marketing Services | Patrozen"/>
-<meta name="twitter:description" content="Business operations, project management, CRM, workflow automation, software development, and digital marketing solutions by Patrozen."/>
 <script type="application/ld+json">
 {
   "@@context": "https://schema.org",
@@ -35,6 +31,9 @@
   ]
 }
 </script>
+<link rel="canonical" href="{{ route('home') }}"/>
+<meta property="og:url" content="{{ route('home') }}"/>
+<link rel="icon" href="{{ asset('favicon.ico') }}"/>
 <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"/>
 <meta name="referrer" content="strict-origin-when-cross-origin"/>
 <meta property="og:title" content="Patrozen | Business Operations &amp; Project Management"/>
@@ -4877,7 +4876,7 @@ html[data-theme="dark"] .pan-cs-bottom-cta,
                         </div>
                         <div class="ptz-sculpture-copy">
                             <span class="ptz-sculpture-category"><span aria-hidden="true">{{ str_pad($loop->iteration, 2, '0', STR_PAD_LEFT) }} / </span>{{ $service->category?->name ?? 'Service' }}</span>
-                            <h3>{{ $service->name }}</h3>
+                            <h3><a href="{{ route('services.show', $service->slug) }}">{{ $service->name }}</a></h3>
                             <p>{{ \Illuminate\Support\Str::limit(strip_tags($service->tagline ?: ($service->description ?? '')), 180) }}</p>
                             <div class="ptz-sculpture-actions">
                                 <div class="ptz-sculpture-price">
@@ -5153,7 +5152,7 @@ html[data-theme="dark"] .pan-cs-bottom-cta,
                             <circle cx="10.8" cy="10.8" r="6.8"/>
                             <path d="m16 16 4.5 4.5M8 11h5M10.5 8.5v5"/>
                         </svg>
-                    </div><div class="ptz-marketing-title"><h4>SEO Services</h4><small>Organic visibility</small></div><p>Increase organic traffic with search engine optimization strategies tailored to your audience and business goals.</p><a href="#contact" class="pan-cs-link">Explore SEO <span>↗</span></a></article>
+                    </div><div class="ptz-marketing-title"><h4>SEO Services</h4><small>Organic visibility</small></div><p>Increase organic traffic with search engine optimization strategies tailored to your audience and business goals.</p><a href="{{ route('services.show', 'seo-services') }}" class="pan-cs-link">Explore SEO <span>↗</span></a></article>
 
             <article class="ptz-marketing-row"><div class="ptz-marketing-index" aria-hidden="true"><span>02</span>
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
@@ -5161,41 +5160,41 @@ html[data-theme="dark"] .pan-cs-bottom-cta,
                             <path d="m7 15 3-4 3 2 5-7"/>
                             <circle cx="18" cy="6" r="2"/>
                         </svg>
-                    </div><div class="ptz-marketing-title"><h4>SEO Audits</h4><small>Actionable insights</small></div><p>Identify website SEO issues, review search performance, and prioritize improvements with an actionable audit.</p><a href="#contact" class="pan-cs-link">Audit your website <span>↗</span></a></article>
+                    </div><div class="ptz-marketing-title"><h4>SEO Audits</h4><small>Actionable insights</small></div><p>Identify website SEO issues, review search performance, and prioritize improvements with an actionable audit.</p><a href="{{ route('services.show', 'seo-audits') }}" class="pan-cs-link">Audit your website <span>↗</span></a></article>
 
             <article class="ptz-marketing-row"><div class="ptz-marketing-index" aria-hidden="true"><span>03</span>
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
                             <path d="M5 3h10l4 4v14H5z"/>
                             <path d="M14 3v5h5M8 12h8M8 16h6"/>
                         </svg>
-                    </div><div class="ptz-marketing-title"><h4>Content SEO</h4><small>Relevant content</small></div><p>Build optimized content around search intent, relevant keywords, and the questions your customers are asking.</p><a href="#contact" class="pan-cs-link">Plan content SEO <span>↗</span></a></article>
+                    </div><div class="ptz-marketing-title"><h4>Content SEO</h4><small>Relevant content</small></div><p>Build optimized content around search intent, relevant keywords, and the questions your customers are asking.</p><a href="{{ route('services.show', 'content-seo') }}" class="pan-cs-link">Plan content SEO <span>↗</span></a></article>
 
             <article class="ptz-marketing-row"><div class="ptz-marketing-index" aria-hidden="true"><span>04</span>
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
                             <path d="M3 4h18v16H3zM3 9h18M8 9v11M8 14h13"/>
                         </svg>
-                    </div><div class="ptz-marketing-title"><h4>Ecommerce SEO</h4><small>Product discovery</small></div><p>Improve product and category page discoverability with ecommerce-focused keyword and technical optimization.</p><a href="#contact" class="pan-cs-link">Grow ecommerce SEO <span>↗</span></a></article>
+                    </div><div class="ptz-marketing-title"><h4>Ecommerce SEO</h4><small>Product discovery</small></div><p>Improve product and category page discoverability with ecommerce-focused keyword and technical optimization.</p><a href="{{ route('services.show', 'ecommerce-seo') }}" class="pan-cs-link">Grow ecommerce SEO <span>↗</span></a></article>
 
             <article class="ptz-marketing-row"><div class="ptz-marketing-index" aria-hidden="true"><span>05</span>
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
                             <path d="M10 13a5 5 0 0 0 7.1 0l2-2a5 5 0 0 0-7.1-7.1l-1.1 1.1"/>
                             <path d="M14 11a5 5 0 0 0-7.1 0l-2 2a5 5 0 0 0 7.1 7.1l1.1-1.1"/>
                         </svg>
-                    </div><div class="ptz-marketing-title"><h4>Link Building</h4><small>Relevant authority</small></div><p>Develop a backlink strategy focused on relevant websites, useful resources, and sustainable domain authority.</p><a href="#contact" class="pan-cs-link">Build authority <span>↗</span></a></article>
+                    </div><div class="ptz-marketing-title"><h4>Link Building</h4><small>Relevant authority</small></div><p>Develop a backlink strategy focused on relevant websites, useful resources, and sustainable domain authority.</p><a href="{{ route('services.show', 'link-building') }}" class="pan-cs-link">Build authority <span>↗</span></a></article>
 
             <article class="ptz-marketing-row"><div class="ptz-marketing-index" aria-hidden="true"><span>06</span>
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
                             <path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/>
                             <circle cx="12" cy="10" r="2.5"/>
                         </svg>
-                    </div><div class="ptz-marketing-title"><h4>Local SEO</h4><small>Local discovery</small></div><p>Improve local search presence and business profile consistency to help nearby customers find your services.</p><a href="#contact" class="pan-cs-link">Improve local SEO <span>↗</span></a></article>
+                    </div><div class="ptz-marketing-title"><h4>Local SEO</h4><small>Local discovery</small></div><p>Improve local search presence and business profile consistency to help nearby customers find your services.</p><a href="{{ route('services.show', 'local-seo') }}" class="pan-cs-link">Improve local SEO <span>↗</span></a></article>
 
             <article class="ptz-marketing-row"><div class="ptz-marketing-index" aria-hidden="true"><span>07</span>
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
                             <path d="M4 4h16v16H4z"/>
                             <path d="M8 8h8M8 12h6M8 15h8"/>
                         </svg>
-                    </div><div class="ptz-marketing-title"><h4>On-Page SEO</h4><small>Page relevance</small></div><p>Optimize page titles, headings, internal links, and content structure to improve search relevance.</p><a href="#contact" class="pan-cs-link">Optimize your pages <span>↗</span></a></article>
+                    </div><div class="ptz-marketing-title"><h4>On-Page SEO</h4><small>Page relevance</small></div><p>Optimize page titles, headings, internal links, and content structure to improve search relevance.</p><a href="{{ route('services.show', 'on-page-seo') }}" class="pan-cs-link">Optimize your pages <span>↗</span></a></article>
 
             <article class="ptz-marketing-row"><div class="ptz-marketing-index" aria-hidden="true"><span>08</span>
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
@@ -5203,14 +5202,14 @@ html[data-theme="dark"] .pan-cs-bottom-cta,
                             <circle cx="12" cy="12" r="6"/>
                             <path d="m9.5 12 1.7 1.7 3.5-3.5"/>
                         </svg>
-                    </div><div class="ptz-marketing-title"><h4>Technical SEO</h4><small>Healthy foundations</small></div><p>Address crawlability, indexation, site architecture, and technical issues affecting search visibility.</p><a href="#contact" class="pan-cs-link">Fix technical SEO <span>↗</span></a></article>
+                    </div><div class="ptz-marketing-title"><h4>Technical SEO</h4><small>Healthy foundations</small></div><p>Address crawlability, indexation, site architecture, and technical issues affecting search visibility.</p><a href="{{ route('services.show', 'technical-seo') }}" class="pan-cs-link">Fix technical SEO <span>↗</span></a></article>
 
             <article class="ptz-marketing-row"><div class="ptz-marketing-index" aria-hidden="true"><span>09</span>
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
                             <path d="M4 4h16v16H4z"/>
                             <path d="M8 8h8v8H8zM4 9h4M16 15h4M9 4v4M15 16v4"/>
                         </svg>
-                    </div><div class="ptz-marketing-title"><h4>Schema SEO</h4><small>Structured data</small></div><p>Implement structured data to help search engines understand your pages and support eligible rich results.</p><a href="#contact" class="pan-cs-link">Improve structured data <span>↗</span></a></article>
+                    </div><div class="ptz-marketing-title"><h4>Schema SEO</h4><small>Structured data</small></div><p>Implement structured data to help search engines understand your pages and support eligible rich results.</p><a href="{{ route('services.show', 'schema-seo') }}" class="pan-cs-link">Improve structured data <span>↗</span></a></article>
 
             <article class="ptz-marketing-row"><div class="ptz-marketing-index" aria-hidden="true"><span>10</span>
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
@@ -5219,7 +5218,7 @@ html[data-theme="dark"] .pan-cs-bottom-cta,
                             <rect x="12" y="9" width="3" height="7" rx=".5"/>
                             <rect x="17" y="6" width="3" height="10" rx=".5"/>
                         </svg>
-                    </div><div class="ptz-marketing-title"><h4>SEO Reporting</h4><small>Measurable progress</small></div><p>Track rankings, organic traffic, and search performance with clear reporting and ongoing progress reviews.</p><a href="#contact" class="pan-cs-link">Track performance <span>↗</span></a></article>
+                    </div><div class="ptz-marketing-title"><h4>SEO Reporting</h4><small>Measurable progress</small></div><p>Track rankings, organic traffic, and search performance with clear reporting and ongoing progress reviews.</p><a href="{{ route('services.show', 'seo-reporting') }}" class="pan-cs-link">Track performance <span>↗</span></a></article>
 
             <article class="ptz-marketing-row"><div class="ptz-marketing-index" aria-hidden="true"><span>11</span>
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
@@ -5228,7 +5227,7 @@ html[data-theme="dark"] .pan-cs-bottom-cta,
                             <circle cx="16" cy="15" r="3"/>
                             <path d="m18.2 17.2 2 2"/>
                         </svg>
-                    </div><div class="ptz-marketing-title"><h4>Google Search Console</h4><small>Search health</small></div><p>Monitor indexing, search queries, click performance, and crawl issues using Google Search Console.</p><a href="#contact" class="pan-cs-link">Monitor search health <span>↗</span></a></article>
+                    </div><div class="ptz-marketing-title"><h4>Google Search Console</h4><small>Search health</small></div><p>Monitor indexing, search queries, click performance, and crawl issues using Google Search Console.</p><a href="{{ route('services.show', 'google-search-console') }}" class="pan-cs-link">Monitor search health <span>↗</span></a></article>
         </div></div></details>
 
         <details class="ptz-fold ptz-marketing-fold"><summary><span><strong>Build your digital presence</strong><small>Create valuable content and build meaningful connections with your audience across digital channels.</small></span><span class="ptz-fold-count">2 services</span><span class="ptz-fold-icon" aria-hidden="true"></span></summary><div class="ptz-fold-body"><div class="ptz-marketing-list">
@@ -5237,7 +5236,7 @@ html[data-theme="dark"] .pan-cs-bottom-cta,
                             <path d="M5 3h10l4 4v14H5z"/>
                             <path d="M14 3v5h5M8 12h8M8 16h8"/>
                         </svg>
-                    </div><div class="ptz-marketing-title"><h4>Content Marketing</h4><small>Content that connects</small></div><p>Plan and create useful content that answers audience questions, supports your brand, and encourages conversions.</p><a href="#contact" class="pan-cs-link">Build your content strategy <span>↗</span></a></article>
+                    </div><div class="ptz-marketing-title"><h4>Content Marketing</h4><small>Content that connects</small></div><p>Plan and create useful content that answers audience questions, supports your brand, and encourages conversions.</p><a href="{{ route('services.show', 'content-marketing') }}" class="pan-cs-link">Build your content strategy <span>↗</span></a></article>
 
             <article class="ptz-marketing-row"><div class="ptz-marketing-index" aria-hidden="true"><span>13</span>
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
@@ -5245,7 +5244,7 @@ html[data-theme="dark"] .pan-cs-bottom-cta,
                             <circle cx="12" cy="12" r="4"/>
                             <circle cx="17.5" cy="6.5" r="1"/>
                         </svg>
-                    </div><div class="ptz-marketing-title"><h4>Social Media Marketing</h4><small>Audience engagement</small></div><p>Grow brand awareness through organic content, audience engagement, and paid social media campaigns.</p><a href="#contact" class="pan-cs-link">Grow on social media <span>↗</span></a></article>
+                    </div><div class="ptz-marketing-title"><h4>Social Media Marketing</h4><small>Audience engagement</small></div><p>Grow brand awareness through organic content, audience engagement, and paid social media campaigns.</p><a href="{{ route('services.show', 'social-media-marketing') }}" class="pan-cs-link">Grow on social media <span>↗</span></a></article>
         </div></div></details>
 
         <details class="ptz-fold ptz-marketing-fold"><summary><span><strong>Keep your website performing</strong><small>Maintain a reliable, secure, and up-to-date website that supports your wider digital strategy.</small></span><span class="ptz-fold-count">1 service</span><span class="ptz-fold-icon" aria-hidden="true"></span></summary><div class="ptz-fold-body"><div class="ptz-marketing-list">
@@ -5254,7 +5253,7 @@ html[data-theme="dark"] .pan-cs-bottom-cta,
                             <path d="M12 3 20 6v5c0 5-3.4 8.2-8 10-4.6-1.8-8-5-8-10V6z"/>
                             <path d="m9 12 2 2 4-4"/>
                         </svg>
-                    </div><div class="ptz-marketing-title"><h4>Website Maintenance</h4><small>Security & reliability</small></div><p>Keep your website secure, fast, and up to date with regular updates, performance checks, and technical support.</p><a href="#contact" class="pan-cs-link">Maintain your website <span>↗</span></a></article>
+                    </div><div class="ptz-marketing-title"><h4>Website Maintenance</h4><small>Security & reliability</small></div><p>Keep your website secure, fast, and up to date with regular updates, performance checks, and technical support.</p><a href="{{ route('services.show', 'website-maintenance') }}" class="pan-cs-link">Maintain your website <span>↗</span></a></article>
         </div></div></details>
 
         <div class="pan-cs-bottom-cta">
@@ -5523,7 +5522,7 @@ html[data-theme="dark"] .pan-cs-bottom-cta,
 <div><h3 class="footer-column-title">Explore</h3><div class="footer-links"><a href="{{ route('services.index') }}">Services</a><a href="{{ route('service-categories.index') }}">Service categories</a><a href="{{ route('industries.index') }}">Industries</a><a href="{{ route('case-studies.index') }}">Case studies</a><a href="{{ route('blog.index') }}">Blog &amp; insights</a><a href="{{ route('team.index') }}">Our team</a></div></div>
 <div><h3 class="footer-column-title">Company</h3><div class="footer-links"><a href="{{ route('about') }}">About us</a><a href="{{ route('how-we-work') }}">How we work</a><a href="{{ route('portfolio') }}">Portfolio</a><a href="{{ route('testimonials') }}">Testimonials</a><a href="{{ route('careers') }}">Careers</a><a href="{{ route('contact') }}">Contact</a></div></div>
 <div><h3 class="footer-column-title">Get started</h3><div class="footer-links"><a href="{{ route('login') }}">Log in</a><a href="{{ route('register') }}">Create account</a><a href="{{ route('dashboard') }}">Dashboard</a><a href="{{ route('pricing') }}">Plans &amp; pricing</a><a href="{{ route('faq') }}">Help &amp; FAQs</a><a href="{{ route('sitemap') }}">Sitemap</a></div></div>
-</div><div class="footer-bottom"><span>© {{ now()->format('Y') }} Panatomics. Built for better business.</span><div class="footer-bottom-links"><a href="{{ route('privacy') }}">Privacy policy</a><a href="{{ route('terms') }}">Terms &amp; conditions</a><a href="{{ route('cookies') }}">Cookie policy</a><a href="{{ route('refund') }}">Refund policy</a></div></div></div>
+</div><div class="footer-bottom"><span>© {{ now()->format('Y') }} Patrozen. Built for better business.</span><div class="footer-bottom-links"><a href="{{ route('privacy') }}">Privacy policy</a><a href="{{ route('terms') }}">Terms &amp; conditions</a><a href="{{ route('cookies') }}">Cookie policy</a><a href="{{ route('refund') }}">Refund policy</a></div></div></div>
 </footer>
 <button aria-label="Back to top" class="back-to-top" data-aos="flip-up" data-aos-duration="650" data-aos-easing="ease-out-cubic" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" type="button"><svg fill="none" height="17" stroke="currentColor" stroke-width="1.8" viewbox="0 0 24 24" width="17"><path d="m18 15-6-6-6 6"></path></svg></button>
 <div aria-atomic="true" aria-live="polite" class="toast-region" id="toastRegion"></div>

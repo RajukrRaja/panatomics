@@ -16,12 +16,7 @@ use App\Http\Controllers\Admin\PricingPlanController;
 use App\Http\Controllers\Admin\ServicePackageController;
 use App\Http\Controllers\Admin\AiCallCOntroller;
 use App\Http\Controllers\InstantContactController;
-use App\Http\Controllers\PublicServiceController;
-use App\Http\Controllers\PublicIndustryController;
-use App\Http\Controllers\PublicBlogController;
-use App\Http\Controllers\PublicCaseStudyController;
-use App\Http\Controllers\PublicTeamController;
-use App\Http\Controllers\PublicPageController;
+use App\Http\Controllers\PublicSeoController;
 
 Route::post('/instant-contact', [InstantContactController::class, 'store'])
     ->middleware('throttle:5,1')
@@ -34,86 +29,37 @@ Route::post('/chat', [ChatProxyController::class, 'chat']);
 
 Route::get('/', [ServiceController::class, 'welcome'])->name('home');
 
-Route::prefix('services')
-    ->name('services.')
-    ->controller(PublicServiceController::class)
-    ->group(function () {
-        Route::get('/', 'index')->name('index');
-        Route::get('/{slug}', 'show')
-            ->where('slug', '[a-z0-9\-]+')
-            ->name('show');
-    });
+// Public, crawlable landing pages.
+Route::controller(PublicSeoController::class)->group(function () {
+    Route::get('/services', 'services')->name('services.index');
+    Route::get('/services/{slug}', 'service')->where('slug', '[a-zA-Z0-9_-]+')->name('services.show');
+    Route::get('/service-categories', 'categories')->name('service-categories.index');
+    Route::get('/service-categories/{slug}', 'byCategory')->where('slug', '[a-zA-Z0-9_-]+')->name('service-categories.show');
+    Route::get('/industries', 'industries')->name('industries.index');
+    Route::get('/industries/{slug}', 'industry')->name('industries.show');
+    Route::get('/blog', 'blog')->name('blog.index');
+    Route::get('/blog/category/{category}', 'blogCategory')->name('blog.category');
+    Route::get('/blog/tag/{tag}', 'blogTag')->name('blog.tag');
+    Route::get('/blog/{slug}', 'article')->name('blog.show');
+    Route::get('/case-studies', 'page')->name('case-studies.index');
+    Route::get('/case-studies/{slug}', 'unavailable')->name('case-studies.show');
+    Route::get('/team', 'page')->name('team.index');
+    Route::get('/team/{slug}', 'unavailable')->name('team.show');
 
-Route::prefix('service-categories')
-    ->name('service-categories.')
-    ->controller(PublicServiceController::class)
-    ->group(function () {
-        Route::get('/', 'categories')->name('index');
-        Route::get('/{slug}', 'byCategory')
-            ->where('slug', '[a-z0-9\-]+')
-            ->name('show');
-    });
-
-Route::prefix('industries')
-    ->name('industries.')
-    ->controller(PublicIndustryController::class)
-    ->group(function () {
-        Route::get('/', 'index')->name('index');
-        Route::get('/{slug}', 'show')
-            ->where('slug', '[a-z0-9\-]+')
-            ->name('show');
-    });
-
-Route::prefix('blog')
-    ->name('blog.')
-    ->controller(PublicBlogController::class)
-    ->group(function () {
-        Route::get('/', 'index')->name('index');
-        Route::get('/category/{category}', 'category')
-            ->where('category', '[a-z0-9\-]+')
-            ->name('category');
-        Route::get('/tag/{tag}', 'tag')
-            ->where('tag', '[a-z0-9\-]+')
-            ->name('tag');
-        Route::get('/{slug}', 'show')
-            ->where('slug', '[a-z0-9\-]+')
-            ->name('show');
-    });
-
-Route::prefix('case-studies')
-    ->name('case-studies.')
-    ->controller(PublicCaseStudyController::class)
-    ->group(function () {
-        Route::get('/', 'index')->name('index');
-        Route::get('/{slug}', 'show')
-            ->where('slug', '[a-z0-9\-]+')
-            ->name('show');
-    });
-
-Route::prefix('team')
-    ->name('team.')
-    ->controller(PublicTeamController::class)
-    ->group(function () {
-        Route::get('/', 'index')->name('index');
-        Route::get('/{slug}', 'show')
-            ->where('slug', '[a-z0-9\-]+')
-            ->name('show');
-    });
-
-Route::controller(PublicPageController::class)->group(function () {
-    Route::get('/about', 'about')->name('about');
-    Route::get('/contact', 'contact')->name('contact');
-    Route::get('/pricing', 'pricing')->name('pricing');
-    Route::get('/faq', 'faq')->name('faq');
-    Route::get('/careers', 'careers')->name('careers');
-    Route::get('/portfolio', 'portfolio')->name('portfolio');
-    Route::get('/testimonials', 'testimonials')->name('testimonials');
-    Route::get('/how-we-work', 'howWeWork')->name('how-we-work');
-    Route::get('/privacy-policy', 'privacy')->name('privacy');
-    Route::get('/terms-and-conditions', 'terms')->name('terms');
-    Route::get('/cookie-policy', 'cookies')->name('cookies');
-    Route::get('/refund-policy', 'refund')->name('refund');
+    Route::get('/about', 'page')->name('about');
+    Route::get('/contact', 'page')->name('contact');
+    Route::get('/pricing', 'page')->name('pricing');
+    Route::get('/faq', 'page')->name('faq');
+    Route::get('/careers', 'page')->name('careers');
+    Route::get('/portfolio', 'page')->name('portfolio');
+    Route::get('/testimonials', 'page')->name('testimonials');
+    Route::get('/how-we-work', 'page')->name('how-we-work');
+    Route::get('/privacy-policy', 'page')->name('privacy');
+    Route::get('/terms-and-conditions', 'page')->name('terms');
+    Route::get('/cookie-policy', 'page')->name('cookies');
+    Route::get('/refund-policy', 'page')->name('refund');
     Route::get('/sitemap', 'sitemap')->name('sitemap');
+    Route::get('/sitemap.xml', 'xmlSitemap')->name('sitemap.xml');
 });
 
 Route::get('/invoice/{token}', [PublicInvoiceController::class, 'show'])

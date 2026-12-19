@@ -1,2 +1,5 @@
 User-agent: *
-Disallow:
+Disallow: /admin/
+Disallow: /dashboard
+Disallow: /invoice/
+Sitemap: https://patrozen.com/sitemap.xml
